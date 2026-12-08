@@ -2,7 +2,6 @@
 {%- assign lang = page.lang | default: "es" -%}
 {%- assign t = site.data.i18n[lang] -%}
 <footer class="site-footer">
-  {% include tile-band.html %}
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <a class="brand brand--light" href="{{ t.home | relative_url }}">
