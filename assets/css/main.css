@@ -152,7 +152,7 @@ h1 em, h2 em, .cta-visit-title em, .footer-claim em { font-style: italic; color:
 .brand { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; }
 .brand-text { display: flex; flex-direction: column; line-height: 1; }
 .brand-small { font-size: .68rem; letter-spacing: .26em; text-transform: uppercase; font-weight: 600; color: var(--teal); }
-.brand-name { font-family: var(--f-display); font-size: 1.42rem; font-weight: 600; letter-spacing: -.02em; margin-top: 3px; }
+.brand-name { white-space: nowrap; font-family: var(--f-display); font-size: 1.42rem; font-weight: 600; letter-spacing: -.02em; margin-top: 3px; }
 .brand--light .brand-name { color: var(--paper); }
 .brand--light .brand-small { color: var(--albero); }
 .logo-mark { flex: none; transition: transform .6s var(--ease); }
