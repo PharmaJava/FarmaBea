@@ -128,15 +128,19 @@
       els.cross.setAttribute("fill", open ? "#2BC160" : "#46564E");
       els.crossGlow.style.display = open ? "" : "none";
       els.cat.style.opacity = dark > 0.6 ? 1 : 0;
-      // toldos: se recogen hacia las 20:00 (primero el izquierdo, luego el derecho); antes de abrir, recogidos
+      // toldos: recogidos por la mañana; se echan hacia las 12:00, cuando aprieta el sol,
+      // y se recogen hacia las 20:00 (primero el izquierdo, luego el derecho)
       const cl = (v) => Math.min(1, Math.max(0, v));
-      const fold = [t < OPEN ? 1 : cl((t - 1185) / 25), t < OPEN ? 1 : cl((t - 1205) / 25)];
+      const am = t < 960;
+      const fold = [0, 20].map((o) => am ? 1 - cl((t - 705 - o) / 25) : cl((t - 1185 - o) / 25));
       toldos.forEach((g, i) => {
         g.style.transform = `scaleY(${1 - 0.82 * fold[i]})`;
         g.querySelector("text").style.opacity = 1 - fold[i];
       });
-      person.style.opacity = t > 1180 && fold[1] < 1 ? 1 : 0;
-      rods.forEach((r) => (r.style.opacity = r.dataset.rod === (fold[0] < 1 ? "0" : "1") ? 1 : 0));
+      const moving = (f) => f > 0 && f < 1;
+      person.style.opacity = (t > 700 && t < 752) || (t > 1180 && t < 1230) ? 1 : 0;
+      const rod = moving(fold[0]) ? "0" : moving(fold[1]) ? "1" : (am ? (t < 715 ? "0" : "1") : (fold[0] < 1 ? "0" : "1"));
+      rods.forEach((r) => (r.style.opacity = r.dataset.rod === rod ? 1 : 0));
       // sol y luna
       if (t > rise - 20 && t < set + 20) {
         const p = (t - rise) / (set - rise);
