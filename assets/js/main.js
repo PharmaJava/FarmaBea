@@ -108,8 +108,8 @@
       daysWrap.appendChild(b);
     }
 
-    const toldos = [...scene.querySelectorAll("[data-toldo]")], person = scene.querySelector("[data-person]"), rods = [...scene.querySelectorAll("[data-rod]")];
-    let lastOpen = null, followTheme = true;
+    const toldos = [...scene.querySelectorAll("[data-toldo]")], walker = scene.querySelector("[data-walk]"), door = scene.querySelector("[data-door]"), rods = [...scene.querySelectorAll("[data-rod]")];
+    let lastOpen = null, followTheme = true, wasBusy = null, walkT;
     function render(bump) {
       const t = Number(range.value);
       const [top, bot] = skyAt(t, rise, set);
@@ -138,7 +138,17 @@
         g.querySelector("text").style.opacity = 1 - fold[i];
       });
       const moving = (f) => f > 0 && f < 1;
-      person.style.opacity = (t > 700 && t < 752) || (t > 1180 && t < 1230) ? 1 : 0;
+      // la farmacéutica sale por la puerta, trabaja y vuelve a entrar
+      const busy = (t > 700 && t < 752) || (t > 1180 && t < 1230);
+      if (busy !== wasBusy) {
+        const place = () => { walker.style.transform = busy ? "translateX(0px)" : "translateX(24px)"; walker.style.opacity = busy ? 1 : 0; };
+        if (wasBusy === null || reduced) { walker.style.transition = "none"; place(); walker.getBoundingClientRect(); walker.style.transition = ""; }
+        else {
+          door.style.opacity = 1; walker.classList.add("is-walking"); place();
+          clearTimeout(walkT); walkT = setTimeout(() => { door.style.opacity = 0; walker.classList.remove("is-walking"); }, 1700);
+        }
+        wasBusy = busy;
+      }
       const rod = moving(fold[0]) ? "0" : moving(fold[1]) ? "1" : (am ? (t < 715 ? "0" : "1") : (fold[0] < 1 ? "0" : "1"));
       rods.forEach((r) => (r.style.opacity = r.dataset.rod === rod ? 1 : 0));
       // sol y luna

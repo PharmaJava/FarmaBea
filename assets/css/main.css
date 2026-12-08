@@ -565,7 +565,11 @@ section { position: relative; }
 @media (max-width: 560px) { .scene-scale span:last-child { display: none; } }
 .sc-toldo { transform-box: fill-box; transform-origin: 50% 0; transition: transform .35s linear; }
 .sc-toldo text { transition: opacity .3s; }
-.sc-person { transition: opacity .5s; }
+.sc-walk { transition: transform 1.6s ease-in-out, opacity 1.6s ease-in-out; }
+.sc-walk.is-walking .sc-rod, .sc-walk.is-walking .sc-crank { opacity: 0 !important; }
+.sc-walk.is-walking { animation: bob .4s ease-in-out infinite alternate; }
+@keyframes bob { to { translate: 0 -1.5px; } }
+.sc-door { opacity: 0; transition: opacity .3s; }
 .sc-rod { transition: opacity .2s; }
 .sc-crank { animation: crank .9s linear infinite; transform-box: fill-box; transform-origin: 0 0; }
 @keyframes crank { to { transform: rotate(360deg); } }
