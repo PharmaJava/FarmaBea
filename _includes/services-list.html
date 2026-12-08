@@ -2,7 +2,7 @@
 <div class="wrap page-body">
   <ul class="svc-list">
     {%- for s in site.data.servicios %}
-    <li class="svc-item" id="{{ s.id }}">
+    <li class="svc-item reveal" id="{{ s.id }}">
       <span class="svc-jar">{% include albarelo.html s=s lang=lang %}</span>
       <div>
         <span class="tag">{{ s[lang].tag }}</span>

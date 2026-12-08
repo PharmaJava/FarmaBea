@@ -1,5 +1,5 @@
 {%- assign post = include.post -%}
-<article class="receta-row" data-cat="{{ post.category | slugify }}">
+<article class="receta-row reveal" data-cat="{{ post.category | slugify }}">
   <a href="{{ post.url | relative_url }}" class="receta-link">
     <span class="receta-num">{{ include.n | prepend: "0" | slice: -2, 2 }}</span>
     <span class="receta-icon art-{{ post.art | default: 'a' }}" aria-hidden="true">{% include icon.html name=post.icon px=26 %}</span>

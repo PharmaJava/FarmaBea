@@ -294,6 +294,16 @@
     addEventListener("scroll", onScroll, { passive: true }); onScroll();
   }
 
+  /* ---------- Aparición al hacer scroll ---------- */
+  function initReveal() {
+    const els = $$(".reveal");
+    if (!("IntersectionObserver" in window) || reduced) { els.forEach((e) => e.classList.add("is-in")); return; }
+    const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
+    }), { rootMargin: "0px 0px -6% 0px", threshold: 0.01 });
+    els.forEach((e) => io.observe(e));
+  }
+
   /* ---------- Artículos ---------- */
   function initPost() {
     const body = $("[data-post-body]");
@@ -314,6 +324,6 @@
     updateStatus(); setInterval(updateStatus, 30000);
     const scene = initScene();
     initThemeSwitch(scene);
-    initShelf(); initFilters(); initMap(); initHeader(); initPost();
+    initShelf(); initFilters(); initMap(); initHeader(); initReveal(); initPost();
   });
 })();

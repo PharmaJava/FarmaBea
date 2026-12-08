@@ -9,10 +9,10 @@
   data-l-opens="{{ h.scene_opens }}" data-l-after="{{ h.scene_after }}" data-l-holiday="{{ h.scene_holiday }}" data-l-today="{{ h.today }}" data-l-tomorrow="{{ h.tomorrow }}">
   <div class="wrap hero-head">
     <h1 class="hero-title">
-      <span class="hero-small">{{ h.h1_small }}</span>
-      <span class="hero-big">{{ h.h1 }} <em>{{ h.h1_em }}</em></span>
+      <span class="hero-small reveal">{{ h.h1_small }}</span>
+      <span class="hero-big reveal">{{ h.h1 }} <em>{{ h.h1_em }}</em></span>
     </h1>
-    <div class="hero-side">
+    <div class="hero-side reveal">
       <p class="lead">{{ h.lead }}</p>
       <div class="hero-actions">
         <a class="btn btn--solid" href="tel:{{ p.phone | remove: ' ' }}">{% include icon.html name="phone" px=18 %} {{ p.phone_display }}</a>
@@ -31,6 +31,7 @@
 <section class="sec sec--shelf" id="servicios" aria-labelledby="shelf-title">
   <div class="wrap">
     <div class="sec-head">
+      <p class="kicker">{{ h.shelf_kicker }}</p>
       <h2 class="section-title" id="shelf-title">{{ h.shelf_title }} <em>{{ h.shelf_title_em }}</em></h2>
       <p class="lead">{{ h.shelf_lead }}</p>
     </div>
@@ -42,13 +43,14 @@
 <section class="sec sec--who" aria-labelledby="who-title">
   <div class="wrap who-grid">
     <div class="who-copy">
+      <p class="kicker">{{ h.who_kicker }}</p>
       <h2 class="section-title" id="who-title">{{ h.who_title }} <em>{{ h.who_title_em }}</em></h2>
       <p>{{ h.who_p1 }}</p>
       <p>{{ h.who_p2 }}</p>
       <a class="link-arrow" href="{{ t.urls.about | relative_url }}">{{ h.who_link }} {% include icon.html name="arrow" px=16 %}</a>
     </div>
 
-    <figure class="rx-pad">
+    <figure class="rx-pad reveal">
       <div class="rx-head">
         <span class="rx-logo">{% include logo-mark.html px=36 %}</span>
         <span><strong>Farmacia Mar del Plata</strong><br>{{ p.street }} · {{ p.city }}</span>
@@ -83,6 +85,7 @@
 <section class="sec sec--ink" id="donde" aria-labelledby="loc-title">
   <div class="wrap location-grid">
     <div>
+      <p class="kicker kicker--light">{{ h.loc_kicker }}</p>
       <h2 class="section-title" id="loc-title">{{ h.loc_title }} <em>{{ h.loc_title_em }}</em></h2>
       <address class="loc-address">
         {% include icon.html name="pin" %}
@@ -105,6 +108,7 @@
   <div class="wrap">
     <div class="sec-head sec-head--row">
       <div>
+        <p class="kicker">{{ h.blog_kicker }}</p>
         <h2 class="section-title" id="blog-title">{{ h.blog_title }} <em>{{ h.blog_title_em }}</em></h2>
       </div>
       <a class="link-arrow" href="{{ t.urls.blog | relative_url }}">{{ h.blog_all }} {% include icon.html name="arrow" px=16 %}</a>
@@ -119,8 +123,9 @@
 <!-- ============ PROSPECTO (FAQ) ============ -->
 <section class="sec sec--leaflet" id="preguntas" aria-labelledby="faq-title">
   <div class="wrap">
-    <div class="leaflet">
+    <div class="leaflet reveal">
       <header class="leaflet-head">
+        <p class="leaflet-kicker">{{ h.faq_kicker }}</p>
         <h2 class="leaflet-title" id="faq-title">{{ h.faq_title }}</h2>
         <p class="leaflet-sub"><strong>Farmacia Mar del Plata</strong> · 9:00–22:00 · 365</p>
         <p class="leaflet-warn">{{ h.faq_warn }}</p>
@@ -128,7 +133,7 @@
       <div class="leaflet-body">
         {%- for f in site.data.faq[lang] %}
         <details class="acc-item"{% if forloop.first %} open{% endif %}>
-          <summary><span class="acc-q">{{ f.q }}</span><span class="acc-plus" aria-hidden="true"></span></summary>
+          <summary><span class="acc-n">{{ forloop.index }}.</span><span class="acc-q">{{ f.q }}</span><span class="acc-plus" aria-hidden="true"></span></summary>
           <div class="acc-body"><p>{{ f.a }}</p></div>
         </details>
         {%- endfor %}

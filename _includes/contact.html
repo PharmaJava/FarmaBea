@@ -1,7 +1,7 @@
 {%- assign p = site.pharmacy -%}{%- assign lang = page.lang -%}{%- assign t = site.data.i18n[lang] -%}
 <div class="wrap page-body">
   <div class="contact-grid">
-    <div class="contact-card">
+    <div class="contact-card reveal">
       <h2>{% if lang == "en" %}Contact details{% else %}Datos de contacto{% endif %}</h2>
       <dl>
         <dt>{% if lang == "en" %}Address{% else %}Dirección{% endif %}</dt><dd>{{ p.street }}<br>{{ p.postal_code }} {{ p.city }}</dd>
@@ -16,7 +16,7 @@
         <a class="btn btn--ghost" href="tel:{{ p.phone | remove: ' ' }}">{% include icon.html name="phone" px=18 %} {{ t.call }}</a>
       </div>
     </div>
-    <div class="contact-card">
+    <div class="contact-card reveal">
       <h2>{{ t.hours }}</h2>
       <table class="hours-table">
         <tbody>
