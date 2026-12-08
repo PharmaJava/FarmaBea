@@ -119,7 +119,7 @@
       els.birds.style.opacity = 1 - dark;
       els.tint.setAttribute("opacity", (dark * 0.58).toFixed(3));
       els.far.setAttribute("fill", mix("#9BB3BF", "#1E2C47", dark));
-      $$("rect", els.lights).forEach((r) => (r.style.opacity = dark > 0.45 ? 1 : 0));
+      [...els.lights.children].forEach((r) => (r.style.opacity = dark > 0.45 ? 1 : 0));
       els.lamp.style.opacity = dark > 0.45 ? 1 : 0;
       els.bulb.setAttribute("fill", dark > 0.45 ? "#FFE7A3" : "#F6E7B8");
       els.shop.style.opacity = open ? 0.25 + dark * 0.75 : 0;
