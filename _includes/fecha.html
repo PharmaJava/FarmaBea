@@ -1,0 +1,2 @@
+{%- assign t = site.data.i18n[include.lang] -%}{%- assign idx = include.d | date: "%-m" | minus: 1 -%}
+{%- if include.lang == "en" -%}{{ include.d | date: "%-d" }} {{ t.months[idx] }} {{ include.d | date: "%Y" }}{%- else -%}{{ include.d | date: "%-d" }} de {{ t.months[idx] }} de {{ include.d | date: "%Y" }}{%- endif -%}

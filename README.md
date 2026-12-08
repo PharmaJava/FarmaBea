@@ -5,6 +5,10 @@ Web de **Farmacia Mar del Plata** (Triana · Los Remedios, Sevilla), hecha con
 
 - **Web:** https://pharmajava.github.io/FarmaBea/
 - **Horario:** lunes a domingo, festivos incluidos, de 9:00 a 22:00
+- **Idiomas:** español (raíz `/`) e inglés (`/en/`)
+
+El concepto: una calle de Triana ilustrada que cambia de día a noche según la hora real
+de Sevilla (o la que elijas con el control deslizante), y la web entera cambia con ella.
 
 ## Cómo editar lo más habitual
 
@@ -13,7 +17,9 @@ Web de **Farmacia Mar del Plata** (Triana · Los Remedios, Sevilla), hecha con
 | Nombre, dirección, teléfono, horario     | `_config.yml` → bloque `pharmacy:`         |
 | Datos legales (titular, NIF, colegiado)  | `_config.yml` → campos marcados `# TODO`   |
 | Servicios                               | `_data/servicios.yml`                      |
-| Preguntas frecuentes                    | `_data/faq.yml`                            |
+| Preguntas frecuentes                    | `_data/faq.yml` (bloques `es:` y `en:`)    |
+| Textos de la portada                    | `_data/home.yml` (bloques `es:` y `en:`)   |
+| Textos de menú, botones, etc.           | `_data/i18n.yml`                           |
 | Festivos (añade los locales de Sevilla)  | `_data/festivos.yml`                       |
 | Nota y número de reseñas de Google       | `_config.yml` → `google_rating`, `google_reviews_count` |
 
@@ -43,9 +49,27 @@ Texto del artículo en Markdown. Usa `##` para los apartados (se crea un índice
 - Publica con regularidad (1–2 al mes) y actualiza los artículos de temporada.
   Cuando actualices uno, añade `last_modified_at: AAAA-MM-DD`.
 
+### Artículo en inglés
+
+Las traducciones van en `_posts/en/` (se publican en `/en/blog/…`). Para que el botón de idioma
+enlace los dos, pon en ambos el mismo `ref:` (el slug del artículo en español):
+
+```markdown
+---
+title: "English title"
+description: "…"
+ref: botiquin-navidad-lista   # igual en la versión española
+category: Seasonal            # Seasonal, Skin, Seniors, Family…
+icon: drop
+art: a
+---
+```
+
+Las páginas en inglés están en `en/` y también se emparejan con su versión española por `ref:`.
+
 ## Fotos
 
-Ahora la web usa ilustraciones propias (fachada, esfera horaria, azulejos).
+Ahora la web usa ilustraciones propias (la calle de Triana, albarelos, azulejos).
 Para añadir fotos **propias de la farmacia** (no copies las de Google Maps: son de quien las subió),
 guárdalas en `assets/img/fotos/` en formato `.webp` o `.jpg` (máx. ~1600 px de ancho).
 

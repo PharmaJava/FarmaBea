@@ -1,4 +1,5 @@
 ---
+ref: privacy
 title: Política de privacidad
 permalink: /privacidad/
 description: Política de privacidad de la web de Farmacia Mar del Plata (Sevilla).

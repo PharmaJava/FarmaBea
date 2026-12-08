@@ -1,4 +1,5 @@
 ---
+ref: botiquin-navidad-que-no-puede-faltar
 title: "Botiquín de Navidad: lo que no puede faltar en casa estas fiestas"
 description: "Comidas copiosas, viajes y días festivos: revisa tu botiquín para Navidad con esta lista práctica de la farmacia. Y recuerda: abrimos el 25 de diciembre y el 1 de enero."
 category: Temporada

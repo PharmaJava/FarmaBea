@@ -1,0 +1,14 @@
+{%- assign lang = page.lang -%}{%- assign t = site.data.i18n[lang] -%}
+{%- assign posts = site.posts | where: "lang", lang -%}
+<div class="wrap page-body">
+  {%- assign cats = posts | map: "category" | uniq | sort %}
+  <div class="blog-filters" role="group" aria-label="{{ t.nav_blog }}" data-filter-group="blog">
+    <button class="chip is-active" type="button" data-filter="*">{{ t.all }}</button>
+    {%- for c in cats %}<button class="chip" type="button" data-filter="{{ c | slugify }}">{{ c }}</button>{% endfor %}
+    <label class="blog-search"><span class="sr-only">{{ t.search_label }}</span><input type="search" placeholder="{{ t.search_blog }}" data-blog-search></label>
+  </div>
+  <div class="recetario" data-filter-target="blog">
+    {%- for post in posts %}{% include post-card.html post=post n=forloop.index %}{% endfor %}
+  </div>
+  <p class="blog-empty" data-blog-empty hidden>{{ t.no_results }}</p>
+</div>

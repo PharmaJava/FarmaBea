@@ -1,8 +1,12 @@
 {%- assign p = site.pharmacy -%}
-<a class="skip" href="#contenido">Saltar al contenido</a>
+{%- assign lang = page.lang | default: "es" -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- include alternates.html -%}
+{%- if lang == "en" %}{% assign other_home = "/" %}{% else %}{% assign other_home = "/en/" %}{% endif -%}
+<a class="skip" href="#contenido">{{ t.skip }}</a>
 <header class="site-header" data-header>
   <div class="wrap header-inner">
-    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ p.name }}, ir al inicio">
+    <a class="brand" href="{{ t.home | relative_url }}" aria-label="{{ p.name }} · {{ t.home_label }}">
       {% include logo-mark.html px=42 %}
       <span class="brand-text">
         <span class="brand-small">Farmacia</span>
@@ -10,28 +14,35 @@
       </span>
     </a>
 
-    <nav class="nav" id="menu" aria-label="Principal" data-nav>
+    <nav class="nav" id="menu" aria-label="{{ t.nav_services }}" data-nav>
       <ul>
-        <li><a href="{{ '/servicios/' | relative_url }}" {% if page.url contains '/servicios/' %}aria-current="page"{% endif %}>Servicios</a></li>
-        <li><a href="{{ '/blog/' | relative_url }}" {% if page.url contains '/blog/' %}aria-current="page"{% endif %}>Blog de salud</a></li>
-        <li><a href="{{ '/sobre-nosotros/' | relative_url }}" {% if page.url contains '/sobre-nosotros/' %}aria-current="page"{% endif %}>La farmacia</a></li>
-        <li><a href="{{ '/contacto/' | relative_url }}" {% if page.url contains '/contacto/' %}aria-current="page"{% endif %}>Cómo llegar</a></li>
-        {%- if site.shop.enabled %}
-        <li><a href="{{ '/tienda/' | relative_url }}">Tienda</a></li>
-        {%- endif %}
+        <li><a href="{{ t.urls.services | relative_url }}" {% if page.url == t.urls.services %}aria-current="page"{% endif %}>{{ t.nav_services }}</a></li>
+        <li><a href="{{ t.urls.blog | relative_url }}" {% if page.url contains t.urls.blog %}aria-current="page"{% endif %}>{{ t.nav_blog }}</a></li>
+        <li><a href="{{ t.urls.about | relative_url }}" {% if page.url == t.urls.about %}aria-current="page"{% endif %}>{{ t.nav_about }}</a></li>
+        <li><a href="{{ t.urls.contact | relative_url }}" {% if page.url == t.urls.contact %}aria-current="page"{% endif %}>{{ t.nav_contact }}</a></li>
+        {%- if site.shop.enabled %}<li><a href="{{ t.urls.shop | relative_url }}">{{ t.nav_shop }}</a></li>{% endif %}
       </ul>
+      <a class="lang-link" href="{{ alt_url | default: other_home | relative_url }}" hreflang="{% if lang == 'en' %}es{% else %}en{% endif %}" lang="{% if lang == 'en' %}es{% else %}en{% endif %}">
+        {% include icon.html name="globe" px=18 %} {{ t.other_lang }}
+      </a>
       <a class="nav-call" href="tel:{{ p.phone | remove: ' ' }}">{% include icon.html name="phone" px=18 %} {{ p.phone_display }}</a>
     </nav>
 
     <div class="header-actions">
-      <span class="status-pill" data-status-pill aria-live="polite">
-        <span class="dot"></span><span data-status-short>9:00 – 22:00</span>
+      <span class="status-pill" data-status-pill aria-live="polite" data-l-open="{{ t.open }}" data-l-closed="{{ t.closed }}" data-l-until="{{ t.until }}" data-l-opens="{{ t.opens }}">
+        <span class="dot"></span><span data-status-short>9–22 h</span>
       </span>
+      <button class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="{{ t.theme_label }}" title="{{ t.theme_label }}" data-theme-toggle>
+        <span class="ts-track"><span class="ts-knob">
+          <svg class="ts-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+          <svg class="ts-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+        </span></span>
+      </button>
       {%- if site.shop.enabled %}
-      <button class="icon-btn" type="button" data-cart-toggle aria-label="Ver cesta">{% include icon.html name="bag" %}<span class="cart-count" data-cart-count>0</span></button>
+      <button class="icon-btn" type="button" data-cart-toggle aria-label="{{ t.nav_shop }}">{% include icon.html name="bag" %}<span class="cart-count" data-cart-count>0</span></button>
       {%- endif %}
-      <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
-        <span class="sr-only">Abrir menú</span>
+      <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle data-l-open="{{ t.open_menu }}" data-l-close="{{ t.close_menu }}">
+        <span class="sr-only">{{ t.open_menu }}</span>
         {% include icon.html name="menu" class="i-open" %}{% include icon.html name="close" class="i-close" %}
       </button>
     </div>

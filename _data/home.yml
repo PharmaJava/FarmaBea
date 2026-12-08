@@ -1,0 +1,83 @@
+# Textos de la portada (es / en)
+es:
+  h1_small: Farmacia en Triana y Los Remedios · Sevilla
+  h1: "La cruz verde que se enciende a las 9"
+  h1_em: "y no se apaga hasta las 22."
+  lead: "Todos los días del año, también domingos y festivos. Arrastra la hora y mira cómo cambia la calle: así sabrás si llegas a tiempo."
+  scene_open: "Abierta"
+  scene_closed: "Cerrada"
+  scene_left: "Te quedan {t} antes del cierre."
+  scene_hurry: "¡Date prisa! Cerramos en {t}."
+  scene_opens: "Subimos la persiana a las 9:00 (en {t})."
+  scene_after: "Hemos cerrado. Volvemos mañana a las 9:00."
+  scene_holiday: "Festivo: {n}. Abrimos igual."
+  today: Hoy
+  tomorrow: Mañana
+  now: Ahora
+  shelf_kicker: La botica
+  shelf_title: "Todo lo que cabe"
+  shelf_title_em: "en nuestra estantería"
+  shelf_lead: "Cada albarelo guarda un servicio. Pulsa uno para bajarlo de la estantería."
+  who_kicker: Quién te atiende
+  who_title: "Detrás del mostrador,"
+  who_title_em: "siempre un farmacéutico"
+  who_p1: "En la Farmacia Mar del Plata te atiende siempre un farmacéutico: un profesional sanitario titulado y colegiado que revisa cada tratamiento, te explica cómo tomarlo y sabe cuándo hay que derivarte al médico."
+  who_p2: "Estamos en la calle López de Gómara, justo donde Triana se da la mano con Los Remedios, con el horario más largo del barrio: de 9 a 22 h, los 365 días."
+  who_link: Conoce la farmacia
+  rx_patient: "Paciente: vecinos de Triana y Los Remedios"
+  rx_title: "Valoración en Google"
+  rx_foot: "Ver todas las reseñas"
+  rx_stamp: reseñas
+  loc_kicker: Cómo llegar
+  loc_title: "En la esquina de López de Gómara"
+  loc_title_em: "con Veterinarios"
+  blog_kicker: Recetario
+  blog_title: "Consejos de"
+  blog_title_em: "botica"
+  blog_all: Ver todo el recetario
+  faq_kicker: Prospecto
+  faq_title: "Información para el vecino"
+  faq_warn: "Lea todo el prospecto antes de venir. Conserve este prospecto, puede que tenga que volver a leerlo. Si tiene alguna duda, consulte a su farmacéutico (estamos de 9 a 22 h)."
+  faq_comp: "Composición: farmacéuticos, consejo sin prisas y horario ininterrumpido."
+  faq_more: "¿No encuentras tu respuesta? Llámanos al"
+en:
+  h1_small: Pharmacy in Triana & Los Remedios · Seville
+  h1: "The green cross that lights up at 9 am"
+  h1_em: "and stays on until 10 pm."
+  lead: "Every day of the year, Sundays and bank holidays included. Drag the clock and watch the street change, so you know whether you'll make it in time."
+  scene_open: "Open"
+  scene_closed: "Closed"
+  scene_left: "You have {t} before we close."
+  scene_hurry: "Hurry! We close in {t}."
+  scene_opens: "Shutters go up at 9:00 (in {t})."
+  scene_after: "We're closed. Back tomorrow at 9:00."
+  scene_holiday: "Bank holiday: {n}. We're open as usual."
+  today: Today
+  tomorrow: Tomorrow
+  now: Now
+  shelf_kicker: The apothecary
+  shelf_title: "Everything that fits"
+  shelf_title_em: "on our shelves"
+  shelf_lead: "Each apothecary jar holds a service. Tap one to take it down from the shelf."
+  who_kicker: Who serves you
+  who_title: "Behind the counter,"
+  who_title_em: "always a pharmacist"
+  who_p1: "At Farmacia Mar del Plata you are always served by a pharmacist: a qualified, registered healthcare professional who checks every treatment, explains how to take it and knows when you need to see a doctor."
+  who_p2: "We are on Calle López de Gómara, right where Triana meets Los Remedios, with the longest opening hours in the neighbourhood: 9 am to 10 pm, 365 days a year."
+  who_link: About the pharmacy
+  rx_patient: "Patient: the people of Triana and Los Remedios"
+  rx_title: "Google rating"
+  rx_foot: "Read all reviews"
+  rx_stamp: reviews
+  loc_kicker: Find us
+  loc_title: "On the corner of López de Gómara"
+  loc_title_em: "and Veterinarios"
+  blog_kicker: Recipe book
+  blog_title: "Advice from"
+  blog_title_em: "the apothecary"
+  blog_all: See the whole recipe book
+  faq_kicker: Patient leaflet
+  faq_title: "Information for the neighbour"
+  faq_warn: "Read all of this leaflet before visiting. Keep this leaflet, you may need to read it again. If you have any questions, ask your pharmacist (we're here 9 am – 10 pm)."
+  faq_comp: "Contains: pharmacists, unhurried advice and non-stop opening hours."
+  faq_more: "Can't find your answer? Call us on"

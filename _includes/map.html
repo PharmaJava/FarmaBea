@@ -1,5 +1,5 @@
-{%- assign p = site.pharmacy -%}
-<div class="map" data-map data-src="https://maps.google.com/maps?q={{ p.latitude }},{{ p.longitude }}&z=17&hl=es&output=embed">
+{%- assign p = site.pharmacy -%}{%- assign t = site.data.i18n[page.lang] -%}
+<div class="map" data-map data-src="https://maps.google.com/maps?q={{ p.latitude }},{{ p.longitude }}&z=17&hl={{ page.lang }}&output=embed">
   <svg class="map-art" viewBox="0 0 400 300" aria-hidden="true">
     <rect width="400" height="300" fill="#22322D"/>
     <path d="M-10 60 C 80 40, 120 120, 70 190 S 40 300, 60 320" stroke="#2C5B74" stroke-width="38" fill="none" stroke-linecap="round"/>
@@ -15,7 +15,7 @@
   </svg>
   <span class="map-pin" aria-hidden="true">{% include logo-mark.html px=44 %}</span>
   <button class="btn btn--light map-load" type="button" data-map-load>
-    {% include icon.html name="pin" px=18 %} Ver mapa interactivo
+    {% include icon.html name="pin" px=18 %} {{ t.map_load }}
   </button>
-  <p class="map-note">Al cargar el mapa se conectará con Google Maps.</p>
+  <p class="map-note">{{ t.map_note }}</p>
 </div>

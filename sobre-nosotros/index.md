@@ -1,4 +1,5 @@
 ---
+ref: about
 title: "La farmacia · Farmacia Mar del Plata en Triana"
 breadcrumb: La farmacia
 description: "Conoce Farmacia Mar del Plata: farmacéuticos de barrio entre Triana y Los Remedios (Sevilla), abiertos los 365 días de 9:00 a 22:00 y valorada con un 5,0 en Google."

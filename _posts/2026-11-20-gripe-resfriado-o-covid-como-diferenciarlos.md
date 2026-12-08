@@ -1,4 +1,5 @@
 ---
+ref: gripe-resfriado-o-covid-como-diferenciarlos
 title: "Gripe, resfriado o COVID: cómo diferenciarlos y cuándo ir al médico"
 description: "Fiebre, mocos, dolor de garganta… Te explicamos las diferencias entre resfriado, gripe y COVID, qué puedes tomar y cuándo conviene consultar al médico."
 category: Temporada

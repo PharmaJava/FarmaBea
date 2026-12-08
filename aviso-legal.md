@@ -1,4 +1,5 @@
 ---
+ref: legal
 title: Aviso legal
 permalink: /aviso-legal/
 description: Aviso legal de la web de Farmacia Mar del Plata (Sevilla).

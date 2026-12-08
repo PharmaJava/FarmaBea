@@ -1,0 +1,206 @@
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- comment -%}
+  Escena "Triana de día y de noche". La hora se controla con el deslizador:
+  el cielo, el sol, la luna, las ventanas, la farola y la persiana cambian
+  (assets/js/main.js → initScene). Todo es SVG propio.
+{%- endcomment -%}
+<div class="scene" data-scene>
+  <svg class="scene-svg" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" role="img" aria-labelledby="scene-title">
+    <title id="scene-title">{% if page.lang == "en" %}Illustration of the street in Triana with Farmacia Mar del Plata, changing from day to night{% else %}Ilustración de la calle en Triana con la Farmacia Mar del Plata, que cambia de día a noche{% endif %}</title>
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#7FB9DA" data-sky-top/>
+        <stop offset="1" stop-color="#D8ECF2" data-sky-bot/>
+      </linearGradient>
+      <radialGradient id="sunGlow"><stop offset="0" stop-color="#FFE3A3" stop-opacity=".9"/><stop offset="1" stop-color="#FFE3A3" stop-opacity="0"/></radialGradient>
+      <radialGradient id="lampGlow"><stop offset="0" stop-color="#FFD58A" stop-opacity=".85"/><stop offset=".4" stop-color="#FFC266" stop-opacity=".25"/><stop offset="1" stop-color="#FFC266" stop-opacity="0"/></radialGradient>
+      <radialGradient id="crossGlow"><stop offset="0" stop-color="#3BE07A" stop-opacity=".8"/><stop offset="1" stop-color="#3BE07A" stop-opacity="0"/></radialGradient>
+      <linearGradient id="shopLight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1C9"/><stop offset="1" stop-color="#F7CF7A"/></linearGradient>
+      <pattern id="az2" width="20" height="20" patternUnits="userSpaceOnUse">
+        <rect width="20" height="20" fill="#F3E7C9"/>
+        <path d="M10 1 13 7 19 10 13 13 10 19 7 13 1 10 7 7z" fill="#23408E"/>
+        <circle cx="10" cy="10" r="2.4" fill="#D9A13B"/>
+        <path d="M0 0h3v3H0zM17 0h3v3h-3zM0 17h3v3H0zM17 17h3v3h-3z" fill="#A8432A"/>
+      </pattern>
+      <pattern id="az3" width="16" height="16" patternUnits="userSpaceOnUse">
+        <rect width="16" height="16" fill="#E9EEF5"/><path d="M8 1 15 8 8 15 1 8z" fill="#23408E"/><circle cx="8" cy="8" r="2" fill="#E9EEF5"/>
+      </pattern>
+      <g id="win">
+        <rect width="34" height="50" fill="#2B3B47"/>
+        <rect x="-6" y="0" width="8" height="50" fill="#2F6B4F"/><rect x="32" y="0" width="8" height="50" fill="#2F6B4F"/>
+      </g>
+      <g id="balcony">
+        <rect x="-10" y="44" width="54" height="4" fill="#1B1F22"/>
+        <path d="M-8 48v18M-2 48v18M4 48v18M10 48v18M16 48v18M22 48v18M28 48v18M34 48v18M40 48v18" stroke="#1B1F22" stroke-width="1.6"/>
+        <rect x="-10" y="64" width="54" height="3" fill="#1B1F22"/>
+      </g>
+    </defs>
+
+    <!-- cielo -->
+    <rect width="1440" height="640" fill="url(#sky)"/>
+    <g class="sc-stars" data-stars>
+      <circle cx="80" cy="60" r="1.6"/><circle cx="210" cy="120" r="1.2"/><circle cx="420" cy="40" r="1.8"/><circle cx="520" cy="96" r="1"/>
+      <circle cx="660" cy="50" r="1.4"/><circle cx="780" cy="88" r="1.1"/><circle cx="1010" cy="34" r="1.6"/><circle cx="1110" cy="110" r="1.2"/>
+      <circle cx="1300" cy="70" r="1.5"/><circle cx="1390" cy="140" r="1"/><circle cx="340" cy="170" r="1"/><circle cx="960" cy="150" r="1.2"/>
+    </g>
+    <g data-sun><circle r="90" fill="url(#sunGlow)"/><circle r="34" fill="#FFD36B"/></g>
+    <g data-moon><circle r="26" fill="#F4EEDC"/><circle cx="11" cy="-7" r="22" fill="#1A2747" data-moon-shadow/></g>
+
+    <!-- vencejos (de día) -->
+    <g class="sc-birds" data-birds fill="none" stroke="#1F2A30" stroke-width="2" stroke-linecap="round">
+      <path class="bird b1" d="M0 0q6-6 12 0q6-6 12 0"/>
+      <path class="bird b2" d="M0 0q5-5 10 0q5-5 10 0"/>
+      <path class="bird b3" d="M0 0q4-4 8 0q4-4 8 0"/>
+    </g>
+
+    <!-- horizonte: Giralda y Torre Sevilla -->
+    <g class="sc-far" fill="#9BB3BF" data-far>
+      <g transform="translate(110 0)"><path d="M318 330V150h10v-14h6v-22h-4v-8l12-14 12 14v8h-4v22h6v14h10v180z"/><path d="M340 92v-12l2-8 2 8v12z"/></g>
+      <path d="M1226 330V96c0-26 22-42 40-42s40 16 40 42v234z"/>
+      <path d="M40 330v-40h60v40zM120 330v-60h40v60zM1100 330v-50h70v50zM1350 330v-70h60v70z"/>
+    </g>
+
+    <!-- casas de Triana, izquierda -->
+    <g>
+      <rect x="0" y="340" width="252" height="220" fill="#F4F1EA"/>
+      <rect x="0" y="520" width="252" height="40" fill="url(#az3)"/>
+      <rect x="0" y="332" width="252" height="10" fill="#D9D2C2"/>
+      <use href="#win" x="40" y="380"/><use href="#balcony" x="40" y="380"/>
+      <use href="#win" x="150" y="380"/><use href="#balcony" x="150" y="380"/>
+      <rect x="96" y="460" width="46" height="100" fill="#3A2A20"/>
+
+      <rect x="252" y="300" width="248" height="260" fill="#E8B54E"/>
+      <rect x="252" y="292" width="248" height="10" fill="#A8432A"/>
+      <rect x="252" y="300" width="14" height="260" fill="#C9963A"/><rect x="486" y="300" width="14" height="260" fill="#C9963A"/>
+      <use href="#win" x="300" y="330"/><use href="#balcony" x="300" y="330"/>
+      <use href="#win" x="420" y="330"/><use href="#balcony" x="420" y="330"/>
+      <use href="#win" x="300" y="440"/><use href="#win" x="420" y="440"/>
+      <path d="M352 560v-70a14 14 0 0 1 28 0v70z" fill="#2F6B4F"/>
+    </g>
+
+    <!-- casas, derecha -->
+    <g>
+      <rect x="940" y="280" width="240" height="280" fill="#B5553A"/>
+      <rect x="940" y="272" width="240" height="10" fill="#7E3522"/>
+      <rect x="940" y="520" width="240" height="40" fill="#8D3F2A"/>
+      <use href="#win" x="990" y="310"/><use href="#balcony" x="990" y="310"/>
+      <use href="#win" x="1100" y="310"/><use href="#balcony" x="1100" y="310"/>
+      <use href="#win" x="990" y="420"/><use href="#win" x="1100" y="420"/>
+
+      <rect x="1180" y="330" width="260" height="230" fill="#F4F1EA"/>
+      <rect x="1180" y="322" width="260" height="10" fill="#D9D2C2"/>
+      <rect x="1180" y="330" width="260" height="22" fill="url(#az3)"/>
+      <use href="#win" x="1230" y="380"/><use href="#balcony" x="1230" y="380"/>
+      <use href="#win" x="1350" y="380"/><use href="#balcony" x="1350" y="380"/>
+      <rect x="1290" y="470" width="44" height="90" fill="#3A2A20"/>
+    </g>
+
+    <!-- edificio de la farmacia -->
+    <g>
+      <rect x="520" y="130" width="400" height="430" fill="#FBF8F2"/>
+      <rect x="512" y="122" width="416" height="12" fill="#D9D2C2"/>
+      <g>
+        <use href="#win" x="562" y="160"/><use href="#balcony" x="562" y="160"/>
+        <use href="#win" x="702" y="160"/><use href="#balcony" x="702" y="160"/>
+        <use href="#win" x="842" y="160"/><use href="#balcony" x="842" y="160"/>
+        <use href="#win" x="562" y="250"/><use href="#balcony" x="562" y="250"/>
+        <use href="#win" x="702" y="250"/><use href="#balcony" x="702" y="250"/>
+        <use href="#win" x="842" y="250"/><use href="#balcony" x="842" y="250"/>
+      </g>
+      <!-- planta baja -->
+      <rect x="520" y="352" width="400" height="34" fill="url(#az2)"/>
+      <rect x="520" y="386" width="400" height="4" fill="#A8432A"/>
+      <text x="720" y="426" text-anchor="middle" class="sc-sign">FARMACIA</text>
+      <path d="M528 440h384l10 22H518z" fill="#0E5E5B"/><rect x="518" y="462" width="404" height="6" fill="#0A4845"/>
+      <text x="720" y="456" text-anchor="middle" class="sc-awning">MAR DEL PLATA</text>
+      <!-- escaparate -->
+      <rect x="548" y="480" width="110" height="80" fill="#24312C"/>
+      <rect x="552" y="484" width="102" height="76" fill="#CFE0DC"/>
+      <g stroke="#0E5E5B" stroke-width="3"><path d="M556 510h94M556 536h94"/></g>
+      <g><rect x="562" y="494" width="8" height="16" fill="#23408E"/><rect x="576" y="492" width="10" height="18" fill="#fff"/><rect x="592" y="497" width="7" height="13" fill="#A8432A"/><rect x="606" y="493" width="12" height="17" fill="#D9A13B"/><rect x="624" y="497" width="8" height="13" fill="#9DB08F"/>
+         <rect x="562" y="520" width="12" height="16" fill="#fff"/><rect x="580" y="523" width="8" height="13" fill="#0E5E5B"/><rect x="594" y="518" width="10" height="18" fill="#E79B8C"/><rect x="610" y="521" width="12" height="15" fill="#23408E"/></g>
+      <!-- puerta -->
+      <rect x="680" y="476" width="110" height="84" fill="#24312C"/>
+      <rect x="684" y="480" width="102" height="80" fill="#CFE0DC"/>
+      <g><rect x="700" y="526" width="70" height="30" fill="#FBF8F2"/><rect x="700" y="526" width="70" height="4" fill="#0E5E5B"/></g>
+      <!-- escaparate derecho -->
+      <rect x="812" y="480" width="80" height="80" fill="#24312C"/>
+      <rect x="816" y="484" width="72" height="76" fill="#CFE0DC"/>
+      <rect x="826" y="494" width="52" height="40" fill="#fff" opacity=".8"/><text x="852" y="518" text-anchor="middle" class="sc-poster">9–22</text>
+      <!-- persianas -->
+      <g class="sc-shutter" data-shutter>
+        <rect x="548" y="476" width="110" height="84" fill="#8C939A"/>
+        <rect x="680" y="476" width="110" height="84" fill="#8C939A"/>
+        <rect x="812" y="476" width="80" height="84" fill="#8C939A"/>
+        <g stroke="#727A82" stroke-width="2"><path d="M548 486h344M548 496h344M548 506h344M548 516h344M548 526h344M548 536h344M548 546h344"/></g>
+      </g>
+    </g>
+
+    <!-- naranjo y farola -->
+    <g>
+      <rect x="1090" y="470" width="12" height="90" fill="#5A3E2B"/>
+      <circle cx="1096" cy="446" r="52" fill="#2F6B3F"/><circle cx="1062" cy="466" r="32" fill="#2F6B3F"/><circle cx="1132" cy="462" r="34" fill="#2F6B3F"/>
+      <g fill="#F28C28"><circle cx="1076" cy="430" r="6"/><circle cx="1110" cy="420" r="6"/><circle cx="1120" cy="458" r="6"/><circle cx="1060" cy="466" r="5"/><circle cx="1094" cy="472" r="6"/><circle cx="1140" cy="440" r="5"/></g>
+      <rect x="452" y="380" width="8" height="180" fill="#1B1F22"/>
+      <path d="M440 380h32l-6-22h-20z" fill="#1B1F22"/><rect x="446" y="376" width="20" height="6" fill="#F6E7B8" data-lamp-bulb/>
+    </g>
+
+    <!-- calle -->
+    <rect x="0" y="560" width="1440" height="30" fill="#D9CFBC"/>
+    <g stroke="#C9BEA8" stroke-width="1.5"><path d="M0 574h1440M80 560v30M200 560v30M320 560v30M440 560v30M560 560v30M680 560v30M800 560v30M920 560v30M1040 560v30M1160 560v30M1280 560v30M1400 560v30"/></g>
+    <rect x="0" y="590" width="1440" height="50" fill="#4A4F52"/>
+    <path d="M0 615h1440" stroke="#F6E7B8" stroke-width="3" stroke-dasharray="40 30" opacity=".7"/>
+
+    <!-- velo de noche (todo lo que va después "brilla") -->
+    <rect width="1440" height="640" fill="#0A1430" opacity="0" data-tint/>
+
+    <!-- luces -->
+    <g class="sc-lights" data-lights fill="#FFD27A">
+      <rect x="40" y="380" width="34" height="50" style="--d:.1"/><rect x="300" y="440" width="34" height="50" style="--d:.5"/>
+      <rect x="420" y="330" width="34" height="50" style="--d:.3"/><rect x="702" y="160" width="34" height="50" style="--d:.7"/>
+      <rect x="562" y="250" width="34" height="50" style="--d:.2"/><rect x="842" y="250" width="34" height="50" style="--d:.9"/>
+      <rect x="990" y="420" width="34" height="50" style="--d:.4"/><rect x="990" y="310" width="34" height="50" style="--d:.6"/>
+      <rect x="1350" y="380" width="34" height="50" style="--d:.8"/>
+    </g>
+    <circle cx="456" cy="384" r="120" fill="url(#lampGlow)" data-lamp/>
+    <g data-shop-light>
+      <rect x="552" y="484" width="102" height="76" fill="url(#shopLight)" opacity=".85"/>
+      <rect x="684" y="480" width="102" height="80" fill="url(#shopLight)" opacity=".9"/>
+      <rect x="816" y="484" width="72" height="76" fill="url(#shopLight)" opacity=".85"/>
+      <path d="M552 560h340l60 30H492z" fill="#FFD27A" opacity=".25"/>
+    </g>
+    <!-- cruz verde -->
+    <g transform="translate(900 410)">
+      <circle r="60" fill="url(#crossGlow)" data-cross-glow class="sc-cross-glow"/>
+      <rect x="-3" y="-34" width="6" height="12" fill="#5d6a64"/>
+      <path d="M-8-22h16v14h14v16H8v14H-8V8h-14V-8h14z" fill="#2BC160" data-cross/>
+    </g>
+    <!-- gato de Triana (solo de noche) -->
+    <g data-cat transform="translate(810 560)">
+      <path d="M0 0c0-14 4-24 12-28l-2-10 7 6 7-6-2 10c8 4 12 14 12 28z" fill="#111"/>
+      <path d="M36 -2c10 0 14-8 10-14" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <circle cx="13" cy="-24" r="1.8" fill="#C8F75B"/><circle cx="21" cy="-24" r="1.8" fill="#C8F75B"/>
+    </g>
+  </svg>
+
+  <div class="scene-bubble" data-scene-bubble aria-live="polite">
+    <span class="bubble-time" data-scene-time>--:--</span>
+    <span class="bubble-verdict" data-scene-verdict></span>
+    <span class="bubble-extra" data-scene-extra></span>
+  </div>
+</div>
+
+<div class="scene-controls" data-scene-controls>
+  <div class="wrap scene-controls-inner">
+    <div class="scene-days" role="radiogroup" aria-label="{% if page.lang == 'en' %}Day{% else %}Día{% endif %}" data-scene-days></div>
+    <div class="scene-range">
+      <label for="scene-time" class="scene-range-label">{% if page.lang == "en" %}Drag the time{% else %}Arrastra la hora{% endif %}</label>
+      <div class="scene-track">
+        <input id="scene-time" type="range" min="0" max="1439" step="15" value="720" data-scene-range>
+        <span class="scene-open-band" aria-hidden="true"></span>
+      </div>
+      <div class="scene-scale" aria-hidden="true">{% for h in (0..24) %}{% assign m = h | modulo: 6 %}{% if m == 0 or h == 9 or h == 22 %}<span style="left:{{ h | times: 100.0 | divided_by: 24 }}%"{% if h == 9 or h == 22 %} class="o"{% endif %}>{{ h }}</span>{% endif %}{% endfor %}</div>
+    </div>
+    <button type="button" class="chip chip--now" data-scene-now>{% include icon.html name="clock" px=16 %} {% if page.lang == "en" %}Now{% else %}Ahora{% endif %}</button>
+  </div>
+</div>

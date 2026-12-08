@@ -98,14 +98,24 @@ author:
   url: /sobre-nosotros/
 
 defaults:
-  - scope: { path: "", type: posts }
-    values:
-      layout: post
-      image: /assets/img/og-default.png
   - scope: { path: "" }
     values:
       layout: page
+      lang: es
       image: /assets/img/og-default.png
+  - scope: { path: "", type: posts }
+    values:
+      layout: post
+      lang: es
+  - scope: { path: "en" }
+    values:
+      lang: en
+      locale: en_GB
+  - scope: { path: "_posts/en", type: posts }
+    values:
+      lang: en
+      locale: en_GB
+      permalink: /en/blog/:title/
 
 plugins:
   - jekyll-seo-tag

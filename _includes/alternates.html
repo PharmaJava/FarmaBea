@@ -1,0 +1,8 @@
+{%- comment -%} Busca la traducción de la página actual (mismo `ref`) {%- endcomment -%}
+{%- assign alt_url = nil -%}
+{%- if page.ref -%}
+  {%- assign pool = site.pages | concat: site.posts -%}
+  {%- for x in pool -%}
+    {%- if x.ref == page.ref and x.lang != page.lang -%}{%- assign alt_url = x.url -%}{%- endif -%}
+  {%- endfor -%}
+{%- endif -%}

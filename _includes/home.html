@@ -1,0 +1,147 @@
+{%- assign p = site.pharmacy -%}
+{%- assign lang = page.lang | default: "es" -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- assign h = site.data.home[lang] -%}
+
+<!-- ============ HERO: Triana de día y de noche ============ -->
+<section class="hero" data-hero
+  data-l-open="{{ h.scene_open }}" data-l-closed="{{ h.scene_closed }}" data-l-left="{{ h.scene_left }}" data-l-hurry="{{ h.scene_hurry }}"
+  data-l-opens="{{ h.scene_opens }}" data-l-after="{{ h.scene_after }}" data-l-holiday="{{ h.scene_holiday }}" data-l-today="{{ h.today }}" data-l-tomorrow="{{ h.tomorrow }}">
+  <div class="wrap hero-head">
+    <h1 class="hero-title">
+      <span class="hero-small reveal">{{ h.h1_small }}</span>
+      <span class="hero-big reveal">{{ h.h1 }} <em>{{ h.h1_em }}</em></span>
+    </h1>
+    <div class="hero-side reveal">
+      <p class="lead">{{ h.lead }}</p>
+      <div class="hero-actions">
+        <a class="btn btn--solid" href="tel:{{ p.phone | remove: ' ' }}">{% include icon.html name="phone" px=18 %} {{ p.phone_display }}</a>
+        <a class="btn btn--ghost" href="{{ t.urls.contact | relative_url }}">{% include icon.html name="pin" px=18 %} {{ t.directions }}</a>
+      </div>
+      <ul class="trust">
+        <li><a href="{{ p.maps_url }}" target="_blank" rel="noopener"><span class="stars">{% for i in (1..5) %}{% include icon.html name="star" px=14 %}{% endfor %}</span> <strong>{{ p.google_rating }}</strong> · {{ p.google_reviews_count }} {{ t.reviews_google }}</a></li>
+        {%- if p.wheelchair %}<li>{% include icon.html name="access" px=18 %} {{ t.accessible }}</li>{% endif %}
+      </ul>
+    </div>
+  </div>
+  {% include scene.html %}
+</section>
+
+<!-- ============ ESTANTERÍA DE BOTICA ============ -->
+<section class="sec sec--shelf" id="servicios" aria-labelledby="shelf-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">{{ h.shelf_kicker }}</p>
+      <h2 class="section-title" id="shelf-title">{{ h.shelf_title }} <em>{{ h.shelf_title_em }}</em></h2>
+      <p class="lead">{{ h.shelf_lead }}</p>
+    </div>
+    {% include shelf.html %}
+  </div>
+</section>
+
+<!-- ============ QUIÉN TE ATIENDE + RECETA DE RESEÑAS ============ -->
+<section class="sec sec--who" aria-labelledby="who-title">
+  <div class="wrap who-grid">
+    <div class="who-copy">
+      <p class="kicker">{{ h.who_kicker }}</p>
+      <h2 class="section-title" id="who-title">{{ h.who_title }} <em>{{ h.who_title_em }}</em></h2>
+      <p>{{ h.who_p1 }}</p>
+      <p>{{ h.who_p2 }}</p>
+      <a class="link-arrow" href="{{ t.urls.about | relative_url }}">{{ h.who_link }} {% include icon.html name="arrow" px=16 %}</a>
+    </div>
+
+    <figure class="rx-pad reveal">
+      <div class="rx-head">
+        <span class="rx-logo">{% include logo-mark.html px=36 %}</span>
+        <span><strong>Farmacia Mar del Plata</strong><br>{{ p.street }} · {{ p.city }}</span>
+      </div>
+      <p class="rx-patient">{{ h.rx_patient }}</p>
+      <p class="rx-rp">Rp/</p>
+      <ul class="rx-lines">
+        {%- if lang == "en" %}
+        <li>“Professional and friendly with every customer.”</li>
+        <li>“Great professionals, excellent service and so kind.”</li>
+        <li>“Wonderful care, both professional and human.”</li>
+        {%- else %}
+        <li>«Profesionalidad y buen trato con el cliente.»</li>
+        <li>«Grandes profesionales y excelente servicio y simpatía.»</li>
+        <li>«Magnífico el trato recibido, tanto profesional como humano.»</li>
+        {%- endif %}
+      </ul>
+      <div class="rx-stamp" aria-label="{{ p.google_rating }} / 5 · {{ p.google_reviews_count }} {{ t.reviews_google }}">
+        <span class="rx-stamp-n">{{ p.google_rating }}</span>
+        <span class="rx-stamp-s">{% for i in (1..5) %}★{% endfor %}</span>
+        <span class="rx-stamp-c">{{ p.google_reviews_count }} {{ h.rx_stamp }}</span>
+      </div>
+      <figcaption class="rx-foot">
+        <span>{{ h.rx_title }}{% if lang == "en" %} · quotes translated from Spanish{% endif %}</span>
+        <a href="{% if p.social.google_reviews != '' %}{{ p.social.google_reviews }}{% else %}{{ p.maps_url }}{% endif %}" target="_blank" rel="noopener">{{ h.rx_foot }} {% include icon.html name="arrow-up" px=14 %}</a>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ UBICACIÓN ============ -->
+<section class="sec sec--ink" id="donde" aria-labelledby="loc-title">
+  <div class="wrap location-grid">
+    <div>
+      <p class="kicker kicker--light">{{ h.loc_kicker }}</p>
+      <h2 class="section-title" id="loc-title">{{ h.loc_title }} <em>{{ h.loc_title_em }}</em></h2>
+      <address class="loc-address">
+        {% include icon.html name="pin" %}
+        <span>{{ p.street }}<br>{{ p.postal_code }} {{ p.city }}</span>
+      </address>
+      <p class="loc-zones">{{ t.near }} {% for z in p.nearby %}<span>{{ z }}</span>{% endfor %}</p>
+      <div class="loc-actions">
+        <a class="btn btn--light" href="https://www.google.com/maps/dir/?api=1&destination={{ p.latitude }},{{ p.longitude }}" target="_blank" rel="noopener">{% include icon.html name="walk" px=18 %} {{ t.directions }}</a>
+        <a class="btn btn--outline-light" href="tel:{{ p.phone | remove: ' ' }}">{% include icon.html name="phone" px=18 %} {{ p.phone_display }}</a>
+      </div>
+    </div>
+    {% include map.html %}
+  </div>
+</section>
+
+<!-- ============ RECETARIO (BLOG) ============ -->
+{%- assign posts = site.posts | where: "lang", lang %}
+{%- if posts.size > 0 %}
+<section class="sec" aria-labelledby="blog-title">
+  <div class="wrap">
+    <div class="sec-head sec-head--row">
+      <div>
+        <p class="kicker">{{ h.blog_kicker }}</p>
+        <h2 class="section-title" id="blog-title">{{ h.blog_title }} <em>{{ h.blog_title_em }}</em></h2>
+      </div>
+      <a class="link-arrow" href="{{ t.urls.blog | relative_url }}">{{ h.blog_all }} {% include icon.html name="arrow" px=16 %}</a>
+    </div>
+    <div class="recetario">
+      {%- for post in posts limit:3 %}{% include post-card.html post=post n=forloop.index %}{% endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+<!-- ============ PROSPECTO (FAQ) ============ -->
+<section class="sec sec--leaflet" id="preguntas" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="leaflet reveal">
+      <header class="leaflet-head">
+        <p class="leaflet-kicker">{{ h.faq_kicker }}</p>
+        <h2 class="leaflet-title" id="faq-title">{{ h.faq_title }}</h2>
+        <p class="leaflet-sub"><strong>Farmacia Mar del Plata</strong> · 9:00–22:00 · 365</p>
+        <p class="leaflet-warn">{{ h.faq_warn }}</p>
+      </header>
+      <div class="leaflet-body">
+        {%- for f in site.data.faq[lang] %}
+        <details class="acc-item"{% if forloop.first %} open{% endif %}>
+          <summary><span class="acc-n">{{ forloop.index }}.</span><span class="acc-q">{{ f.q }}</span><span class="acc-plus" aria-hidden="true"></span></summary>
+          <div class="acc-body"><p>{{ f.a }}</p></div>
+        </details>
+        {%- endfor %}
+      </div>
+      <footer class="leaflet-foot">
+        <p>{{ h.faq_comp }}</p>
+        <p>{{ h.faq_more }} <a href="tel:{{ p.phone | remove: ' ' }}">{{ p.phone_display }}</a>.</p>
+      </footer>
+    </div>
+  </div>
+</section>

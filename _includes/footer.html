@@ -1,21 +1,22 @@
 {%- assign p = site.pharmacy -%}
+{%- assign lang = page.lang | default: "es" -%}
+{%- assign t = site.data.i18n[lang] -%}
 <footer class="site-footer">
   {% include tile-band.html %}
   <div class="wrap footer-grid">
     <div class="footer-brand">
-      <a class="brand brand--light" href="{{ '/' | relative_url }}">
+      <a class="brand brand--light" href="{{ t.home | relative_url }}">
         {% include logo-mark.html px=48 %}
         <span class="brand-text"><span class="brand-small">Farmacia</span><span class="brand-name">Mar del Plata</span></span>
       </a>
-      <p class="footer-claim">Tu farmacia entre Triana y Los Remedios. <em>Abierta cuando la necesitas.</em></p>
+      <p class="footer-claim">{{ t.claim }} <em>{{ t.claim_em }}</em></p>
       <a class="rating-chip" href="{{ p.maps_url }}" target="_blank" rel="noopener">
         <span class="stars">{% for i in (1..5) %}{% include icon.html name="star" px=14 %}{% endfor %}</span>
-        <strong>{{ p.google_rating }}</strong> en Google · {{ p.google_reviews_count }} reseñas
+        <strong>{{ p.google_rating }}</strong> · {{ p.google_reviews_count }} {{ t.reviews_google }}
       </a>
     </div>
-
     <div>
-      <h2 class="footer-h">Dónde estamos</h2>
+      <h2 class="footer-h">{{ t.where }}</h2>
       <address class="nap">
         <strong>{{ p.name }}</strong><br>
         {{ p.street }}<br>
@@ -23,35 +24,31 @@
         <a href="tel:{{ p.phone | remove: ' ' }}">{{ p.phone_display }}</a>
         {%- if p.email != "" %}<br><a href="mailto:{{ p.email }}">{{ p.email }}</a>{% endif %}
       </address>
-      <a class="link-arrow" href="{{ p.maps_url }}" target="_blank" rel="noopener">Abrir en Google Maps {% include icon.html name="arrow-up" px=16 %}</a>
+      <a class="link-arrow" href="{{ p.maps_url }}" target="_blank" rel="noopener">{{ t.open_maps }} {% include icon.html name="arrow-up" px=16 %}</a>
     </div>
-
     <div>
-      <h2 class="footer-h">Horario</h2>
+      <h2 class="footer-h">{{ t.hours }}</h2>
       <p class="footer-hours"><span class="big-hours">9<sup>:00</sup>–22<sup>:00</sup></span>
-      Lunes a domingo<br>Festivos incluidos · 365 días</p>
+      {{ t.every_day }}<br>{{ t.holidays_365 }}</p>
     </div>
-
     <div>
-      <h2 class="footer-h">Explora</h2>
+      <h2 class="footer-h">{{ t.explore }}</h2>
       <ul class="footer-links">
-        <li><a href="{{ '/servicios/' | relative_url }}">Servicios</a></li>
-        <li><a href="{{ '/blog/' | relative_url }}">Blog de salud</a></li>
-        <li><a href="{{ '/sobre-nosotros/' | relative_url }}">La farmacia</a></li>
-        <li><a href="{{ '/contacto/' | relative_url }}">Cómo llegar</a></li>
-        <li><a href="{{ '/farmacia-abierta-domingos-festivos-sevilla/' | relative_url }}">Farmacia abierta en festivos</a></li>
+        <li><a href="{{ t.urls.services | relative_url }}">{{ t.nav_services }}</a></li>
+        <li><a href="{{ t.urls.blog | relative_url }}">{{ t.nav_blog }}</a></li>
+        <li><a href="{{ t.urls.about | relative_url }}">{{ t.nav_about }}</a></li>
+        <li><a href="{{ t.urls.contact | relative_url }}">{{ t.nav_contact }}</a></li>
+        <li><a href="{{ t.urls.holidays | relative_url }}">{{ t.open_holidays_page }}</a></li>
       </ul>
     </div>
   </div>
-
   <div class="wrap footer-legal">
     <p>© {{ site.time | date: '%Y' }} {{ p.name }} · {{ p.city }}{% if p.autorizacion != "" %} · Autorización sanitaria nº {{ p.autorizacion }}{% endif %}</p>
     <ul>
-      <li><a href="{{ '/aviso-legal/' | relative_url }}">Aviso legal</a></li>
-      <li><a href="{{ '/privacidad/' | relative_url }}">Privacidad</a></li>
-      <li><a href="{{ '/cookies/' | relative_url }}">Cookies</a></li>
+      <li><a href="{{ t.urls.legal | relative_url }}">{{ t.legal }}</a></li>
+      <li><a href="{{ t.urls.privacy | relative_url }}">{{ t.privacy }}</a></li>
+      <li><a href="{{ t.urls.cookies | relative_url }}">{{ t.cookies }}</a></li>
     </ul>
   </div>
 </footer>
-
-<a class="fab-call" href="tel:{{ p.phone | remove: ' ' }}" aria-label="Llamar a la farmacia">{% include icon.html name="phone" %}</a>
+<a class="fab-call" href="tel:{{ p.phone | remove: ' ' }}" aria-label="{{ t.call }}">{% include icon.html name="phone" %}</a>

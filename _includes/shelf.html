@@ -1,0 +1,28 @@
+{%- assign lang = page.lang | default: "es" -%}
+{%- assign t = site.data.i18n[lang] -%}
+<div class="botica" data-shelf>
+  <div class="shelf-wrap">
+    {%- assign rows = site.data.servicios | size | divided_by: 2.0 | ceil -%}
+    {%- for row in (1..2) %}
+    {%- assign off = row | minus: 1 | times: rows %}
+    <div class="shelf" role="tablist" aria-label="{{ t.nav_services }}">
+      {%- for s in site.data.servicios limit: rows offset: off %}
+      <button class="jar-btn" type="button" role="tab" id="tab-{{ s.id }}" aria-controls="svc-panel" aria-selected="{% if row == 1 and forloop.first %}true{% else %}false{% endif %}"
+        data-jar="{{ s.id }}" data-name="{{ s[lang].name | escape }}" data-tag="{{ s[lang].tag | escape }}" data-long="{{ s[lang].long | escape }}" style="--i:{{ forloop.index0 }}">
+        {% include albarelo.html s=s lang=lang %}
+        <span class="sr-only">{{ s[lang].name }}</span>
+      </button>
+      {%- endfor %}
+    </div>
+    <div class="plank" aria-hidden="true"></div>
+    {%- endfor %}
+  </div>
+  {%- assign first = site.data.servicios.first %}
+  <article class="tag-card" id="svc-panel" role="tabpanel" aria-live="polite" data-shelf-panel>
+    <span class="tag-hole" aria-hidden="true"></span>
+    <p class="tag-kind" data-shelf-tag>{{ first[lang].tag }}</p>
+    <h3 class="tag-name" data-shelf-name>{{ first[lang].name }}</h3>
+    <p class="tag-long" data-shelf-long>{{ first[lang].long }}</p>
+    <a class="link-arrow" href="{{ t.urls.services | relative_url }}">{% if lang == "en" %}All services{% else %}Ver todos los servicios{% endif %} {% include icon.html name="arrow" px=16 %}</a>
+  </article>
+</div>

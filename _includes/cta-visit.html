@@ -1,11 +1,11 @@
-{%- assign p = site.pharmacy -%}
+{%- assign p = site.pharmacy -%}{%- assign t = site.data.i18n[page.lang] -%}
 <aside class="cta-visit reveal">
   <div class="cta-visit-text">
-    <p class="kicker">¿Te queda alguna duda?</p>
-    <p class="cta-visit-title">Pásate por la farmacia o llámanos.<br><em>Estamos de 9 a 22 h, todos los días.</em></p>
+    <p class="kicker">{{ t.cta_kicker }}</p>
+    <p class="cta-visit-title">{{ t.cta_title }}<br><em>{{ t.cta_em }}</em></p>
   </div>
   <div class="cta-visit-actions">
     <a class="btn btn--solid" href="tel:{{ p.phone | remove: ' ' }}">{% include icon.html name="phone" px=18 %} {{ p.phone_display }}</a>
-    <a class="btn btn--ghost" href="{{ '/contacto/' | relative_url }}">Cómo llegar {% include icon.html name="arrow" px=18 %}</a>
+    <a class="btn btn--ghost" href="{{ t.urls.contact | relative_url }}">{{ t.directions }} {% include icon.html name="arrow" px=18 %}</a>
   </div>
 </aside>

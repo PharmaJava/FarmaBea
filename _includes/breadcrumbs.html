@@ -1,8 +1,9 @@
-<nav class="crumbs" aria-label="Migas de pan">
+{%- assign t = site.data.i18n[page.lang] -%}
+<nav class="crumbs" aria-label="Breadcrumb">
   <ol>
-    <li><a href="{{ '/' | relative_url }}">Inicio</a></li>
+    <li><a href="{{ t.home | relative_url }}">{{ t.home_label }}</a></li>
     {%- if page.collection == "posts" %}
-    <li><a href="{{ '/blog/' | relative_url }}">Blog</a></li>
+    <li><a href="{{ t.urls.blog | relative_url }}">Blog</a></li>
     {%- endif %}
     <li aria-current="page">{{ page.breadcrumb | default: page.title }}</li>
   </ol>

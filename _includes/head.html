@@ -1,10 +1,12 @@
 {%- assign p = site.pharmacy -%}
 <meta charset="utf-8">
-<script>document.documentElement.classList.add("js")</script>
+<script>
+/* Tema día/noche antes de pintar: según la hora del sol en Sevilla (o la elección del visitante) */
+(function(d){d.classList.add("js");try{var s=sessionStorage.getItem("fmdp-theme");if(!s){var f=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Madrid",hour:"2-digit",minute:"2-digit",month:"numeric",hour12:false}).formatToParts(new Date()),o={};f.forEach(function(p){o[p.type]=p.value});var m=(+o.hour%24)*60+ +o.minute,mo=+o.month-1,R=[515,495,460,480,445,425,440,465,490,515,485,505],S=[1100,1135,1165,1250,1275,1300,1300,1275,1235,1190,1095,1085];s=(m<R[mo]||m>=S[mo])?"night":"day"}d.dataset.theme=s}catch(e){d.dataset.theme="day"}})(document.documentElement);
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F2EBDD" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16201C" media="(prefers-color-scheme: dark)">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F5EFE3">
+<meta name="color-scheme" content="light dark">
 <meta name="format-detection" content="telephone=yes">
 {%- if page.noindex or page.layout == "404" %}
 <meta name="robots" content="noindex, follow">
@@ -33,6 +35,19 @@
 <link rel="icon" href="{{ '/assets/img/favicon-32.png' | relative_url }}" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
 <link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}">
-<link rel="alternate" type="application/rss+xml" title="Blog de {{ p.name }}" href="{{ '/blog/feed.xml' | relative_url }}">
+<link rel="alternate" type="application/rss+xml" title="Blog · {{ p.name }}" href="{{ '/blog/feed.xml' | relative_url }}">
 
+{%- include alternates.html -%}
+{%- if alt_url %}
+{%- assign es_url = page.url -%}{%- assign en_url = alt_url -%}
+{%- if page.lang == "en" %}{% assign es_url = alt_url %}{% assign en_url = page.url %}{% endif %}
+<link rel="alternate" hreflang="es" href="{{ es_url | absolute_url }}">
+<link rel="alternate" hreflang="en" href="{{ en_url | absolute_url }}">
+<link rel="alternate" hreflang="x-default" href="{{ es_url | absolute_url }}">
+{%- endif %}
+{%- if page.lang == "en" %}
+<meta property="og:locale:alternate" content="es_ES">
+{%- else %}
+<meta property="og:locale:alternate" content="en_GB">
+{%- endif %}
 {% include schema.html %}

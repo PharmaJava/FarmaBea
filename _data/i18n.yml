@@ -1,0 +1,143 @@
+# Textos de la interfaz en español (es) e inglés (en)
+es:
+  html_lang: es
+  home: /
+  skip: Saltar al contenido
+  nav_services: Servicios
+  nav_blog: Blog de salud
+  nav_about: La farmacia
+  nav_contact: Cómo llegar
+  nav_shop: Tienda
+  home_label: Inicio
+  open_menu: Abrir menú
+  close_menu: Cerrar menú
+  other_lang: English
+  other_lang_short: EN
+  theme_day: Día
+  theme_night: Noche
+  theme_label: Cambiar entre día y noche
+  open: Abierta
+  closed: Cerrada
+  until: hasta
+  opens: abre
+  call: Llamar
+  directions: Cómo llegar
+  open_maps: Abrir en Google Maps
+  reviews_google: reseñas en Google
+  accessible: Entrada accesible
+  holidays_incl: Festivos incluidos
+  where: Dónde estamos
+  hours: Horario
+  explore: Explora
+  every_day: Lunes a domingo
+  holidays_365: Festivos incluidos · 365 días
+  claim: "Tu farmacia entre Triana y Los Remedios."
+  claim_em: "De día y de noche, hasta las 22 h."
+  legal: Aviso legal
+  privacy: Privacidad
+  cookies: Cookies
+  open_holidays_page: Farmacia abierta en festivos
+  read_article: Leer artículo
+  keep_reading: Sigue leyendo
+  min_read: min de lectura
+  by: Por
+  updated: Actualizado el
+  in_article: En este artículo
+  share: "Compartir:"
+  copy_link: Copiar enlace
+  copied: ¡Copiado!
+  disclaimer: Este artículo es divulgativo y no sustituye el consejo de tu médico o farmacéutico. Ante cualquier síntoma que no mejore, consulta con un profesional sanitario.
+  cta_kicker: ¿Te queda alguna duda?
+  cta_title: Pásate o llámanos.
+  cta_em: Te atiende siempre un farmacéutico, de 9 a 22 h.
+  map_load: Ver mapa interactivo
+  map_note: Al cargar el mapa se conectará con Google Maps.
+  near: "Cerca de:"
+  all: Todos
+  search_blog: "Buscar: resfriado, piel, bebé…"
+  search_label: Buscar en el blog
+  no_results: No hemos encontrado artículos con esa búsqueda. ¿Nos lo preguntas en la farmacia?
+  months: [enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre]
+  days: [Lunes, Martes, Miércoles, Jueves, Viernes, Sábado, Domingo]
+  author: Equipo de Farmacia Mar del Plata
+  urls:
+    services: /servicios/
+    blog: /blog/
+    about: /sobre-nosotros/
+    contact: /contacto/
+    holidays: /farmacia-abierta-domingos-festivos-sevilla/
+    legal: /aviso-legal/
+    privacy: /privacidad/
+    cookies: /cookies/
+    shop: /tienda/
+en:
+  html_lang: en
+  home: /en/
+  skip: Skip to content
+  nav_services: Services
+  nav_blog: Health blog
+  nav_about: The pharmacy
+  nav_contact: Find us
+  nav_shop: Shop
+  home_label: Home
+  open_menu: Open menu
+  close_menu: Close menu
+  other_lang: Español
+  other_lang_short: ES
+  theme_day: Day
+  theme_night: Night
+  theme_label: Switch between day and night
+  open: Open
+  closed: Closed
+  until: until
+  opens: opens
+  call: Call
+  directions: Directions
+  open_maps: Open in Google Maps
+  reviews_google: reviews on Google
+  accessible: Step-free access
+  holidays_incl: Bank holidays too
+  where: Where we are
+  hours: Opening hours
+  explore: Explore
+  every_day: Monday to Sunday
+  holidays_365: Bank holidays included · 365 days
+  claim: "Your pharmacy between Triana and Los Remedios."
+  claim_em: "Day and night, until 10 pm."
+  legal: Legal notice
+  privacy: Privacy
+  cookies: Cookies
+  open_holidays_page: Pharmacy open on Sundays
+  read_article: Read article
+  keep_reading: Keep reading
+  min_read: min read
+  by: By
+  updated: Updated on
+  in_article: In this article
+  share: "Share:"
+  copy_link: Copy link
+  copied: Copied!
+  disclaimer: This article is for general information and does not replace advice from your doctor or pharmacist. If symptoms do not improve, please see a healthcare professional.
+  cta_kicker: Still have questions?
+  cta_title: Drop in or give us a call.
+  cta_em: You are always served by a pharmacist, 9 am to 10 pm.
+  map_load: Show interactive map
+  map_note: Loading the map connects to Google Maps.
+  near: "Near:"
+  all: All
+  search_blog: "Search: cold, skin, baby…"
+  search_label: Search the blog
+  no_results: No articles match your search. Why not ask us at the pharmacy?
+  months: [January, February, March, April, May, June, July, August, September, October, November, December]
+  days: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
+  author: Farmacia Mar del Plata team
+  urls:
+    services: /en/services/
+    blog: /en/blog/
+    about: /en/about/
+    contact: /en/find-us/
+    holidays: /en/pharmacy-open-sundays-seville/
+    legal: /en/legal-notice/
+    privacy: /en/privacy/
+    cookies: /en/cookies/
+    shop: /en/shop/

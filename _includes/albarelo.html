@@ -1,0 +1,13 @@
+{%- assign s = include.s -%}{%- assign tx = s[include.lang] -%}
+<svg class="jar jar--{{ s.jar }}" viewBox="0 0 120 196" aria-hidden="true">
+  <path class="jar-cloth" d="M30 34C30 18 90 18 90 34l4 8H26z"/>
+  <path class="jar-string" d="M28 40h64" />
+  <path class="jar-body" d="M36 40H84C92 44 96 52 96 64C96 84 86 96 86 112C86 128 96 140 96 160C96 178 90 186 80 186H40C30 186 24 178 24 160C24 140 34 128 34 112C34 96 24 84 24 64C24 52 28 44 36 40Z"/>
+  <path class="jar-band" d="M27 54H93C95 58 96 61 96 64C96 70 95 74 93 78H27C25 74 24 70 24 64C24 61 25 58 27 54Z"/>
+  <path class="jar-band" d="M27 150H93C95 154 96 157 96 160C96 166 95 170 93 174H27C25 170 24 166 24 160C24 157 25 154 27 150Z"/>
+  <g class="jar-dots"><circle cx="40" cy="66" r="3"/><circle cx="60" cy="66" r="3"/><circle cx="80" cy="66" r="3"/><circle cx="40" cy="162" r="3"/><circle cx="60" cy="162" r="3"/><circle cx="80" cy="162" r="3"/></g>
+  <rect class="jar-label" x="30" y="94" width="60" height="38" rx="5"/>
+  <g transform="translate(51 98)" class="jar-icon">{% include icon.html name=s.icon px=18 %}</g>
+  <text class="jar-text" x="60" y="127" text-anchor="middle">{{ tx.label }}</text>
+  <path class="jar-shine" d="M32 90C30 100 30 124 33 136" />
+</svg>

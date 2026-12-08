@@ -1,4 +1,5 @@
 ---
+ref: rutina-piel-invierno-sevilla
 title: "Rutina de piel en invierno: cuidados sencillos para el frío (y la calefacción)"
 description: "Tirantez, rojeces y labios agrietados. Una rutina de piel sencilla para el invierno en Sevilla, con consejos de dermocosmética de farmacia."
 category: Piel

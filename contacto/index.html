@@ -1,4 +1,5 @@
 ---
+ref: contact
 title: "Cómo llegar y contacto · Farmacia en Triana, Sevilla"
 breadcrumb: Cómo llegar
 description: "Dirección, teléfono y horario de Farmacia Mar del Plata: C/ López de Gómara, 24 (esq. C/ Veterinarios), 41010 Sevilla. Abierta todos los días de 9:00 a 22:00."
@@ -7,37 +8,4 @@ heading: "Cómo llegar a <em>la farmacia</em>"
 lead: "Estamos en Triana, en la esquina de la calle López de Gómara con la calle Veterinarios, a un paso de Los Remedios."
 prose: false
 ---
-{%- assign p = site.pharmacy -%}
-<div class="wrap page-body">
-  <div class="contact-grid">
-    <div class="contact-card reveal">
-      <h2>Datos de contacto</h2>
-      <dl>
-        <dt>Dirección</dt><dd>{{ p.street }}<br>{{ p.postal_code }} {{ p.city }}</dd>
-        <dt>Teléfono</dt><dd><a href="tel:{{ p.phone | remove: ' ' }}">{{ p.phone_display }}</a></dd>
-        {%- if p.whatsapp != "" %}<dt>WhatsApp</dt><dd><a href="https://wa.me/{{ p.whatsapp }}">Escríbenos</a></dd>{% endif %}
-        {%- if p.email != "" %}<dt>Email</dt><dd><a href="mailto:{{ p.email }}">{{ p.email }}</a></dd>{% endif %}
-        <dt>Plus Code</dt><dd>{{ p.plus_code }}</dd>
-        <dt>Accesibilidad</dt><dd>Entrada accesible en silla de ruedas</dd>
-      </dl>
-      <div class="loc-actions" style="margin-top:1.5rem">
-        <a class="btn btn--solid" href="https://www.google.com/maps/dir/?api=1&destination={{ p.latitude }},{{ p.longitude }}" target="_blank" rel="noopener">{% include icon.html name="walk" px=18 %} Abrir ruta</a>
-        <a class="btn btn--ghost" href="tel:{{ p.phone | remove: ' ' }}">{% include icon.html name="phone" px=18 %} Llamar</a>
-      </div>
-    </div>
-    <div class="contact-card reveal">
-      <h2>Horario</h2>
-      <table class="hours-table">
-        <tbody>
-          {%- assign dias = "Lunes,Martes,Miércoles,Jueves,Viernes,Sábado,Domingo" | split: "," %}
-          {%- for d in dias %}
-          <tr data-day="{% if forloop.index == 7 %}0{% else %}{{ forloop.index }}{% endif %}"><td>{{ d }}</td><td>{{ p.opening.open }} – {{ p.opening.close }}</td></tr>
-          {%- endfor %}
-          <tr><td>Festivos</td><td>{{ p.opening.open }} – {{ p.opening.close }}</td></tr>
-        </tbody>
-      </table>
-      <p style="margin-top:1rem;color:var(--ink-3);font-size:.92rem">Horario ininterrumpido, sin cierre a mediodía. Fuera de horario, consulta la farmacia de guardia de Sevilla en la web del Colegio de Farmacéuticos.</p>
-    </div>
-  </div>
-  <div style="margin-top:2rem">{% include map.html %}</div>
-</div>
+{% include contact.html %}

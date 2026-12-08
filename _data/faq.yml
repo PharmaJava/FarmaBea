@@ -1,14 +1,30 @@
-- q: ¿Qué horario tiene la farmacia?
-  a: Abrimos todos los días del año de 9:00 a 22:00 de forma ininterrumpida, de lunes a domingo, también los festivos.
-- q: ¿Abrís los domingos y festivos?
-  a: Sí. Abrimos los 365 días del año, incluidos domingos, festivos nacionales, autonómicos y locales, con el mismo horario de 9:00 a 22:00.
-- q: ¿Puedo recoger mi receta electrónica si es de otra comunidad autónoma?
-  a: En la mayoría de los casos sí, gracias a la interoperabilidad de la receta electrónica del Sistema Nacional de Salud. Trae tu tarjeta sanitaria y lo comprobamos al momento.
-- q: ¿Puedo reservar un medicamento o producto?
-  a: Sí. Llámanos y te lo dejamos apartado para recoger en la farmacia. Si no lo tenemos en stock, normalmente lo recibimos en el mismo día o al día siguiente. No hacemos envío a domicilio.
-- q: ¿Hacéis controles de tensión arterial?
-  a: Sí, sin cita previa. Medimos la tensión arterial y también glucosa y colesterol en unos minutos.
-- q: ¿Qué hago con los medicamentos caducados?
-  a: Tráelos a nuestro Punto SIGRE con su caja y prospecto. Nunca los tires a la basura ni por el desagüe.
-- q: ¿Vendéis online?
-  a: Por ahora no, pero estamos preparando una tienda online de parafarmacia. Mientras tanto, puedes reservar por teléfono y recoger en la farmacia.
+es:
+  - q: ¿Qué horario tiene la farmacia?
+    a: Abrimos todos los días del año de 9:00 a 22:00 de forma ininterrumpida, de lunes a domingo, también los festivos.
+  - q: ¿Abrís los domingos y festivos?
+    a: Sí. Abrimos los 365 días del año, incluidos domingos y festivos nacionales, autonómicos y locales, con el mismo horario de 9:00 a 22:00.
+  - q: ¿Quién me atiende?
+    a: Siempre un farmacéutico. Cada consulta y cada dispensación pasa por un profesional titulado en Farmacia y colegiado.
+  - q: ¿Puedo recoger mi receta electrónica si es de otra comunidad autónoma?
+    a: En la mayoría de los casos sí, gracias a la interoperabilidad de la receta electrónica del Sistema Nacional de Salud. Trae tu tarjeta sanitaria y lo comprobamos al momento.
+  - q: ¿Puedo reservar un medicamento o producto?
+    a: Sí. Llámanos y te lo dejamos apartado para recoger en la farmacia. Si no lo tenemos, normalmente lo recibimos en el mismo día o al día siguiente. No hacemos envío a domicilio.
+  - q: ¿Hacéis controles de tensión arterial?
+    a: Sí, sin cita previa. Medimos la tensión arterial y también glucosa y colesterol en unos minutos.
+  - q: ¿Qué hago con los medicamentos caducados?
+    a: Tráelos a nuestro Punto SIGRE con su caja y prospecto. Nunca los tires a la basura ni por el desagüe.
+en:
+  - q: What are the pharmacy's opening hours?
+    a: We are open every day of the year from 9 am to 10 pm without a lunch break, Monday to Sunday, including bank holidays.
+  - q: Are you open on Sundays and bank holidays?
+    a: Yes. We open 365 days a year, including Sundays and national, regional and local holidays, with the same 9 am to 10 pm hours.
+  - q: Who will serve me?
+    a: Always a pharmacist. Every consultation and every medicine we dispense goes through a qualified, registered pharmacist.
+  - q: Can I collect a prescription from another country?
+    a: Spanish e-prescriptions can be dispensed with your health card. Prescriptions from other EU countries can usually be dispensed on paper if they meet EU requirements. Bring it in and we will check it for you.
+  - q: Do you speak English?
+    a: Yes, we can help you in English. Bring your medicine box or the active ingredient name and we will find the Spanish equivalent.
+  - q: Can I reserve a product?
+    a: Yes. Call us and we will put it aside for you to collect. If it is not in stock, we usually receive it the same or the next day. We do not offer home delivery.
+  - q: What should I do with expired medicines?
+    a: Bring them to our SIGRE recycling point in their box. Never throw medicines in the bin or down the drain.

@@ -1,87 +1,53 @@
-# Servicios que se muestran en la portada y en /servicios/.
-# Revisa la lista y quita/añade los que realmente ofrezca la farmacia.
-# icon: nombre de un icono de _includes/icon.html
+# Servicios (estantería de la portada y página /servicios/).
+# Cada servicio tiene su texto en español (es) y en inglés (en).
+# icon: icono de _includes/icon.html · jar: color del albarelo (teal, cobalto, almagra, albero)
 - id: consejo
-  name: Consejo farmacéutico
-  short: Te escuchamos y te orientamos sin prisa, con o sin receta.
-  long: >-
-    Resolvemos dudas sobre tus tratamientos, interacciones entre medicamentos,
-    cómo y cuándo tomarlos y qué hacer ante síntomas leves. Si vemos que necesitas
-    a tu médico, te lo diremos con claridad.
   icon: chat
-  tag: Salud
+  jar: teal
+  es: { name: Consejo farmacéutico, label: Consejo, tag: Salud, short: "Te escuchamos y te orientamos sin prisa, con o sin receta.", long: "Resolvemos dudas sobre tus tratamientos, interacciones entre medicamentos, cómo y cuándo tomarlos y qué hacer ante síntomas leves. Si vemos que necesitas a tu médico, te lo diremos con claridad." }
+  en: { name: Pharmaceutical advice, label: Advice, tag: Health, short: "We listen and guide you, with or without a prescription.", long: "We answer questions about your treatment, drug interactions, how and when to take your medicines and what to do about minor symptoms. If we think you need to see a doctor, we will tell you clearly." }
 - id: receta
-  name: Receta electrónica
-  short: Dispensamos receta electrónica pública y privada.
-  long: >-
-    Trae tu tarjeta sanitaria y dispensamos tu receta electrónica. También
-    gestionamos recetas de mutuas y seguros privados y te avisamos si un
-    medicamento está en falta para conseguirlo lo antes posible.
   icon: rx
-  tag: Salud
+  jar: cobalto
+  es: { name: Receta electrónica, label: Receta, tag: Salud, short: "Dispensamos receta electrónica pública y privada.", long: "Trae tu tarjeta sanitaria y dispensamos tu receta electrónica. También gestionamos recetas de mutuas y seguros privados y te avisamos si un medicamento está en falta para conseguirlo lo antes posible." }
+  en: { name: E-prescriptions, label: Rx, tag: Health, short: "We dispense public and private electronic prescriptions.", long: "Bring your Spanish health card and we will dispense your e-prescription. We also handle private insurance prescriptions and let you know if a medicine is out of stock so we can get it as soon as possible." }
 - id: tension
-  name: Tensión, glucosa y colesterol
-  short: Controles rápidos en la farmacia y registro de tus valores.
-  long: >-
-    Medimos la tensión arterial, la glucosa y el colesterol en pocos minutos.
-    Te damos una ficha para que lleves el registro y se lo enseñes a tu médico.
   icon: pulse
-  tag: Controles
+  jar: almagra
+  es: { name: "Tensión, glucosa y colesterol", label: Controles, tag: Controles, short: "Controles rápidos en la farmacia y registro de tus valores.", long: "Medimos la tensión arterial, la glucosa y el colesterol en pocos minutos. Te damos una ficha para que lleves el registro y se lo enseñes a tu médico." }
+  en: { name: "Blood pressure, glucose & cholesterol", label: Checks, tag: Checks, short: "Quick health checks with a record of your readings.", long: "We measure blood pressure, blood glucose and cholesterol in a few minutes and give you a card to keep track of your readings for your doctor." }
 - id: spd
-  name: SPD · Pastilleros semanales
-  short: Preparamos tu medicación por días y tomas.
-  long: >-
-    El Sistema Personalizado de Dosificación organiza la medicación semanal en un
-    blíster sellado por día y hora. Ideal para personas mayores, polimedicadas o
-    para quien cuida de un familiar.
   icon: grid
-  tag: Mayores
+  jar: albero
+  es: { name: "SPD · Pastilleros semanales", label: SPD, tag: Mayores, short: "Preparamos tu medicación por días y tomas.", long: "El Sistema Personalizado de Dosificación organiza la medicación semanal en un blíster sellado por día y hora. Ideal para personas mayores, polimedicadas o para quien cuida de un familiar." }
+  en: { name: "Weekly pill organisers (MDS)", label: Pill packs, tag: Seniors, short: "We prepare your medication by day and dose.", long: "Our monitored dosage system sorts a week of medication into a sealed blister pack by day and time. Ideal for older people, people on several medicines or anyone caring for a relative." }
 - id: dermo
-  name: Dermocosmética
-  short: Rutinas de piel pensadas para ti, no para vender más.
-  long: >-
-    Analizamos tu tipo de piel y te recomendamos una rutina sencilla: limpieza,
-    hidratación y protección solar. Trabajamos con las principales marcas de
-    dermocosmética de farmacia.
   icon: drop
-  tag: Piel
+  jar: teal
+  es: { name: Dermocosmética, label: Piel, tag: Piel, short: "Rutinas de piel pensadas para ti, no para vender más.", long: "Analizamos tu tipo de piel y te recomendamos una rutina sencilla: limpieza, hidratación y protección solar. Trabajamos con las principales marcas de dermocosmética de farmacia." }
+  en: { name: Dermocosmetics, label: Skin, tag: Skin, short: "Skincare routines designed for you, not to sell more.", long: "We look at your skin type and recommend a simple routine: cleansing, moisturising and sun protection, with the leading pharmacy skincare brands." }
 - id: infantil
-  name: Bebé y lactancia
-  short: Alimentación infantil, cuidado del bebé y apoyo a la lactancia.
-  long: >-
-    Leches infantiles, cosmética para bebé, extractores y accesorios de lactancia.
-    Y lo más importante: tiempo para resolver tus dudas de los primeros meses.
   icon: baby
-  tag: Familia
+  jar: cobalto
+  es: { name: Bebé y lactancia, label: Bebé, tag: Familia, short: "Alimentación infantil, cuidado del bebé y apoyo a la lactancia.", long: "Leches infantiles, cosmética para bebé, extractores y accesorios de lactancia. Y lo más importante: tiempo para resolver tus dudas de los primeros meses." }
+  en: { name: Baby & breastfeeding, label: Baby, tag: Family, short: "Infant formula, baby care and breastfeeding support.", long: "Infant formula, baby skincare, breast pumps and breastfeeding accessories. And most importantly, time to answer your questions about the first months." }
 - id: nutricion
-  name: Nutrición y complementos
-  short: Vitaminas, probióticos y planes de alimentación saludables.
-  long: >-
-    Te ayudamos a elegir complementos alimenticios solo cuando tienen sentido y
-    te orientamos sobre hábitos y alimentación saludable.
   icon: leaf
-  tag: Bienestar
+  jar: albero
+  es: { name: Nutrición y complementos, label: Nutrición, tag: Bienestar, short: "Vitaminas, probióticos y alimentación saludable.", long: "Te ayudamos a elegir complementos alimenticios solo cuando tienen sentido y te orientamos sobre hábitos y alimentación saludable." }
+  en: { name: Nutrition & supplements, label: Nutrition, tag: Wellbeing, short: "Vitamins, probiotics and healthy eating advice.", long: "We help you choose supplements only when they make sense, and give you practical advice on healthy habits and diet." }
 - id: ortopedia
-  name: Ortopedia
-  short: Medias de compresión, plantillas, fajas y ayudas técnicas.
-  long: >-
-    Medias de compresión, muñequeras, rodilleras, tobilleras y productos de apoyo
-    para el día a día. Si no lo tenemos, lo pedimos para el día siguiente.
   icon: bone
-  tag: Bienestar
+  jar: almagra
+  es: { name: Ortopedia, label: Ortopedia, tag: Bienestar, short: "Medias de compresión, fajas, rodilleras y ayudas técnicas.", long: "Medias de compresión, muñequeras, rodilleras, tobilleras y productos de apoyo para el día a día. Si no lo tenemos, lo pedimos para el día siguiente." }
+  en: { name: Orthopaedics, label: Ortho, tag: Wellbeing, short: "Compression stockings, braces and daily living aids.", long: "Compression stockings, wrist, knee and ankle supports and everyday mobility aids. If we don't have it in stock, we order it for the next day." }
 - id: veterinaria
-  name: Veterinaria
-  short: Antiparasitarios y medicamentos para tus mascotas.
-  long: >-
-    Dispensamos medicamentos veterinarios con receta, antiparasitarios y productos
-    de higiene para perros y gatos.
   icon: paw
-  tag: Familia
+  jar: teal
+  es: { name: Veterinaria, label: Mascotas, tag: Familia, short: "Antiparasitarios y medicamentos para tus mascotas.", long: "Dispensamos medicamentos veterinarios con receta, antiparasitarios y productos de higiene para perros y gatos." }
+  en: { name: Veterinary, label: Pets, tag: Family, short: "Parasite treatments and medicines for your pets.", long: "We dispense prescription veterinary medicines, parasite treatments and hygiene products for dogs and cats." }
 - id: sigre
-  name: Punto SIGRE
-  short: Recogemos tus medicamentos caducados o que ya no usas.
-  long: >-
-    Trae los envases y restos de medicamentos al Punto SIGRE de la farmacia para
-    que se gestionen de forma segura para el medio ambiente.
   icon: recycle
-  tag: Planeta
+  jar: cobalto
+  es: { name: Punto SIGRE, label: SIGRE, tag: Planeta, short: "Recogemos tus medicamentos caducados o que ya no usas.", long: "Trae los envases y restos de medicamentos al Punto SIGRE de la farmacia para que se gestionen de forma segura para el medio ambiente." }
+  en: { name: SIGRE recycling point, label: Recycling, tag: Planet, short: "Drop off expired or unused medicines.", long: "Bring your medicine packaging and leftovers to our SIGRE point so they are disposed of safely for the environment." }

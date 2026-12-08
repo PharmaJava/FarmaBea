@@ -1,14 +1,13 @@
 {%- assign post = include.post -%}
-<article class="post-card reveal" data-cat="{{ post.category | slugify }}">
-  <a href="{{ post.url | relative_url }}" class="post-card-link">
-    <div class="post-card-art art-{{ post.art | default: 'a' }}" aria-hidden="true">
-      <span class="post-card-emblem">{% include icon.html name=post.icon px=40 %}</span>
-    </div>
-    <div class="post-card-body">
-      <p class="post-meta"><span class="tag">{{ post.category }}</span><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d" }} {% include mes.html m=post.date %} {{ post.date | date: "%Y" }}</time></p>
-      <h3 class="post-card-title">{{ post.title }}</h3>
-      <p class="post-card-excerpt">{{ post.description | default: post.excerpt | strip_html | truncate: 140 }}</p>
-      <span class="link-arrow">Leer artículo {% include icon.html name="arrow" px=16 %}</span>
-    </div>
+<article class="receta-row reveal" data-cat="{{ post.category | slugify }}">
+  <a href="{{ post.url | relative_url }}" class="receta-link">
+    <span class="receta-num">{{ include.n | prepend: "0" | slice: -2, 2 }}</span>
+    <span class="receta-icon art-{{ post.art | default: 'a' }}" aria-hidden="true">{% include icon.html name=post.icon px=26 %}</span>
+    <span class="receta-main">
+      <span class="receta-meta"><span class="tag">{{ post.category }}</span> <time datetime="{{ post.date | date_to_xmlschema }}">{% include fecha.html d=post.date lang=post.lang %}</time></span>
+      <span class="receta-title">{{ post.title }}</span>
+      <span class="receta-excerpt">{{ post.description | default: post.excerpt | strip_html | truncate: 150 }}</span>
+    </span>
+    <span class="receta-go" aria-hidden="true">{% include icon.html name="arrow" px=22 %}</span>
   </a>
 </article>

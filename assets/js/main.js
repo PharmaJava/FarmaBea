@@ -1,203 +1,219 @@
-/* Farmacia Mar del Plata — interacciones (sin dependencias) */
+/* Farmacia Mar del Plata — interacciones (sin dependencias)
+   - Tema día/noche (según el sol de Sevilla o el interruptor)
+   - Escena "Triana de día y de noche" con deslizador de hora
+   - Estantería de albarelos, filtros del blog, mapa bajo demanda, etc. */
 (() => {
   "use strict";
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const root = document.documentElement;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const CFG = window.FARMACIA || { festivos: [] };
+  const CFG = window.FARMACIA || { festivos: [], lang: "es" };
+  const EN = CFG.lang === "en";
 
   const toMin = (hhmm) => { const [h, m] = hhmm.split(":").map(Number); return h * 60 + m; };
   const OPEN = toMin(document.body.dataset.open || "09:00");
   const CLOSE = toMin(document.body.dataset.close || "22:00");
   const pad = (n) => String(n).padStart(2, "0");
   const fmt = (min) => `${Math.floor(min / 60) % 24}:${pad(min % 60)}`;
-  const DAYS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
-  const MONTHS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  const DAYS = EN ? ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] : ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+  const MONTHS = EN ? ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] : ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  /* Salida y puesta de sol aproximadas en Sevilla (hora local, minutos), por mes */
+  const SUNRISE = [515, 495, 460, 480, 445, 425, 440, 465, 490, 515, 485, 505];
+  const SUNSET = [1100, 1135, 1165, 1250, 1275, 1300, 1300, 1275, 1235, 1190, 1095, 1085];
 
-  /* Hora actual en Sevilla, sea cual sea la zona horaria del visitante */
   function nowMadrid() {
-    const parts = new Intl.DateTimeFormat("en-GB", {
-      timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit",
-      hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false,
-    }).formatToParts(new Date()).reduce((a, p) => (a[p.type] = p.value, a), {});
-    const h = Number(parts.hour) % 24;
-    const date = new Date(Date.UTC(+parts.year, +parts.month - 1, +parts.day));
-    return { min: h * 60 + Number(parts.minute), sec: Number(parts.second), date };
+    const o = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false })
+      .formatToParts(new Date()).reduce((a, p) => (a[p.type] = p.value, a), {});
+    return { min: (Number(o.hour) % 24) * 60 + Number(o.minute), date: new Date(Date.UTC(+o.year, +o.month - 1, +o.day)) };
   }
   const isoDate = (d) => d.toISOString().slice(0, 10);
   const holidayOn = (d) => (CFG.festivos || []).find((f) => String(f.date).slice(0, 10) === isoDate(d));
+  const holName = (h) => (EN ? h.name_en || h.name : h.name);
   const isOpenAt = (min) => min >= OPEN && min < CLOSE;
-  const durationTxt = (m) => {
-    const h = Math.floor(m / 60), r = m % 60;
-    return h ? `${h} h${r ? ` ${r} min` : ""}` : `${r} min`;
+  const dur = (m) => { const h = Math.floor(m / 60), r = m % 60; return h ? `${h} h${r ? ` ${r} min` : ""}` : `${r} min`; };
+
+  /* ---------- Tema día / noche ---------- */
+  const setTheme = (t, remember = true) => {
+    if (root.dataset.theme !== t) root.dataset.theme = t;
+    const sw = $("[data-theme-toggle]");
+    if (sw) sw.setAttribute("aria-checked", String(t === "night"));
+    if (remember) try { sessionStorage.setItem("fmdp-theme", t); } catch (e) {}
   };
 
-  /* ---------- Estado abierto / cerrado ---------- */
+  /* ---------- Estado abierto / cerrado (cabecera) ---------- */
   function updateStatus() {
-    const { min } = nowMadrid();
+    const { min, date } = nowMadrid();
     const open = isOpenAt(min);
     const pill = $("[data-status-pill]");
     if (pill) {
+      const L = pill.dataset;
       pill.classList.toggle("is-closed", !open);
-      $("[data-status-short]", pill).innerHTML = open ? `Abierta<span class="s-extra"> · hasta ${fmt(CLOSE)}</span>` : `Cerrada<span class="s-extra"> · abre ${fmt(OPEN)}</span>`;
-      pill.setAttribute("title", open ? "Abierta ahora" : "Cerrada ahora");
+      $("[data-status-short]", pill).innerHTML = open
+        ? `${L.lOpen}<span class="s-extra"> · ${L.lUntil} ${fmt(CLOSE)}</span>`
+        : `${L.lClosed}<span class="s-extra"> · ${L.lOpens} ${fmt(OPEN)}</span>`;
     }
-    const label = $("[data-status-label]");
-    if (label) {
-      label.textContent = open ? "Abierta ahora" : "Cerrada ahora";
-      label.classList.toggle("is-closed", !open);
-      const toClose = CLOSE - min;
-      const toOpen = (OPEN - min + 1440) % 1440;
-      $("[data-status-detail]").textContent = open
-        ? `Cierra en ${durationTxt(toClose)}`
-        : `Abrimos a las ${fmt(OPEN)} (en ${durationTxt(toOpen)})`;
-      $("[data-clock]").textContent = fmt(min).padStart(5, "0");
-    }
-    const hand = $("[data-dial-hand]");
-    if (hand) hand.style.transform = `rotate(${(min / 1440) * 360}deg)`;
-
-    const facade = $("[data-facade]");
-    if (facade && !facade.dataset.manual) {
-      facade.dataset.state = open ? "open" : "closed";
-      syncFacadeBtn();
-    }
-    $$(".hours-table tr").forEach((tr) => tr.classList.toggle("is-today", Number(tr.dataset.day) === nowMadrid().date.getUTCDay()));
+    $$(".hours-table tr").forEach((tr) => tr.classList.toggle("is-today", Number(tr.dataset.day) === date.getUTCDay()));
   }
 
-  /* ---------- Esfera de 24 h ---------- */
-  function buildDial() {
-    const arc = $("[data-dial-arc]"), ticks = $("[data-dial-ticks]");
-    if (!arc) return;
-    const C = 160, R = 132;
-    const pt = (min, r) => {
-      const a = (min / 1440) * 2 * Math.PI - Math.PI / 2;
-      return [C + r * Math.cos(a), C + r * Math.sin(a)];
+  /* ---------- Escena de Triana ---------- */
+  const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const mix = (a, b, k) => { const A = hex(a), B = hex(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * k)).join(",")})`; };
+  function skyAt(t, rise, set) {
+    const N = ["#0A1226", "#1B2A4A"], D = ["#7FB9DA", "#D8ECF2"];
+    const K = [
+      [0, ...N], [rise - 60, ...N], [rise - 15, "#2B3A6B", "#E89A6B"], [rise + 30, "#8EC5DE", "#F6D9A6"], [rise + 120, ...D],
+      [set - 120, ...D], [set - 25, "#E58B5A", "#F6C27A"], [set + 20, "#4A3A6B", "#C9705A"], [set + 60, ...N], [1440, ...N],
+    ];
+    for (let i = 0; i < K.length - 1; i++) {
+      const [t0, a0, b0] = K[i], [t1, a1, b1] = K[i + 1];
+      if (t >= t0 && t <= t1) { const k = t1 === t0 ? 0 : (t - t0) / (t1 - t0); return [mix(a0, a1, k), mix(b0, b1, k)]; }
+    }
+    return N;
+  }
+  function darkAt(t, rise, set) {
+    const ramp = (x, a, b) => Math.min(1, Math.max(0, (x - a) / (b - a)));
+    if (t < rise + 30) return 1 - ramp(t, rise - 40, rise + 30);
+    return ramp(t, set - 10, set + 50);
+  }
+
+  function initScene() {
+    const scene = $("[data-scene]"), range = $("[data-scene-range]");
+    if (!scene || !range) return null;
+    const hero = $("[data-hero]"), L = hero.dataset;
+    const q = (s) => $(s, scene);
+    const sky = [$("[data-sky-top]"), $("[data-sky-bot]")];
+    const els = {
+      stars: q("[data-stars]"), sun: q("[data-sun]"), moon: q("[data-moon]"), birds: q("[data-birds]"), tint: q("[data-tint]"),
+      lights: q("[data-lights]"), lamp: q("[data-lamp]"), bulb: q("[data-lamp-bulb]"), shop: q("[data-shop-light]"), shutter: q("[data-shutter]"),
+      cross: q("[data-cross]"), crossGlow: q("[data-cross-glow]"), cat: q("[data-cat]"), far: q("[data-far]"),
+      bubble: q("[data-scene-bubble]"), time: q("[data-scene-time]"), verdict: q("[data-scene-verdict]"), extra: q("[data-scene-extra]"),
     };
-    const [x1, y1] = pt(OPEN, R), [x2, y2] = pt(CLOSE, R);
-    const large = (CLOSE - OPEN) / 1440 > 0.5 ? 1 : 0;
-    arc.setAttribute("d", `M${x1},${y1} A${R},${R} 0 ${large} 1 ${x2},${y2}`);
-    const len = arc.getTotalLength();
-    arc.style.strokeDasharray = len;
-    arc.style.strokeDashoffset = reduced ? 0 : len;
-    requestAnimationFrame(() => setTimeout(() => (arc.style.strokeDashoffset = 0), 200));
+    const { min: nowMin, date: today } = nowMadrid();
+    const month = today.getUTCMonth(), rise = SUNRISE[month], set = SUNSET[month];
 
-    const ns = "http://www.w3.org/2000/svg";
-    for (let h = 0; h < 24; h++) {
-      const major = h % 3 === 0;
-      const [ax, ay] = pt(h * 60, 146), [bx, by] = pt(h * 60, major ? 138 : 142);
-      const l = document.createElementNS(ns, "line");
-      l.setAttribute("x1", ax); l.setAttribute("y1", ay); l.setAttribute("x2", bx); l.setAttribute("y2", by);
-      if (major) l.classList.add("major");
-      ticks.appendChild(l);
-      if (major) {
-        const [tx, ty] = pt(h * 60, 104);
-        const t = document.createElementNS(ns, "text");
-        t.setAttribute("x", tx); t.setAttribute("y", ty); t.textContent = h;
-        ticks.appendChild(t);
-      }
-    }
-    // Pista: al pasar el ratón por la esfera, muestra esa hora
-    const svg = $(".dial-svg");
-    const clock = $("[data-clock]"), detail = $("[data-status-detail]"), label = $("[data-status-label]");
-    let hovering = false;
-    svg.addEventListener("pointermove", (e) => {
-      const r = svg.getBoundingClientRect();
-      const x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2;
-      if (Math.hypot(x, y) < r.width * 0.28) return;
-      hovering = true;
-      let a = Math.atan2(y, x) + Math.PI / 2; if (a < 0) a += 2 * Math.PI;
-      const m = Math.round(((a / (2 * Math.PI)) * 1440) / 15) * 15 % 1440;
-      $("[data-dial-hand]").style.transform = `rotate(${(m / 1440) * 360}deg)`;
-      clock.textContent = fmt(m).padStart(5, "0");
-      label.textContent = isOpenAt(m) ? "A esa hora" : "A esa hora";
-      label.classList.toggle("is-closed", !isOpenAt(m));
-      detail.textContent = isOpenAt(m) ? "estamos abiertos" : "estamos cerrados";
-    });
-    svg.addEventListener("pointerleave", () => { if (hovering) { hovering = false; updateStatus(); } });
-  }
-
-  /* ---------- Fachada día/noche ---------- */
-  function syncFacadeBtn() {
-    const f = $("[data-facade]"), b = $("[data-facade-toggle]");
-    if (!f || !b) return;
-    const night = f.dataset.state === "closed";
-    b.textContent = night ? "Ver de día (abierta)" : "Ver de noche (cerrada)";
-    b.setAttribute("aria-pressed", String(night));
-    const cap = $("[data-facade-caption]");
-    if (cap) cap.textContent = night
-      ? `De noche bajamos la persiana. Volvemos a abrir a las ${fmt(OPEN)}.`
-      : "Así nos encontrarás: el toldo verde, los azulejos y la puerta abierta.";
-  }
-  function initFacade() {
-    const f = $("[data-facade]"), b = $("[data-facade-toggle]");
-    if (!f) return;
-    const toggle = () => { f.dataset.manual = "1"; f.dataset.state = f.dataset.state === "open" ? "closed" : "open"; syncFacadeBtn(); };
-    b && b.addEventListener("click", toggle);
-    f.addEventListener("click", toggle);
-  }
-
-  /* ---------- Planificador "¿Llego a tiempo?" ---------- */
-  function initPlanner() {
-    const wrap = $("[data-planner-days]"), range = $("[data-planner-time]");
-    if (!wrap || !range) return;
-    const { min, date } = nowMadrid();
-    let sel = 0;
+    // Días (hoy + 6)
+    const daysWrap = $("[data-scene-days]");
     const days = [];
+    let sel = 0;
     for (let i = 0; i < 7; i++) {
-      const d = new Date(date); d.setUTCDate(d.getUTCDate() + i);
-      days.push(d);
+      const d = new Date(today); d.setUTCDate(d.getUTCDate() + i); days.push(d);
       const hol = holidayOn(d);
       const b = document.createElement("button");
       b.type = "button"; b.className = "chip" + (hol ? " is-holiday" : "");
-      b.setAttribute("role", "radio"); b.setAttribute("aria-checked", i === 0 ? "true" : "false");
-      const name = i === 0 ? "Hoy" : i === 1 ? "Mañana" : DAYS[d.getUTCDay()].replace(/^./, (c) => c.toUpperCase());
-      b.innerHTML = `${name}<small>${hol ? hol.name : `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`}</small>`;
-      b.addEventListener("click", () => {
-        sel = i; $$("[role=radio]", wrap).forEach((x, j) => x.setAttribute("aria-checked", j === i ? "true" : "false")); render(true);
-      });
-      wrap.appendChild(b);
+      b.setAttribute("role", "radio"); b.setAttribute("aria-checked", String(i === 0));
+      const name = i === 0 ? L.lToday : i === 1 ? L.lTomorrow : DAYS[d.getUTCDay()];
+      b.innerHTML = `${name}<small>${hol ? holName(hol) : `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`}</small>`;
+      b.addEventListener("click", () => { sel = i; $$("[role=radio]", daysWrap).forEach((x, j) => x.setAttribute("aria-checked", String(j === i))); render(true); });
+      daysWrap.appendChild(b);
     }
-    range.value = Math.floor(min / 15) * 15;
-    const box = $("[data-planner-answer]");
+
+    let lastOpen = null, followTheme = true;
     function render(bump) {
-      const t = Number(range.value), d = days[sel], hol = holidayOn(d);
-      const dayName = sel === 0 ? "Hoy" : sel === 1 ? "Mañana" : DAYS[d.getUTCDay()].replace(/^./, (c) => c.toUpperCase());
-      $("[data-planner-when]").textContent = `${dayName}${hol ? ` (${hol.name})` : ""} a las ${fmt(t)}`;
+      const t = Number(range.value);
+      const [top, bot] = skyAt(t, rise, set);
+      sky[0].setAttribute("stop-color", top); sky[1].setAttribute("stop-color", bot);
+      const dark = darkAt(t, rise, set);
       const open = isOpenAt(t);
+      els.stars.style.opacity = Math.max(0, dark * 1.2 - 0.2);
+      els.birds.style.opacity = 1 - dark;
+      els.tint.setAttribute("opacity", (dark * 0.58).toFixed(3));
+      els.far.setAttribute("fill", mix("#9BB3BF", "#1E2C47", dark));
+      $$("rect", els.lights).forEach((r) => (r.style.opacity = dark > 0.45 ? 1 : 0));
+      els.lamp.style.opacity = dark > 0.45 ? 1 : 0;
+      els.bulb.setAttribute("fill", dark > 0.45 ? "#FFE7A3" : "#F6E7B8");
+      els.shop.style.opacity = open ? 0.25 + dark * 0.75 : 0;
+      els.shutter.style.transform = open ? "scaleY(0)" : "scaleY(1)";
+      els.cross.setAttribute("fill", open ? "#2BC160" : "#46564E");
+      els.crossGlow.style.display = open ? "" : "none";
+      els.cat.style.opacity = dark > 0.6 ? 1 : 0;
+      // sol y luna
+      if (t > rise - 20 && t < set + 20) {
+        const p = (t - rise) / (set - rise);
+        els.sun.setAttribute("transform", `translate(${100 + p * 1240} ${470 - Math.sin(Math.PI * Math.min(1, Math.max(0, p))) * 380})`);
+        els.sun.style.opacity = 1;
+      } else els.sun.style.opacity = 0;
+      const nightLen = 1440 - set + rise;
+      const np = ((t - set + 1440) % 1440) / nightLen;
+      if (np >= 0 && np <= 1 && dark > 0.2) {
+        els.moon.setAttribute("transform", `translate(${100 + np * 1240} ${440 - Math.sin(Math.PI * np) * 340})`);
+        els.moon.style.opacity = dark;
+      } else els.moon.style.opacity = 0;
+      // burbuja
+      const d = days[sel], hol = holidayOn(d);
+      const dayName = sel === 0 ? L.lToday : sel === 1 ? L.lTomorrow : DAYS[d.getUTCDay()];
+      els.time.textContent = `${dayName} · ${fmt(t)}`;
+      els.verdict.textContent = open ? L.lOpen : L.lClosed;
       let extra;
-      if (sel === 0 && t + 15 <= min && open) {
-        extra = "Esa hora ya ha pasado hoy, pero sí: a esa hora estamos abiertos todos los días.";
-      } else if (open) {
-        const left = CLOSE - t;
-        extra = left <= 30 ? `Ojo: cerramos a las ${fmt(CLOSE)}, te quedan ${left} min. ¡Date prisa!` : `Tendrás ${durationTxt(left)} de margen antes de que cerremos a las ${fmt(CLOSE)}.${hol ? " Sí, también en festivo." : ""}`;
-      } else {
-        extra = t < OPEN ? `Abrimos a las ${fmt(OPEN)}, en ${durationTxt(OPEN - t)}.` : `Cerramos a las ${fmt(CLOSE)}. Te esperamos al día siguiente desde las ${fmt(OPEN)}. Para urgencias, consulta la farmacia de guardia más cercana.`;
-      }
-      $("[data-planner-verdict]").textContent = open ? "Sí, estaremos abiertos" : "A esa hora estamos cerrados";
-      $("[data-planner-extra]").textContent = extra;
-      box.classList.toggle("is-no", !open);
-      range.setAttribute("aria-valuetext", fmt(t));
-      if (bump && !reduced) { box.classList.remove("bump"); void box.offsetWidth; box.classList.add("bump"); }
+      if (open) extra = (CLOSE - t <= 30 ? L.lHurry : L.lLeft).replace("{t}", dur(CLOSE - t));
+      else extra = t < OPEN ? L.lOpens.replace("{t}", dur(OPEN - t)) : L.lAfter;
+      if (hol) extra = L.lHoliday.replace("{n}", holName(hol)) + " " + extra;
+      els.extra.textContent = extra;
+      els.bubble.classList.toggle("is-closed", !open);
+      range.classList.toggle("is-dark", dark > 0.5);
+      range.setAttribute("aria-valuetext", `${fmt(t)} · ${open ? L.lOpen : L.lClosed}`);
+      if ((bump || open !== lastOpen) && lastOpen !== null && !reduced) { els.bubble.classList.remove("bump"); void els.bubble.offsetWidth; els.bubble.classList.add("bump"); }
+      lastOpen = open;
+      if (followTheme) setTheme(dark > 0.5 ? "night" : "day", false);
     }
-    let last = null;
-    range.addEventListener("input", () => { const o = isOpenAt(+range.value); render(o !== last); last = o; });
-    render(false);
+
+    let anim;
+    function animateTo(target) {
+      cancelAnimationFrame(anim);
+      const from = Number(range.value), t0 = performance.now(), D = reduced ? 1 : 1100;
+      const step = (now) => {
+        const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 3);
+        range.value = Math.round(from + (target - from) * e); render();
+        if (k < 1) anim = requestAnimationFrame(step);
+      };
+      anim = requestAnimationFrame(step);
+    }
+    range.addEventListener("input", () => { cancelAnimationFrame(anim); render(); try { sessionStorage.setItem("fmdp-theme", root.dataset.theme); } catch (e) {} });
+    $("[data-scene-now]").addEventListener("click", () => { sel = 0; $$("[role=radio]", daysWrap).forEach((x, j) => x.setAttribute("aria-checked", String(j === 0))); animateTo(nowMin); });
+
+    // Al cargar: si el visitante eligió un tema en otra página, respétalo; si no, la hora real.
+    let stored = null; try { stored = sessionStorage.getItem("fmdp-theme"); } catch (e) {}
+    const realDark = darkAt(nowMin, rise, set) > 0.5 ? "night" : "day";
+    range.value = stored && stored !== realDark ? (stored === "night" ? 1290 : 780) : nowMin;
+    render();
+    return { toggle: () => animateTo(root.dataset.theme === "night" ? 780 : 1290) };
   }
 
-  /* ---------- Próximos festivos ---------- */
-  function initHolidays() {
-    const ul = $("[data-holidays]");
-    if (!ul || !CFG.festivos) return;
-    const today = isoDate(nowMadrid().date);
-    const next = CFG.festivos.filter((f) => String(f.date).slice(0, 10) >= today).slice(0, 4);
-    if (!next.length) return;
-    ul.innerHTML = next.map((f) => {
-      const [y, m, d] = String(f.date).slice(0, 10).split("-");
-      return `<li><strong>${d}/${m}</strong> ${f.name} · ${fmt(OPEN)}–${fmt(CLOSE)}</li>`;
-    }).join("");
+  function initThemeSwitch(scene) {
+    const sw = $("[data-theme-toggle]");
+    if (!sw) return;
+    sw.setAttribute("aria-checked", String(root.dataset.theme === "night"));
+    sw.addEventListener("click", () => {
+      if (scene) { scene.toggle(); try { sessionStorage.setItem("fmdp-theme", root.dataset.theme === "night" ? "day" : "night"); } catch (e) {} }
+      else setTheme(root.dataset.theme === "night" ? "day" : "night");
+    });
   }
 
-  /* ---------- Filtros (servicios y blog) ---------- */
+  /* ---------- Estantería de albarelos ---------- */
+  function initShelf() {
+    const shelf = $("[data-shelf]");
+    if (!shelf) return;
+    const jars = $$("[data-jar]", shelf), panel = $("[data-shelf-panel]", shelf);
+    const pick = (b, focus) => {
+      jars.forEach((j) => { j.setAttribute("aria-selected", String(j === b)); j.tabIndex = j === b ? 0 : -1; });
+      $("[data-shelf-name]", panel).textContent = b.dataset.name;
+      $("[data-shelf-tag]", panel).textContent = b.dataset.tag;
+      $("[data-shelf-long]", panel).textContent = b.dataset.long;
+      panel.setAttribute("aria-labelledby", b.id);
+      if (!reduced) { panel.classList.remove("is-swap"); void panel.offsetWidth; panel.classList.add("is-swap"); }
+      if (focus) b.focus();
+    };
+    jars.forEach((b, i) => {
+      b.tabIndex = b.getAttribute("aria-selected") === "true" ? 0 : -1;
+      b.addEventListener("click", () => pick(b));
+      b.addEventListener("keydown", (e) => {
+        const d = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
+        if (d) { e.preventDefault(); pick(jars[(i + d + jars.length) % jars.length], true); }
+      });
+    });
+  }
+
+  /* ---------- Filtros y buscador del blog ---------- */
   function initFilters() {
     $$("[data-filter-group]").forEach((group) => {
       const target = $(`[data-filter-target="${group.dataset.filterGroup}"]`);
@@ -206,28 +222,20 @@
         const btn = e.target.closest("[data-filter]");
         if (!btn) return;
         $$("[data-filter]", group).forEach((b) => b.classList.toggle("is-active", b === btn));
-        const f = btn.dataset.filter;
-        [...target.children].forEach((el) => {
-          const tags = (el.dataset.tags || el.dataset.cat || "").split(" ");
-          el.classList.toggle("is-hidden", f !== "*" && !tags.includes(f));
-          if (f === "*" || tags.includes(f)) el.classList.add("is-in");
-        });
-        filterSearch();
+        filterSearch(target, group);
       });
+      const search = $("[data-blog-search]", group);
+      search && search.addEventListener("input", () => filterSearch(target, group));
     });
-    const search = $("[data-blog-search]");
-    search && search.addEventListener("input", filterSearch);
   }
-  function filterSearch() {
-    const search = $("[data-blog-search]");
-    if (!search) return;
-    const q = search.value.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
-    const active = ($("[data-filter-group=blog] .is-active") || {}).dataset?.filter || "*";
+  const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  function filterSearch(target, group) {
+    const f = ($(".is-active", group) || {}).dataset?.filter || "*";
+    const search = $("[data-blog-search]", group), q = search ? norm(search.value.trim()) : "";
     let visible = 0;
-    $$("[data-filter-target=blog] > *").forEach((el) => {
-      const text = el.textContent.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
-      const okCat = active === "*" || el.dataset.cat === active;
-      const ok = okCat && (!q || text.includes(q));
+    [...target.children].forEach((el) => {
+      const tags = (el.dataset.tags || el.dataset.cat || "").split(" ");
+      const ok = (f === "*" || tags.includes(f)) && (!q || norm(el.textContent).includes(q));
       el.classList.toggle("is-hidden", !ok);
       if (ok) { visible++; el.classList.add("is-in"); }
     });
@@ -235,13 +243,13 @@
     if (empty) empty.hidden = visible > 0;
   }
 
-  /* ---------- Mapa (carga bajo demanda) ---------- */
+  /* ---------- Mapa bajo demanda ---------- */
   function initMap() {
     $$("[data-map]").forEach((m) => {
       const b = $("[data-map-load]", m);
       b && b.addEventListener("click", () => {
         const f = document.createElement("iframe");
-        f.src = m.dataset.src; f.loading = "lazy"; f.title = "Mapa de situación de la farmacia";
+        f.src = m.dataset.src; f.loading = "lazy"; f.title = "Google Maps · Farmacia Mar del Plata";
         f.referrerPolicy = "no-referrer-when-downgrade"; f.allowFullscreen = true;
         m.appendChild(f); m.classList.add("is-loaded");
       });
@@ -255,58 +263,43 @@
       const open = btn.getAttribute("aria-expanded") !== "true";
       btn.setAttribute("aria-expanded", String(open));
       nav.classList.toggle("is-open", open);
-      $(".sr-only", btn).textContent = open ? "Cerrar menú" : "Abrir menú";
+      $(".sr-only", btn).textContent = open ? btn.dataset.lClose : btn.dataset.lOpen;
     });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("is-open")) btn.click(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav && nav.classList.contains("is-open")) btn.click(); });
     const onScroll = () => header.classList.toggle("is-scrolled", scrollY > 10);
     addEventListener("scroll", onScroll, { passive: true }); onScroll();
   }
 
-  /* ---------- Aparición al hacer scroll + contadores ---------- */
+  /* ---------- Aparición al hacer scroll ---------- */
   function initReveal() {
     const els = $$(".reveal");
     if (!("IntersectionObserver" in window) || reduced) { els.forEach((e) => e.classList.add("is-in")); return; }
     const io = new IntersectionObserver((entries) => entries.forEach((en) => {
       if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
-    }), { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+    }), { rootMargin: "0px 0px -6% 0px", threshold: 0.01 });
     els.forEach((e) => io.observe(e));
-
-    const counters = $$("[data-count]");
-    const cio = new IntersectionObserver((entries) => entries.forEach((en) => {
-      if (!en.isIntersecting) return;
-      const el = en.target, end = +el.dataset.count, t0 = performance.now();
-      const step = (t) => { const k = Math.min(1, (t - t0) / 1400); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
-      requestAnimationFrame(step); cio.unobserve(el);
-    }), { threshold: 0.6 });
-    counters.forEach((c) => cio.observe(c));
   }
 
-  /* ---------- Artículos: índice, barra de lectura, copiar enlace ---------- */
+  /* ---------- Artículos ---------- */
   function initPost() {
     const body = $("[data-post-body]");
     if (!body) return;
-    const hs = $$("h2[id]", body);
-    const toc = $("[data-toc]");
-    if (toc && hs.length >= 3) {
-      $("ol", toc).innerHTML = hs.map((h) => `<li><a href="#${h.id}">${h.textContent}</a></li>`).join("");
-      toc.hidden = false;
-    }
+    const hs = $$("h2[id]", body), toc = $("[data-toc]");
+    if (toc && hs.length >= 3) { $("ol", toc).innerHTML = hs.map((h) => `<li><a href="#${h.id}">${h.textContent}</a></li>`).join(""); toc.hidden = false; }
     const bar = document.createElement("div"); bar.className = "reading-bar"; document.body.appendChild(bar);
-    const onScroll = () => {
-      const r = body.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight * 0.6)));
-      bar.style.width = `${p * 100}%`;
-    };
+    const onScroll = () => { const r = body.getBoundingClientRect(); bar.style.width = `${Math.min(1, Math.max(0, -r.top / (r.height - innerHeight * 0.6))) * 100}%`; };
     addEventListener("scroll", onScroll, { passive: true }); onScroll();
     const copy = $("[data-copy-link]");
     copy && copy.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(location.href); copy.textContent = "¡Copiado!"; } catch { copy.textContent = location.href; }
-      setTimeout(() => (copy.textContent = "Copiar enlace"), 2000);
+      try { await navigator.clipboard.writeText(location.href); copy.textContent = copy.dataset.lCopied; } catch (e) { copy.textContent = location.href; }
+      setTimeout(() => (copy.textContent = copy.dataset.lCopy), 2000);
     });
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    buildDial(); initFacade(); updateStatus(); setInterval(updateStatus, 30000);
-    initPlanner(); initHolidays(); initFilters(); initMap(); initHeader(); initReveal(); initPost();
+    updateStatus(); setInterval(updateStatus, 30000);
+    const scene = initScene();
+    initThemeSwitch(scene);
+    initShelf(); initFilters(); initMap(); initHeader(); initReveal(); initPost();
   });
 })();

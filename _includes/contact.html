@@ -1,0 +1,33 @@
+{%- assign p = site.pharmacy -%}{%- assign lang = page.lang -%}{%- assign t = site.data.i18n[lang] -%}
+<div class="wrap page-body">
+  <div class="contact-grid">
+    <div class="contact-card reveal">
+      <h2>{% if lang == "en" %}Contact details{% else %}Datos de contacto{% endif %}</h2>
+      <dl>
+        <dt>{% if lang == "en" %}Address{% else %}Dirección{% endif %}</dt><dd>{{ p.street }}<br>{{ p.postal_code }} {{ p.city }}</dd>
+        <dt>{% if lang == "en" %}Phone{% else %}Teléfono{% endif %}</dt><dd><a href="tel:{{ p.phone | remove: ' ' }}">{{ p.phone }}</a></dd>
+        {%- if p.whatsapp != "" %}<dt>WhatsApp</dt><dd><a href="https://wa.me/{{ p.whatsapp }}">WhatsApp</a></dd>{% endif %}
+        {%- if p.email != "" %}<dt>Email</dt><dd><a href="mailto:{{ p.email }}">{{ p.email }}</a></dd>{% endif %}
+        <dt>Plus Code</dt><dd>{{ p.plus_code }}</dd>
+        <dt>{% if lang == "en" %}Access{% else %}Accesibilidad{% endif %}</dt><dd>{{ t.accessible }}</dd>
+      </dl>
+      <div class="loc-actions" style="margin-top:1.5rem">
+        <a class="btn btn--solid" href="https://www.google.com/maps/dir/?api=1&destination={{ p.latitude }},{{ p.longitude }}" target="_blank" rel="noopener">{% include icon.html name="walk" px=18 %} {{ t.directions }}</a>
+        <a class="btn btn--ghost" href="tel:{{ p.phone | remove: ' ' }}">{% include icon.html name="phone" px=18 %} {{ t.call }}</a>
+      </div>
+    </div>
+    <div class="contact-card reveal">
+      <h2>{{ t.hours }}</h2>
+      <table class="hours-table">
+        <tbody>
+          {%- for d in t.days %}
+          <tr data-day="{% if forloop.index == 7 %}0{% else %}{{ forloop.index }}{% endif %}"><td>{{ d }}</td><td>{{ p.opening.open }} – {{ p.opening.close }}</td></tr>
+          {%- endfor %}
+          <tr><td>{% if lang == "en" %}Bank holidays{% else %}Festivos{% endif %}</td><td>{{ p.opening.open }} – {{ p.opening.close }}</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">{% if lang == "en" %}Non-stop opening, no lunch break. Outside these hours, check the duty pharmacy (farmacia de guardia) in Seville on the Seville College of Pharmacists website. In an emergency call 112.{% else %}Horario ininterrumpido, sin cierre a mediodía. Fuera de horario, consulta la farmacia de guardia de Sevilla en la web del Colegio de Farmacéuticos.{% endif %}</p>
+    </div>
+  </div>
+  <div style="margin-top:2rem">{% include map.html %}</div>
+</div>

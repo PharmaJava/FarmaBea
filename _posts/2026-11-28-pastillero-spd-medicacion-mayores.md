@@ -1,4 +1,5 @@
 ---
+ref: pastillero-spd-medicacion-mayores
 title: "Pastillero SPD: cómo organizar la medicación de tus mayores sin errores"
 description: "Qué es el Sistema Personalizado de Dosificación (SPD), para quién está indicado y cómo te ayuda a evitar olvidos y errores con la medicación."
 category: Mayores

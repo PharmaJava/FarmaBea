@@ -1,6 +1,7 @@
 ---
 layout: default
 ---
+{%- assign t = site.data.i18n[page.lang] -%}
 {%- assign words = content | strip_html | number_of_words -%}
 {%- assign minutes = words | divided_by: 200 | plus: 1 -%}
 <article class="post">
@@ -9,45 +10,46 @@ layout: default
       {% include breadcrumbs.html %}
       <p class="post-meta">
         {%- if page.category %}<span class="tag">{{ page.category }}</span>{% endif %}
-        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d" }} de {% include mes.html m=page.date %} de {{ page.date | date: "%Y" }}</time>
-        <span>· {{ minutes }} min de lectura</span>
+        <time datetime="{{ page.date | date_to_xmlschema }}">{% include fecha.html d=page.date lang=page.lang %}</time>
+        <span>· {{ minutes }} {{ t.min_read }}</span>
       </p>
       <h1 class="post-title">{{ page.title }}</h1>
       {%- if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
-      <p class="post-author">Por <span>{{ page.author | default: site.author.name }}</span>{% if page.last_modified_at %} · Actualizado el <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%d/%m/%Y" }}</time>{% endif %}</p>
+      <p class="post-author">{{ t.by }} {{ t.author }}{% if page.last_modified_at %} · {{ t.updated }} <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{% include fecha.html d=page.last_modified_at lang=page.lang %}</time>{% endif %}</p>
     </div>
   </header>
 
   <div class="wrap wrap--narrow post-layout">
-    <nav class="toc" aria-label="En este artículo" data-toc hidden>
-      <p class="toc-title">En este artículo</p>
+    <nav class="toc" aria-label="{{ t.in_article }}" data-toc hidden>
+      <p class="toc-title">{{ t.in_article }}</p>
       <ol></ol>
     </nav>
     <div class="prose" data-post-body>
       {{ content }}
-      <p class="disclaimer">Este artículo es divulgativo y no sustituye el consejo de tu médico o farmacéutico. Ante cualquier síntoma que no mejore, consulta con un profesional sanitario.</p>
+      <p class="disclaimer">{{ t.disclaimer }}</p>
     </div>
   </div>
 
   <div class="wrap wrap--narrow">
     <div class="share">
-      <span>Compartir:</span>
+      <span>{{ t.share }}</span>
       {%- capture share_text %}{{ page.title }} {{ page.url | absolute_url }}{% endcapture %}
       <a href="https://wa.me/?text={{ share_text | url_encode }}" target="_blank" rel="noopener">WhatsApp</a>
       <a href="https://www.facebook.com/sharer/sharer.php?u={{ page.url | absolute_url | url_encode }}" target="_blank" rel="noopener">Facebook</a>
       <a href="https://twitter.com/intent/tweet?url={{ page.url | absolute_url | url_encode }}&text={{ page.title | url_encode }}" target="_blank" rel="noopener">X</a>
-      <button type="button" data-copy-link>Copiar enlace</button>
+      <button type="button" data-copy-link data-l-copy="{{ t.copy_link }}" data-l-copied="{{ t.copied }}">{{ t.copy_link }}</button>
     </div>
     {% include cta-visit.html %}
   </div>
 
-  {%- assign related = site.posts | where_exp: "x", "x.url != page.url" | where: "category", page.category -%}
-  {%- if related.size == 0 %}{% assign related = site.posts | where_exp: "x", "x.url != page.url" %}{% endif -%}
+  {%- assign same = site.posts | where: "lang", page.lang | where_exp: "x", "x.url != page.url" -%}
+  {%- assign related = same | where: "category", page.category -%}
+  {%- if related.size == 0 %}{% assign related = same %}{% endif -%}
   {%- if related.size > 0 %}
-  <section class="related wrap">
-    <h2 class="section-title section-title--sm">Sigue leyendo</h2>
-    <div class="post-grid">
-      {%- for post in related limit:3 %}{% include post-card.html post=post %}{% endfor %}
+  <section class="related wrap wrap--narrow">
+    <h2 class="section-title section-title--sm">{{ t.keep_reading }}</h2>
+    <div class="recetario">
+      {%- for post in related limit:3 %}{% include post-card.html post=post n=forloop.index %}{% endfor %}
     </div>
   </section>
   {%- endif %}
