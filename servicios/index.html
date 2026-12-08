@@ -1,0 +1,24 @@
+---
+title: "Servicios farmacéuticos en Triana, Sevilla"
+breadcrumb: Servicios
+description: "Consejo farmacéutico, receta electrónica, control de tensión, SPD, dermocosmética, ortopedia y más en Farmacia Mar del Plata (Triana, Sevilla). Abierta de 9 a 22 h."
+kicker: Servicios
+heading: "Todo lo que puedes hacer <em>en tu farmacia</em>"
+lead: "Sin cita previa y de 9:00 a 22:00, cualquier día del año. Si no ves lo que buscas, pregúntanos: muchas veces lo conseguimos de un día para otro."
+prose: false
+---
+<div class="wrap page-body">
+  <ul class="svc-list">
+    {%- for s in site.data.servicios %}
+    <li class="svc-item reveal" id="{{ s.id }}">
+      <span class="service-ico">{% include icon.html name=s.icon px=28 %}</span>
+      <div>
+        <span class="service-tag">{{ s.tag }}</span>
+        <h2>{{ s.name }}</h2>
+        <p>{{ s.long }}</p>
+      </div>
+    </li>
+    {%- endfor %}
+  </ul>
+  {% include cta-visit.html %}
+</div>

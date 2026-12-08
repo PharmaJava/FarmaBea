@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es">
+<head>
+{% include head.html %}
+</head>
+<body class="{{ page.body_class }}" data-open="{{ site.pharmacy.opening.open }}" data-close="{{ site.pharmacy.opening.close }}">
+{% include header.html %}
+<main id="contenido">
+{{ content }}
+</main>
+{% include footer.html %}
+<script>window.FARMACIA = { festivos: {{ site.data.festivos | jsonify }}, shop: {{ site.shop.enabled | jsonify }} };</script>
+<script src="{{ '/assets/js/main.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+{%- if site.shop.enabled %}
+<script src="{{ '/assets/js/shop.js' | relative_url }}" defer></script>
+{%- endif %}
+</body>
+</html>

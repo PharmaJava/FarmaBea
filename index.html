@@ -1,0 +1,235 @@
+---
+layout: default
+title: "Farmacia en Triana (Sevilla) abierta de 9 a 22 h"
+description: "Farmacia Mar del Plata, entre Triana y Los Remedios (Sevilla). Abierta 365 días de 9:00 a 22:00, domingos y festivos incluidos. Consejo farmacéutico, dermocosmética y más."
+faq: true
+body_class: is-home
+---
+{%- assign p = site.pharmacy -%}
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="kicker reveal">Farmacia en {{ p.neighborhood }} · {{ p.city }}</p>
+      <h1 class="hero-title reveal">
+        Tu farmacia entre <span class="u-wave">Triana</span> y Los&nbsp;Remedios,
+        <em>abierta de 9 a 22&nbsp;h los 365&nbsp;días.</em>
+      </h1>
+      <p class="lead reveal">Domingos, festivos, Feria o Navidad: aquí estamos, con el mismo horario y sin prisas. Consejo farmacéutico de verdad, a la vuelta de la esquina.</p>
+      <div class="hero-actions reveal">
+        <a class="btn btn--solid" href="tel:{{ p.phone | remove: ' ' }}">{% include icon.html name="phone" px=18 %} Llamar · {{ p.phone_display }}</a>
+        <a class="btn btn--ghost" href="{{ '/contacto/' | relative_url }}">{% include icon.html name="pin" px=18 %} Cómo llegar</a>
+      </div>
+      <ul class="trust reveal">
+        <li><a href="{{ p.maps_url }}" target="_blank" rel="noopener"><span class="stars">{% for i in (1..5) %}{% include icon.html name="star" px=14 %}{% endfor %}</span> <strong>{{ p.google_rating }}</strong> · {{ p.google_reviews_count }} reseñas en Google</a></li>
+        {%- if p.wheelchair %}<li>{% include icon.html name="access" px=18 %} Entrada accesible</li>{% endif %}
+        <li>{% include icon.html name="calendar" px=18 %} Festivos incluidos</li>
+      </ul>
+    </div>
+
+    <!-- Esfera horaria interactiva -->
+    <div class="hero-dial reveal" data-dial>
+      <div class="arch">
+        <div class="arch-tiles" aria-hidden="true"></div>
+        <figure class="dial" role="img" aria-label="Reloj de 24 horas: la farmacia abre de 9:00 a 22:00">
+          <svg viewBox="0 0 320 320" class="dial-svg">
+            <defs>
+              <path id="dialText" d="M160,160 m-122,0 a122,122 0 1,1 244,0 a122,122 0 1,1 -244,0"/>
+            </defs>
+            <circle cx="160" cy="160" r="150" class="dial-face"/>
+            <circle cx="160" cy="160" r="132" class="dial-track"/>
+            <path class="dial-open" data-dial-arc d=""/>
+            <g class="dial-ticks" data-dial-ticks></g>
+            <g class="dial-hand" data-dial-hand>
+              <line x1="160" y1="160" x2="160" y2="40"/>
+              <circle cx="160" cy="40" r="7"/>
+            </g>
+            <circle cx="160" cy="160" r="84" class="dial-core"/>
+          </svg>
+          <figcaption class="dial-center">
+            <span class="dial-state" data-status-label>Abierta</span>
+            <span class="dial-time" data-clock>--:--</span>
+            <span class="dial-sub" data-status-detail>9:00 – 22:00</span>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="dial-note">Hora de Sevilla · la franja de color es nuestro horario</p>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      {%- for n in (1..2) %}
+      <span>Lunes</span><i>✦</i><span>Martes</span><i>✦</i><span>Miércoles</span><i>✦</i><span>Jueves</span><i>✦</i><span>Viernes</span><i>✦</i><span>Sábado</span><i>✦</i><span>Domingo</span><i>✦</i><span>Festivos</span><i>✦</i><span class="em">de 9:00 a 22:00</span><i>✦</i>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ============ ¿LLEGO A TIEMPO? ============ -->
+<section class="planner section--teal" id="horario" aria-labelledby="planner-title">
+  <div class="wrap planner-grid">
+    <div>
+      <p class="kicker kicker--light">Horario · 13 horas al día</p>
+      <h2 class="section-title" id="planner-title">¿Llego a tiempo?</h2>
+      <p class="lead">Elige el día y la hora a la que piensas venir. Spoiler: casi siempre sí.</p>
+
+      <div class="planner-days" role="radiogroup" aria-label="Día" data-planner-days></div>
+
+      <label class="planner-slider">
+        <span class="sr-only">Hora</span>
+        <input type="range" min="0" max="1439" step="15" value="600" data-planner-time aria-describedby="planner-answer">
+        <span class="planner-scale" aria-hidden="true"><span>0 h</span><span>6 h</span><span>12 h</span><span>18 h</span><span>24 h</span></span>
+      </label>
+    </div>
+
+    <div class="planner-answer" id="planner-answer" aria-live="polite" data-planner-answer>
+      <p class="planner-when" data-planner-when>Hoy a las 10:00</p>
+      <p class="planner-verdict" data-planner-verdict>Sí, estaremos abiertos</p>
+      <p class="planner-extra" data-planner-extra></p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="holidays">
+      <h3 class="holidays-title">{% include icon.html name="calendar" px=20 %} Próximos festivos <span>— abrimos todos</span></h3>
+      <ul class="holidays-list" data-holidays>
+        {%- for f in site.data.festivos limit:4 %}
+        <li><strong>{{ f.date | date: "%d/%m" }}</strong> {{ f.name }} · 9:00–22:00</li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICIOS ============ -->
+<section class="services" id="servicios" aria-labelledby="services-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Lo que hacemos</p>
+        <h2 class="section-title" id="services-title">Mucho más que <em>dispensar</em></h2>
+      </div>
+      <div class="chips" role="group" aria-label="Filtrar servicios" data-filter-group="services">
+        <button class="chip is-active" type="button" data-filter="*">Todo</button>
+        {%- assign tags = site.data.servicios | map: "tag" | uniq %}
+        {%- for t in tags %}
+        <button class="chip" type="button" data-filter="{{ t | slugify }}">{{ t }}</button>
+        {%- endfor %}
+      </div>
+    </div>
+
+    <ul class="service-grid" data-filter-target="services">
+      {%- for s in site.data.servicios %}
+      <li class="service-card reveal" data-tags="{{ s.tag | slugify }}" style="--i:{{ forloop.index0 }}">
+        <a href="{{ '/servicios/' | relative_url }}#{{ s.id }}">
+          <span class="service-ico">{% include icon.html name=s.icon px=28 %}</span>
+          <span class="service-tag">{{ s.tag }}</span>
+          <h3>{{ s.name }}</h3>
+          <p>{{ s.short }}</p>
+          <span class="service-more" aria-hidden="true">{% include icon.html name="arrow" px=18 %}</span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<!-- ============ LA FARMACIA (fachada interactiva) ============ -->
+<section class="about section--cal" aria-labelledby="about-title">
+  <div class="wrap about-grid">
+    <div class="facade-wrap reveal">
+      {% include facade.html %}
+      <p class="facade-caption" data-facade-caption>Así nos encontrarás: el toldo verde, los azulejos y la puerta abierta.</p>
+    </div>
+    <div class="about-copy">
+      <p class="kicker">La farmacia</p>
+      <h2 class="section-title" id="about-title">Una botica de barrio, <em>con horario de ciudad</em></h2>
+      <p>Estamos en la <strong>{{ p.street }}</strong>, en el {{ p.postal_code }} de {{ p.city }}: justo donde Triana se da la mano con Los Remedios. Un sitio al que vienen vecinos de {{ p.nearby | slice: 2, 4 | join: ", " }} y de toda la zona.</p>
+      <p>Nos gusta hacer las cosas como se han hecho siempre en las boticas de Sevilla: conociendo a la gente por su nombre, explicando bien cada tratamiento y recomendando solo lo que hace falta.</p>
+      <ul class="about-facts">
+        <li><span class="fact-num" data-count="365">365</span><span>días al año abiertos</span></li>
+        <li><span class="fact-num" data-count="13">13</span><span>horas seguidas cada día</span></li>
+        <li><span class="fact-num">{{ p.google_rating }}</span><span>de valoración en Google</span></li>
+      </ul>
+      <a class="link-arrow" href="{{ '/sobre-nosotros/' | relative_url }}">Conoce la farmacia {% include icon.html name="arrow" px=16 %}</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESEÑAS ============ -->
+<section class="reviews" aria-labelledby="reviews-title">
+  <div class="wrap reviews-grid">
+    <div class="reviews-score reveal">
+      <p class="kicker">Lo que dicen los vecinos</p>
+      <h2 class="sr-only" id="reviews-title">Opiniones en Google</h2>
+      <p class="score">{{ p.google_rating }}</p>
+      <p class="stars stars--lg">{% for i in (1..5) %}{% include icon.html name="star" px=26 %}{% endfor %}</p>
+      <p class="score-sub">{{ p.google_reviews_count }} reseñas en Google</p>
+      <a class="btn btn--ghost btn--sm" href="{% if p.social.google_reviews != '' %}{{ p.social.google_reviews }}{% else %}{{ p.maps_url }}{% endif %}" target="_blank" rel="noopener">Ver o escribir una reseña {% include icon.html name="arrow-up" px=16 %}</a>
+    </div>
+    <ul class="quotes">
+      <li class="quote reveal"><blockquote>«Profesionalidad y buen trato con el cliente.»</blockquote><span>Reseña en Google</span></li>
+      <li class="quote reveal"><blockquote>«Grandes profesionales y excelente servicio y simpatía.»</blockquote><span>Reseña en Google</span></li>
+      <li class="quote reveal"><blockquote>«Magnífico el trato recibido en esta farmacia, tanto profesional como humano.»</blockquote><span>Reseña en Google</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ UBICACIÓN ============ -->
+<section class="location section--ink" id="donde" aria-labelledby="loc-title">
+  <div class="wrap location-grid">
+    <div>
+      <p class="kicker kicker--light">Dónde estamos</p>
+      <h2 class="section-title" id="loc-title">En Triana, <em>a un paso de Los Remedios</em></h2>
+      <address class="loc-address">
+        {% include icon.html name="pin" %}
+        <span>{{ p.street }}<br>{{ p.postal_code }} {{ p.city }}</span>
+      </address>
+      <p class="loc-zones">Cerca de: {% for z in p.nearby %}<span>{{ z }}</span>{% endfor %}</p>
+      <div class="loc-actions">
+        <a class="btn btn--light" href="https://www.google.com/maps/dir/?api=1&destination={{ p.latitude }},{{ p.longitude }}" target="_blank" rel="noopener">{% include icon.html name="walk" px=18 %} Cómo llegar</a>
+        <a class="btn btn--outline-light" href="tel:{{ p.phone | remove: ' ' }}">{% include icon.html name="phone" px=18 %} {{ p.phone_display }}</a>
+      </div>
+    </div>
+    {% include map.html %}
+  </div>
+</section>
+
+<!-- ============ BLOG ============ -->
+{%- if site.posts.size > 0 %}
+<section class="blog-teaser" aria-labelledby="blog-title">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Blog de salud</p>
+        <h2 class="section-title" id="blog-title">Consejos de <em>botica</em></h2>
+      </div>
+      <a class="link-arrow" href="{{ '/blog/' | relative_url }}">Ver todos los artículos {% include icon.html name="arrow" px=16 %}</a>
+    </div>
+    <div class="post-grid">
+      {%- for post in site.posts limit:3 %}{% include post-card.html post=post %}{% endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+<!-- ============ FAQ ============ -->
+<section class="faq section--cal" id="preguntas" aria-labelledby="faq-title">
+  <div class="wrap faq-grid">
+    <div>
+      <p class="kicker">Preguntas frecuentes</p>
+      <h2 class="section-title" id="faq-title">Lo que más <em>nos preguntáis</em></h2>
+      <p>¿No encuentras tu respuesta? Llámanos al <a href="tel:{{ p.phone | remove: ' ' }}">{{ p.phone_display }}</a>.</p>
+    </div>
+    <div class="accordion">
+      {%- for f in site.data.faq %}
+      <details class="acc-item reveal"{% if forloop.first %} open{% endif %}>
+        <summary><span>{{ f.q }}</span><span class="acc-plus" aria-hidden="true"></span></summary>
+        <div class="acc-body"><p>{{ f.a }}</p></div>
+      </details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

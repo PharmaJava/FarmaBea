@@ -1,0 +1,42 @@
+---
+title: "Tienda online de parafarmacia"
+breadcrumb: Tienda
+description: "Próximamente: tienda online de parafarmacia de Farmacia Mar del Plata (Sevilla)."
+kicker: Tienda online
+heading: "Tienda online <em>muy pronto</em>"
+lead: "Estamos preparando la tienda de parafarmacia. Mientras tanto, reserva por teléfono y recoge en la farmacia."
+prose: false
+# Cuando actives la tienda (shop.enabled: true en _config.yml) cambia estas dos líneas:
+noindex: true
+sitemap: false
+---
+{%- assign p = site.pharmacy -%}
+<div class="wrap page-body">
+{%- if site.shop.enabled %}
+  <div class="chips" role="group" aria-label="Categorías" data-filter-group="shop" style="margin-bottom:1.5rem">
+    <button class="chip is-active" type="button" data-filter="*">Todo</button>
+    {%- for c in site.data.catalogo.categorias %}<button class="chip" type="button" data-filter="{{ c.id }}">{{ c.name }}</button>{% endfor %}
+  </div>
+  <ul class="product-grid" data-filter-target="shop" style="list-style:none">
+    {%- for prod in site.data.catalogo.productos %}
+    <li class="product-card" data-tags="{{ prod.category }}" itemscope itemtype="https://schema.org/Product">
+      <img src="{{ prod.image | relative_url }}" alt="{{ prod.name }}" loading="lazy" itemprop="image" width="300" height="300">
+      <span class="tag" itemprop="brand">{{ prod.brand }}</span>
+      <h2 class="post-card-title" itemprop="name">{{ prod.name }}</h2>
+      <p itemprop="description">{{ prod.description }}</p>
+      <div itemprop="offers" itemscope itemtype="https://schema.org/Offer">
+        <meta itemprop="priceCurrency" content="{{ site.shop.currency }}">
+        <link itemprop="availability" href="https://schema.org/{% if prod.in_stock %}InStock{% else %}OutOfStock{% endif %}">
+        <span class="product-price"><span itemprop="price" content="{{ prod.price }}">{{ prod.price }}</span> €</span>
+      </div>
+      <button class="btn btn--solid btn--sm" type="button" data-add-to-cart data-sku="{{ prod.sku }}" data-name="{{ prod.name }}" data-price="{{ prod.price }}">Añadir a la cesta</button>
+    </li>
+    {%- endfor %}
+  </ul>
+{%- else %}
+  <div class="shop-soon">
+    <span class="service-ico" style="margin:0 auto 1rem">{% include icon.html name="bag" px=28 %}</span>
+    <p class="lead" style="margin-inline:auto">¿Necesitas algo? Llámanos al <a href="tel:{{ p.phone | remove: ' ' }}">{{ p.phone_display }}</a> y te lo dejamos preparado para recoger.</p>
+  </div>
+{%- endif %}
+</div>

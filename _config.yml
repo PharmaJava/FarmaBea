@@ -9,13 +9,11 @@
 
 lang: es-ES
 locale: es_ES
-title: Farmacia Bea                      # TODO: nombre comercial exacto
-tagline: "Abierta todos los días de 9:00 a 22:00, festivos incluidos"
+title: Farmacia Mar del Plata
+tagline: "Farmacia en Triana · Abierta de 9 a 22 h todos los días"
 description: >-
-  Farmacia de barrio abierta los 365 días del año, de 9:00 a 22:00, también
-  domingos y festivos. Consejo farmacéutico, dermocosmética, control de tensión,
-  sistemas personalizados de dosificación, ortopedia, nutrición y fórmulas
-  magistrales.
+  Farmacia en Triana, junto a Los Remedios (Sevilla). Abierta todos los días
+  de 9:00 a 22:00, festivos incluidos. Consejo farmacéutico y reserva para recoger.
 
 # URL pública. Con GitHub Pages por defecto:
 url: "https://pharmajava.github.io"
@@ -26,26 +24,29 @@ baseurl: "/FarmaBea"
 # y crea un archivo CNAME con el dominio.
 
 pharmacy:
-  name: "Farmacia Bea"                  # TODO
-  legal_name: "Farmacia Bea"            # TODO: titular (p. ej. "Ldo./Lda. Nombre Apellidos")
+  name: "Farmacia Mar del Plata"
+  legal_name: ""                        # TODO: titular (p. ej. "Ldo./Lda. Nombre Apellidos")
   cif: ""                               # TODO: NIF/CIF del titular
   colegiado: ""                         # TODO: nº de colegiado/a
   colegio: ""                           # TODO: p. ej. "Colegio Oficial de Farmacéuticos de Madrid"
   autorizacion: ""                      # TODO: nº de autorización sanitaria de la oficina de farmacia
-  street: "[Calle y número]"            # TODO
-  postal_code: "[C.P.]"                 # TODO
-  city: "[Ciudad]"                      # TODO
-  neighborhood: "[Barrio]"              # TODO: barrio / zona (muy útil para SEO local)
-  region: "[Provincia]"                 # TODO
+  street: "Calle López de Gómara, 24 (esquina C/ Veterinarios)"
+  postal_code: "41010"
+  city: "Sevilla"
+  neighborhood: "Triana"
+  region: "Sevilla"
+  region_long: "Andalucía"
   country: "ES"
-  latitude: ""                          # TODO: p. ej. 40.4168  (botón derecho en Google Maps sobre la farmacia)
-  longitude: ""                         # TODO: p. ej. -3.7038
-  phone: ""                             # TODO: formato +34 912 345 678
+  latitude: "37.3768125"                # Plus Code 9XGV+P9 Sevilla
+  longitude: "-6.0065625"
+  plus_code: "9XGV+P9 Sevilla"
+  phone: "+34 954 45 28 04"
+  phone_display: "954 45 28 04"
   whatsapp: ""                          # TODO (opcional): solo dígitos con prefijo, p. ej. 34612345678
   email: ""                             # TODO
   maps_url: "https://maps.app.goo.gl/VyYsJCTBwsGenWvZA"
   # Zonas cercanas a las que das servicio (para SEO local y textos)
-  nearby: ["[Barrio 1]", "[Barrio 2]", "[Barrio 3]"]   # TODO
+  nearby: ["Triana", "Los Remedios", "Barrio León", "Tablada", "El Tardón", "Plaza de Cuba"]
   opening:
     open: "09:00"
     close: "22:00"
@@ -55,6 +56,14 @@ pharmacy:
     facebook: ""
     google_reviews: ""                   # enlace "escribir reseña" de Google Business Profile
   price_range: "€€"
+  # Datos públicos de la ficha de Google (actualízalos de vez en cuando)
+  google_rating: "5,0"
+  google_reviews_count: 66
+  # Servicios de la ficha de Google
+  delivery: false         # envío a domicilio (no disponible)
+  pickup: true            # recogida en tienda
+  wheelchair: true        # entrada accesible
+  lgbtq_friendly: true
 
 # ---------------------------------------------------------------------
 #  TIENDA ONLINE (preparada, desactivada)
@@ -75,6 +84,7 @@ bing_site_verification: ""
 # ---------------------------------------------------------------------
 #  Jekyll
 # ---------------------------------------------------------------------
+theme: null   # sin tema: el diseño es propio
 permalink: /blog/:title/
 timezone: Europe/Madrid
 markdown: kramdown
@@ -84,7 +94,7 @@ kramdown:
   header_offset: 0
 
 author:
-  name: Equipo de Farmacia Bea
+  name: Equipo de Farmacia Mar del Plata
   url: /sobre-nosotros/
 
 defaults:

@@ -1,0 +1,39 @@
+{%- assign p = site.pharmacy -%}
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ p.name }}, ir al inicio">
+      {% include logo-mark.html px=42 %}
+      <span class="brand-text">
+        <span class="brand-small">Farmacia</span>
+        <span class="brand-name">Mar del Plata</span>
+      </span>
+    </a>
+
+    <nav class="nav" id="menu" aria-label="Principal" data-nav>
+      <ul>
+        <li><a href="{{ '/servicios/' | relative_url }}" {% if page.url contains '/servicios/' %}aria-current="page"{% endif %}>Servicios</a></li>
+        <li><a href="{{ '/blog/' | relative_url }}" {% if page.url contains '/blog/' %}aria-current="page"{% endif %}>Blog de salud</a></li>
+        <li><a href="{{ '/sobre-nosotros/' | relative_url }}" {% if page.url contains '/sobre-nosotros/' %}aria-current="page"{% endif %}>La farmacia</a></li>
+        <li><a href="{{ '/contacto/' | relative_url }}" {% if page.url contains '/contacto/' %}aria-current="page"{% endif %}>Cómo llegar</a></li>
+        {%- if site.shop.enabled %}
+        <li><a href="{{ '/tienda/' | relative_url }}">Tienda</a></li>
+        {%- endif %}
+      </ul>
+      <a class="nav-call" href="tel:{{ p.phone | remove: ' ' }}">{% include icon.html name="phone" px=18 %} {{ p.phone_display }}</a>
+    </nav>
+
+    <div class="header-actions">
+      <span class="status-pill" data-status-pill aria-live="polite">
+        <span class="dot"></span><span data-status-short>9:00 – 22:00</span>
+      </span>
+      {%- if site.shop.enabled %}
+      <button class="icon-btn" type="button" data-cart-toggle aria-label="Ver cesta">{% include icon.html name="bag" %}<span class="cart-count" data-cart-count>0</span></button>
+      {%- endif %}
+      <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
+        <span class="sr-only">Abrir menú</span>
+        {% include icon.html name="menu" class="i-open" %}{% include icon.html name="close" class="i-close" %}
+      </button>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,125 @@
+{%- assign p = site.pharmacy -%}
+{%- capture home -%}{{ site.url }}{{ site.baseurl }}/{%- endcapture -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Pharmacy",
+      "@id": "{{ home }}#farmacia",
+      "name": {{ p.name | jsonify }},
+      "alternateName": {{ p.name | append: " – Triana y Los Remedios, Sevilla" | jsonify }},
+      "description": {{ site.description | strip | jsonify }},
+      "url": "{{ home }}",
+      {%- if p.phone != "" %}
+      "telephone": {{ p.phone | remove: " " | jsonify }},
+      {%- endif %}
+      {%- if p.email != "" %}
+      "email": {{ p.email | jsonify }},
+      {%- endif %}
+      "image": "{{ '/assets/img/og-default.png' | absolute_url }}",
+      "logo": "{{ '/assets/img/logo.png' | absolute_url }}",
+      "priceRange": {{ p.price_range | jsonify }},
+      "currenciesAccepted": "EUR",
+      "paymentAccepted": "Efectivo, tarjeta de crédito, tarjeta de débito, pago móvil",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": {{ p.street | jsonify }},
+        "addressLocality": {{ p.city | jsonify }},
+        "postalCode": {{ p.postal_code | jsonify }},
+        "addressRegion": {{ p.region_long | default: p.region | jsonify }},
+        "addressCountry": {{ p.country | jsonify }}
+      },
+      {%- if p.latitude != "" %}
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": {{ p.latitude }},
+        "longitude": {{ p.longitude }}
+      },
+      "hasMap": {{ p.maps_url | jsonify }},
+      {%- endif %}
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+          "opens": "{{ p.opening.open }}",
+          "closes": "{{ p.opening.close }}"
+        }
+        {%- for f in site.data.festivos %},
+        {
+          "@type": "OpeningHoursSpecification",
+          "validFrom": "{{ f.date | date: '%Y-%m-%d' }}",
+          "validThrough": "{{ f.date | date: '%Y-%m-%d' }}",
+          "opens": "{{ p.opening.open }}",
+          "closes": "{{ p.opening.close }}"
+        }
+        {%- endfor %}
+      ],
+      "areaServed": [
+        {%- for z in p.nearby %}
+        { "@type": "Place", "name": {{ z | append: ", Sevilla" | jsonify }} }{% unless forloop.last %},{% endunless %}
+        {%- endfor %}
+      ],
+      "amenityFeature": [
+        {%- if p.wheelchair %}
+        { "@type": "LocationFeatureSpecification", "name": "Entrada accesible en silla de ruedas", "value": true },
+        {%- endif %}
+        {%- if p.pickup %}
+        { "@type": "LocationFeatureSpecification", "name": "Reserva y recogida en tienda", "value": true },
+        {%- endif %}
+        { "@type": "LocationFeatureSpecification", "name": "Abierta domingos y festivos", "value": true }
+      ],
+      "knowsAbout": [
+        {%- for s in site.data.servicios %}{{ s.name | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Servicios farmacéuticos",
+        "itemListElement": [
+          {%- for s in site.data.servicios %}
+          { "@type": "Offer", "itemOffered": { "@type": "Service", "name": {{ s.name | jsonify }}, "description": {{ s.short | jsonify }}, "url": "{{ '/servicios/' | absolute_url }}#{{ s.id }}" } }{% unless forloop.last %},{% endunless %}
+          {%- endfor %}
+        ]
+      }
+      {%- assign same = "" | split: "" -%}
+      {%- if p.social.instagram != "" %}{% assign same = same | push: p.social.instagram %}{% endif -%}
+      {%- if p.social.facebook != "" %}{% assign same = same | push: p.social.facebook %}{% endif -%}
+      {%- assign same = same | push: p.maps_url -%}
+      ,
+      "sameAs": {{ same | jsonify }}
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{ home }}#web",
+      "url": "{{ home }}",
+      "name": {{ p.name | jsonify }},
+      "inLanguage": "es-ES",
+      "publisher": { "@id": "{{ home }}#farmacia" }
+    }
+    {%- if page.url != "/" %},
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "{{ home }}" }
+        {%- if page.collection == "posts" %},
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "{{ '/blog/' | absolute_url }}" },
+        { "@type": "ListItem", "position": 3, "name": {{ page.title | jsonify }}, "item": "{{ page.url | absolute_url }}" }
+        {%- else %},
+        { "@type": "ListItem", "position": 2, "name": {{ page.breadcrumb | default: page.title | jsonify }}, "item": "{{ page.url | absolute_url }}" }
+        {%- endif %}
+      ]
+    }
+    {%- endif %}
+    {%- if page.faq %},
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {%- for f in site.data.faq %}
+        { "@type": "Question", "name": {{ f.q | jsonify }}, "acceptedAnswer": { "@type": "Answer", "text": {{ f.a | jsonify }} } }{% unless forloop.last %},{% endunless %}
+        {%- endfor %}
+      ]
+    }
+    {%- endif %}
+  ]
+}
+</script>

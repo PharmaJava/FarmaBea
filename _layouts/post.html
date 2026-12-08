@@ -1,0 +1,54 @@
+---
+layout: default
+---
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign minutes = words | divided_by: 200 | plus: 1 -%}
+<article class="post">
+  <header class="post-hero">
+    <div class="wrap wrap--narrow">
+      {% include breadcrumbs.html %}
+      <p class="post-meta">
+        {%- if page.category %}<span class="tag">{{ page.category }}</span>{% endif %}
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d" }} de {% include mes.html m=page.date %} de {{ page.date | date: "%Y" }}</time>
+        <span>· {{ minutes }} min de lectura</span>
+      </p>
+      <h1 class="post-title">{{ page.title }}</h1>
+      {%- if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
+      <p class="post-author">Por <span>{{ page.author | default: site.author.name }}</span>{% if page.last_modified_at %} · Actualizado el <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%d/%m/%Y" }}</time>{% endif %}</p>
+    </div>
+  </header>
+
+  <div class="wrap wrap--narrow post-layout">
+    <nav class="toc" aria-label="En este artículo" data-toc hidden>
+      <p class="toc-title">En este artículo</p>
+      <ol></ol>
+    </nav>
+    <div class="prose" data-post-body>
+      {{ content }}
+      <p class="disclaimer">Este artículo es divulgativo y no sustituye el consejo de tu médico o farmacéutico. Ante cualquier síntoma que no mejore, consulta con un profesional sanitario.</p>
+    </div>
+  </div>
+
+  <div class="wrap wrap--narrow">
+    <div class="share">
+      <span>Compartir:</span>
+      {%- capture share_text %}{{ page.title }} {{ page.url | absolute_url }}{% endcapture %}
+      <a href="https://wa.me/?text={{ share_text | url_encode }}" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://www.facebook.com/sharer/sharer.php?u={{ page.url | absolute_url | url_encode }}" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://twitter.com/intent/tweet?url={{ page.url | absolute_url | url_encode }}&text={{ page.title | url_encode }}" target="_blank" rel="noopener">X</a>
+      <button type="button" data-copy-link>Copiar enlace</button>
+    </div>
+    {% include cta-visit.html %}
+  </div>
+
+  {%- assign related = site.posts | where_exp: "x", "x.url != page.url" | where: "category", page.category -%}
+  {%- if related.size == 0 %}{% assign related = site.posts | where_exp: "x", "x.url != page.url" %}{% endif -%}
+  {%- if related.size > 0 %}
+  <section class="related wrap">
+    <h2 class="section-title section-title--sm">Sigue leyendo</h2>
+    <div class="post-grid">
+      {%- for post in related limit:3 %}{% include post-card.html post=post %}{% endfor %}
+    </div>
+  </section>
+  {%- endif %}
+</article>

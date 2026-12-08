@@ -1,0 +1,57 @@
+{%- assign p = site.pharmacy -%}
+<footer class="site-footer">
+  {% include tile-band.html %}
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand brand--light" href="{{ '/' | relative_url }}">
+        {% include logo-mark.html px=48 %}
+        <span class="brand-text"><span class="brand-small">Farmacia</span><span class="brand-name">Mar del Plata</span></span>
+      </a>
+      <p class="footer-claim">Tu farmacia entre Triana y Los Remedios. <em>Abierta cuando la necesitas.</em></p>
+      <a class="rating-chip" href="{{ p.maps_url }}" target="_blank" rel="noopener">
+        <span class="stars">{% for i in (1..5) %}{% include icon.html name="star" px=14 %}{% endfor %}</span>
+        <strong>{{ p.google_rating }}</strong> en Google · {{ p.google_reviews_count }} reseñas
+      </a>
+    </div>
+
+    <div>
+      <h2 class="footer-h">Dónde estamos</h2>
+      <address class="nap">
+        <strong>{{ p.name }}</strong><br>
+        {{ p.street }}<br>
+        {{ p.postal_code }} {{ p.city }} ({{ p.neighborhood }})<br>
+        <a href="tel:{{ p.phone | remove: ' ' }}">{{ p.phone_display }}</a>
+        {%- if p.email != "" %}<br><a href="mailto:{{ p.email }}">{{ p.email }}</a>{% endif %}
+      </address>
+      <a class="link-arrow" href="{{ p.maps_url }}" target="_blank" rel="noopener">Abrir en Google Maps {% include icon.html name="arrow-up" px=16 %}</a>
+    </div>
+
+    <div>
+      <h2 class="footer-h">Horario</h2>
+      <p class="footer-hours"><span class="big-hours">9<sup>:00</sup>–22<sup>:00</sup></span>
+      Lunes a domingo<br>Festivos incluidos · 365 días</p>
+    </div>
+
+    <div>
+      <h2 class="footer-h">Explora</h2>
+      <ul class="footer-links">
+        <li><a href="{{ '/servicios/' | relative_url }}">Servicios</a></li>
+        <li><a href="{{ '/blog/' | relative_url }}">Blog de salud</a></li>
+        <li><a href="{{ '/sobre-nosotros/' | relative_url }}">La farmacia</a></li>
+        <li><a href="{{ '/contacto/' | relative_url }}">Cómo llegar</a></li>
+        <li><a href="{{ '/farmacia-abierta-domingos-festivos-sevilla/' | relative_url }}">Farmacia abierta en festivos</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap footer-legal">
+    <p>© {{ site.time | date: '%Y' }} {{ p.name }} · {{ p.city }}{% if p.autorizacion != "" %} · Autorización sanitaria nº {{ p.autorizacion }}{% endif %}</p>
+    <ul>
+      <li><a href="{{ '/aviso-legal/' | relative_url }}">Aviso legal</a></li>
+      <li><a href="{{ '/privacidad/' | relative_url }}">Privacidad</a></li>
+      <li><a href="{{ '/cookies/' | relative_url }}">Cookies</a></li>
+    </ul>
+  </div>
+</footer>
+
+<a class="fab-call" href="tel:{{ p.phone | remove: ' ' }}" aria-label="Llamar a la farmacia">{% include icon.html name="phone" %}</a>

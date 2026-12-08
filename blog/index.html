@@ -1,0 +1,21 @@
+---
+title: "Blog de salud · Consejos de farmacia en Sevilla"
+breadcrumb: Blog
+description: "Consejos prácticos de salud, cuidado de la piel, bebés, mayores y temporada escritos por el equipo de Farmacia Mar del Plata, en Triana (Sevilla)."
+kicker: Blog de salud
+heading: "Consejos de <em>botica</em>"
+lead: "Lo que nos preguntáis en el mostrador, explicado con calma. Artículos escritos por farmacéuticos de Triana."
+prose: false
+---
+<div class="wrap page-body">
+  {%- assign cats = site.posts | map: "category" | uniq | sort %}
+  <div class="blog-filters" role="group" aria-label="Filtrar por categoría" data-filter-group="blog">
+    <button class="chip is-active" type="button" data-filter="*">Todos</button>
+    {%- for c in cats %}<button class="chip" type="button" data-filter="{{ c | slugify }}">{{ c }}</button>{% endfor %}
+    <label class="blog-search"><span class="sr-only">Buscar en el blog</span><input type="search" placeholder="Buscar: resfriado, piel, bebé…" data-blog-search></label>
+  </div>
+  <div class="post-grid" data-filter-target="blog">
+    {%- for post in site.posts %}{% include post-card.html post=post %}{% endfor %}
+  </div>
+  <p class="blog-empty" data-blog-empty hidden>No hemos encontrado artículos con esa búsqueda. ¿Nos lo preguntas en la farmacia?</p>
+</div>

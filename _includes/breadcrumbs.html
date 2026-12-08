@@ -1,0 +1,9 @@
+<nav class="crumbs" aria-label="Migas de pan">
+  <ol>
+    <li><a href="{{ '/' | relative_url }}">Inicio</a></li>
+    {%- if page.collection == "posts" %}
+    <li><a href="{{ '/blog/' | relative_url }}">Blog</a></li>
+    {%- endif %}
+    <li aria-current="page">{{ page.breadcrumb | default: page.title }}</li>
+  </ol>
+</nav>
