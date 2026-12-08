@@ -563,3 +563,10 @@ section { position: relative; }
   body::before { display: none; }
 }
 @media (max-width: 560px) { .scene-scale span:last-child { display: none; } }
+.sc-toldo { transform-box: fill-box; transform-origin: 50% 0; transition: transform .35s linear; }
+.sc-toldo text { transition: opacity .3s; }
+.sc-person { transition: opacity .5s; }
+.sc-rod { transition: opacity .2s; }
+.sc-crank { animation: crank .9s linear infinite; transform-box: fill-box; transform-origin: 0 0; }
+@keyframes crank { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .sc-crank { animation: none; } }
