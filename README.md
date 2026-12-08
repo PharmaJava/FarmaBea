@@ -58,7 +58,7 @@ enlace los dos, pon en ambos el mismo `ref:` (el slug del artículo en español)
 ---
 title: "English title"
 description: "…"
-ref: botiquin-navidad-lista   # igual en la versión española
+ref: botiquin-navidad-que-no-puede-faltar   # igual en la versión española
 category: Seasonal            # Seasonal, Skin, Seniors, Family…
 icon: drop
 art: a
