@@ -1,0 +1,87 @@
+# Servicios que se muestran en la portada y en /servicios/.
+# Revisa la lista y quita/añade los que realmente ofrezca la farmacia.
+# icon: nombre de un icono de _includes/icon.html
+- id: consejo
+  name: Consejo farmacéutico
+  short: Te escuchamos y te orientamos sin prisa, con o sin receta.
+  long: >-
+    Resolvemos dudas sobre tus tratamientos, interacciones entre medicamentos,
+    cómo y cuándo tomarlos y qué hacer ante síntomas leves. Si vemos que necesitas
+    a tu médico, te lo diremos con claridad.
+  icon: chat
+  tag: Salud
+- id: receta
+  name: Receta electrónica
+  short: Dispensamos receta electrónica pública y privada.
+  long: >-
+    Trae tu tarjeta sanitaria y dispensamos tu receta electrónica. También
+    gestionamos recetas de mutuas y seguros privados y te avisamos si un
+    medicamento está en falta para conseguirlo lo antes posible.
+  icon: rx
+  tag: Salud
+- id: tension
+  name: Tensión, glucosa y colesterol
+  short: Controles rápidos en la farmacia y registro de tus valores.
+  long: >-
+    Medimos la tensión arterial, la glucosa y el colesterol en pocos minutos.
+    Te damos una ficha para que lleves el registro y se lo enseñes a tu médico.
+  icon: pulse
+  tag: Controles
+- id: spd
+  name: SPD · Pastilleros semanales
+  short: Preparamos tu medicación por días y tomas.
+  long: >-
+    El Sistema Personalizado de Dosificación organiza la medicación semanal en un
+    blíster sellado por día y hora. Ideal para personas mayores, polimedicadas o
+    para quien cuida de un familiar.
+  icon: grid
+  tag: Mayores
+- id: dermo
+  name: Dermocosmética
+  short: Rutinas de piel pensadas para ti, no para vender más.
+  long: >-
+    Analizamos tu tipo de piel y te recomendamos una rutina sencilla: limpieza,
+    hidratación y protección solar. Trabajamos con las principales marcas de
+    dermocosmética de farmacia.
+  icon: drop
+  tag: Piel
+- id: infantil
+  name: Bebé y lactancia
+  short: Alimentación infantil, cuidado del bebé y apoyo a la lactancia.
+  long: >-
+    Leches infantiles, cosmética para bebé, extractores y accesorios de lactancia.
+    Y lo más importante: tiempo para resolver tus dudas de los primeros meses.
+  icon: baby
+  tag: Familia
+- id: nutricion
+  name: Nutrición y complementos
+  short: Vitaminas, probióticos y planes de alimentación saludables.
+  long: >-
+    Te ayudamos a elegir complementos alimenticios solo cuando tienen sentido y
+    te orientamos sobre hábitos y alimentación saludable.
+  icon: leaf
+  tag: Bienestar
+- id: ortopedia
+  name: Ortopedia
+  short: Medias de compresión, plantillas, fajas y ayudas técnicas.
+  long: >-
+    Medias de compresión, muñequeras, rodilleras, tobilleras y productos de apoyo
+    para el día a día. Si no lo tenemos, lo pedimos para el día siguiente.
+  icon: bone
+  tag: Bienestar
+- id: veterinaria
+  name: Veterinaria
+  short: Antiparasitarios y medicamentos para tus mascotas.
+  long: >-
+    Dispensamos medicamentos veterinarios con receta, antiparasitarios y productos
+    de higiene para perros y gatos.
+  icon: paw
+  tag: Familia
+- id: sigre
+  name: Punto SIGRE
+  short: Recogemos tus medicamentos caducados o que ya no usas.
+  long: >-
+    Trae los envases y restos de medicamentos al Punto SIGRE de la farmacia para
+    que se gestionen de forma segura para el medio ambiente.
+  icon: recycle
+  tag: Planeta

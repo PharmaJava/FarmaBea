@@ -1,0 +1,37 @@
+{%- assign p = site.pharmacy -%}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2EBDD" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16201C" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light">
+<meta name="format-detection" content="telephone=yes">
+{%- if page.noindex or page.layout == "404" %}
+<meta name="robots" content="noindex, follow">
+{%- else %}
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+{%- endif %}
+{%- if site.google_site_verification != "" %}<meta name="google-site-verification" content="{{ site.google_site_verification }}">{% endif %}
+{%- if site.bing_site_verification != "" %}<meta name="msvalidate.01" content="{{ site.bing_site_verification }}">{% endif %}
+
+{%- comment -%} Título, descripción, canonical, Open Graph, Twitter y JSON-LD básico {%- endcomment -%}
+{% seo %}
+
+{%- comment -%} SEO local / geográfico {%- endcomment -%}
+<meta name="geo.region" content="{{ p.country }}">
+<meta name="geo.placename" content="{{ p.city }}">
+{%- if p.latitude != "" %}
+<meta name="geo.position" content="{{ p.latitude }};{{ p.longitude }}">
+<meta name="ICBM" content="{{ p.latitude }}, {{ p.longitude }}">
+{%- endif %}
+
+<link rel="preload" href="{{ '/assets/fonts/fraunces-latin-opsz-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ '/assets/fonts/hanken-grotesk-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+<link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="icon" href="{{ '/assets/img/favicon-32.png' | relative_url }}" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
+<link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}">
+<link rel="alternate" type="application/rss+xml" title="Blog de {{ p.name }}" href="{{ '/blog/feed.xml' | relative_url }}">
+
+{% include schema.html %}

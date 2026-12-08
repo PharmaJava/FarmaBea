@@ -1,0 +1,17 @@
+# Catálogo para la futura tienda online (solo se publica si shop.enabled: true).
+# Estructura preparada para Schema.org/Product y para un carrito.
+categorias:
+  - { id: dermo, name: Dermocosmética }
+  - { id: solar, name: Protección solar }
+  - { id: bebe, name: Bebé y mamá }
+  - { id: nutricion, name: Nutrición }
+  - { id: higiene, name: Higiene bucal }
+productos:
+  - sku: EJEMPLO-001
+    name: Producto de ejemplo
+    brand: Marca
+    category: dermo
+    price: 12.95
+    image: /assets/img/producto-placeholder.svg
+    description: Sustituye este producto por tu catálogo real.
+    in_stock: true

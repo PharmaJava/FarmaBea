@@ -1,0 +1,114 @@
+# =====================================================================
+#  CONFIGURACIÓN DE LA WEB DE LA FARMACIA
+#  ---------------------------------------------------------------------
+#  Todos los datos del negocio están en el bloque `pharmacy:`.
+#  Cambia aquí y se actualiza toda la web (textos, SEO, datos
+#  estructurados de Google, mapa, pie de página, blog...).
+#  Los valores marcados con  # TODO  hay que rellenarlos.
+# =====================================================================
+
+lang: es-ES
+locale: es_ES
+title: Farmacia Bea                      # TODO: nombre comercial exacto
+tagline: "Abierta todos los días de 9:00 a 22:00, festivos incluidos"
+description: >-
+  Farmacia de barrio abierta los 365 días del año, de 9:00 a 22:00, también
+  domingos y festivos. Consejo farmacéutico, dermocosmética, control de tensión,
+  sistemas personalizados de dosificación, ortopedia, nutrición y fórmulas
+  magistrales.
+
+# URL pública. Con GitHub Pages por defecto:
+url: "https://pharmajava.github.io"
+baseurl: "/FarmaBea"
+# Si conectas un dominio propio (p. ej. www.farmaciabea.es):
+#   url: "https://www.farmaciabea.es"
+#   baseurl: ""
+# y crea un archivo CNAME con el dominio.
+
+pharmacy:
+  name: "Farmacia Bea"                  # TODO
+  legal_name: "Farmacia Bea"            # TODO: titular (p. ej. "Ldo./Lda. Nombre Apellidos")
+  cif: ""                               # TODO: NIF/CIF del titular
+  colegiado: ""                         # TODO: nº de colegiado/a
+  colegio: ""                           # TODO: p. ej. "Colegio Oficial de Farmacéuticos de Madrid"
+  autorizacion: ""                      # TODO: nº de autorización sanitaria de la oficina de farmacia
+  street: "[Calle y número]"            # TODO
+  postal_code: "[C.P.]"                 # TODO
+  city: "[Ciudad]"                      # TODO
+  neighborhood: "[Barrio]"              # TODO: barrio / zona (muy útil para SEO local)
+  region: "[Provincia]"                 # TODO
+  country: "ES"
+  latitude: ""                          # TODO: p. ej. 40.4168  (botón derecho en Google Maps sobre la farmacia)
+  longitude: ""                         # TODO: p. ej. -3.7038
+  phone: ""                             # TODO: formato +34 912 345 678
+  whatsapp: ""                          # TODO (opcional): solo dígitos con prefijo, p. ej. 34612345678
+  email: ""                             # TODO
+  maps_url: "https://maps.app.goo.gl/VyYsJCTBwsGenWvZA"
+  # Zonas cercanas a las que das servicio (para SEO local y textos)
+  nearby: ["[Barrio 1]", "[Barrio 2]", "[Barrio 3]"]   # TODO
+  opening:
+    open: "09:00"
+    close: "22:00"
+    days: "Lunes a domingo, festivos incluidos"
+  social:
+    instagram: ""                        # URL completa
+    facebook: ""
+    google_reviews: ""                   # enlace "escribir reseña" de Google Business Profile
+  price_range: "€€"
+
+# ---------------------------------------------------------------------
+#  TIENDA ONLINE (preparada, desactivada)
+#  Para vender online parafarmacia/medicamentos sin receta en España hace
+#  falta notificarlo a la Consejería de Sanidad y mostrar el logotipo
+#  común europeo. Cuando esté listo, pon enabled: true.
+# ---------------------------------------------------------------------
+shop:
+  enabled: false
+  currency: EUR
+  free_shipping_from: 49
+  checkout_provider: ""                  # "stripe" | "shopify" | "snipcart" | ...
+
+# Verificación de buscadores (pega solo el código "content")
+google_site_verification: ""
+bing_site_verification: ""
+
+# ---------------------------------------------------------------------
+#  Jekyll
+# ---------------------------------------------------------------------
+permalink: /blog/:title/
+timezone: Europe/Madrid
+markdown: kramdown
+kramdown:
+  input: GFM
+  auto_ids: true
+  header_offset: 0
+
+author:
+  name: Equipo de Farmacia Bea
+  url: /sobre-nosotros/
+
+defaults:
+  - scope: { path: "", type: posts }
+    values:
+      layout: post
+      image: /assets/img/og-default.png
+  - scope: { path: "" }
+    values:
+      layout: page
+      image: /assets/img/og-default.png
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-feed
+
+feed:
+  path: blog/feed.xml
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules
+  - tools
