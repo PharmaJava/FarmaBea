@@ -93,7 +93,7 @@
     const month = today.getUTCMonth(), rise = SUNRISE[month], set = SUNSET[month];
 
     // Días (hoy + 6)
-    const daysWrap = $("[data-scene-days]");
+    const daysWrap = $("[data-scene-days]"), verdictEl = $("[data-tour-verdict]");
     const days = [];
     let sel = 0;
     for (let i = 0; i < 7; i++) {
@@ -110,8 +110,9 @@
 
     const toldos = [...scene.querySelectorAll("[data-toldo]")], walker = scene.querySelector("[data-walk]"), door = scene.querySelector("[data-door]"), rods = [...scene.querySelectorAll("[data-rod]")];
     let lastOpen = null, followTheme = true, wasBusy = null, walkT;
+    let tourT = null, state = null; // tourT: hora que impone el recorrido 3D al hacer scroll
     function render(bump) {
-      const t = Number(range.value);
+      const t = tourT === null ? Number(range.value) : tourT;
       const [top, bot] = skyAt(t, rise, set);
       sky[0].setAttribute("stop-color", top); sky[1].setAttribute("stop-color", bot);
       const dark = darkAt(t, rise, set);
@@ -138,6 +139,7 @@
         g.querySelector("text").style.opacity = 1 - fold[i];
       });
       const moving = (f) => f > 0 && f < 1;
+      state = { t, rise, set, top, bot, dark, open, fold, busy: (t > 700 && t < 752) || (t > 1180 && t < 1230), rod: am ? t >= 730 : t >= 1210 };
       // la farmacéutica sale por la puerta, trabaja y vuelve a entrar
       const busy = (t > 700 && t < 752) || (t > 1180 && t < 1230);
       if (busy !== wasBusy) {
@@ -174,6 +176,7 @@
       if (hol) extra = L.lHoliday.replace("{n}", holName(hol)) + " " + extra;
       els.extra.textContent = extra;
       els.bubble.classList.toggle("is-closed", !open);
+      if (verdictEl) { verdictEl.innerHTML = `${fmt(t)} · <b>${open ? L.lOpen : L.lClosed}</b>`; verdictEl.classList.toggle("is-closed", !open); verdictEl.title = extra; }
       range.classList.toggle("is-dark", dark > 0.5);
       range.setAttribute("aria-valuetext", `${fmt(t)} · ${open ? L.lOpen : L.lClosed}`);
       if ((bump || open !== lastOpen) && lastOpen !== null && !reduced) { els.bubble.classList.remove("bump"); void els.bubble.offsetWidth; els.bubble.classList.add("bump"); }
@@ -200,7 +203,12 @@
     const realDark = darkAt(nowMin, rise, set) > 0.5 ? "night" : "day";
     range.value = stored && stored !== realDark ? (stored === "night" ? 1290 : 780) : nowMin;
     render();
-    return { toggle: () => animateTo(root.dataset.theme === "night" ? 780 : 1290) };
+    return {
+      onToggle: null,
+      toggle() { const t = root.dataset.theme === "night" ? 780 : 1290; if (!(this.onToggle && this.onToggle(t))) animateTo(t); },
+      get state() { return state; }, get base() { return Number(range.value); },
+      setTour(t) { if (t !== tourT) { tourT = t; render(); } },
+    };
   }
 
   function initThemeSwitch(scene) {
@@ -217,8 +225,9 @@
   function initShelf() {
     const shelf = $("[data-shelf]");
     if (!shelf) return;
-    const jars = $$("[data-jar]", shelf), panel = $("[data-shelf-panel]", shelf);
+    const jars = $$("[data-jar]", shelf), panel = $("[data-shelf-panel]", shelf), listeners = [];
     const pick = (b, focus) => {
+      listeners.forEach((f) => f(jars.indexOf(b)));
       jars.forEach((j) => { j.setAttribute("aria-selected", String(j === b)); j.tabIndex = j === b ? 0 : -1; });
       $("[data-shelf-name]", panel).textContent = b.dataset.name;
       $("[data-shelf-tag]", panel).textContent = b.dataset.tag;
@@ -235,6 +244,80 @@
         if (d) { e.preventDefault(); pick(jars[(i + d + jars.length) % jars.length], true); }
       });
     });
+    return { pick: (i) => pick(jars[i]), onPick: (f) => listeners.push(f) };
+  }
+
+  /* ---------- Recorrido 3D: el scroll mueve la cámara y el reloj ---------- */
+  function initTour(scene, shelf) {
+    const journey = $("[data-journey]");
+    if (!journey || !scene || !root.classList.contains("is-3d")) return;
+    const canvas = $("[data-canvas]"), clockEl = $("[data-day-clock]"), textEl = $("[data-day-text]"), lines = JSON.parse(textEl.dataset.lines);
+    const cl = (v) => Math.min(1, Math.max(0, v)), sm = (a, b, x) => { const k = cl((x - a) / (b - a)); return k * k * (3 - 2 * k); };
+    const range = () => journey.offsetHeight - innerHeight, goal = () => cl(-journey.getBoundingClientRect().top / range());
+    const goTo = (p) => scrollTo({ top: journey.offsetTop + range() * p, behavior: "instant" });
+    // de 8:45 a 21:30 mientras se baja; al entrar en la farmacia vuelve la hora elegida
+    const D0 = 0.13, D1 = 0.5, T0 = 525, T1 = 1290;
+    const tourTime = (p, base) => {
+      if (p <= 0.05) return null;
+      if (p < D0) return base + (T0 - base) * sm(0.05, D0, p);
+      if (p < 0.66) return T0 + (T1 - T0) * cl((p - D0) / (D1 - D0));
+      if (p < 0.76) return T1 + (base - T1) * sm(0.66, 0.76, p);
+      return null;
+    };
+    const chaps = [
+      { el: $("[data-hero]"), a: -1, b: -1, c: 0.05, d: 0.1 }, { el: $('[data-chap="day"]'), a: 0.12, b: 0.15, c: 0.5, d: 0.54 },
+      { el: $('[data-chap="door"]'), a: 0.66, b: 0.7, c: 0.75, d: 0.79 }, { el: $(".sec--shelf"), a: 0.83, b: 0.88, c: 2, d: 3 },
+    ];
+    const forced = /3d=si/.test(location.search); let probe = 0, cost = 0;
+    let p = goal(), last = performance.now(), view = null, line = "", seen = true;
+    function captions() {
+      chaps.forEach((c) => {
+        const o = c.a < 0 ? 1 - sm(c.c, c.d, p) : Math.min(sm(c.a, c.b, p), 1 - sm(c.c, c.d, p));
+        c.el.style.setProperty("--o", o.toFixed(3)); c.el.style.setProperty("--y", `${((p < (c.b < 0 ? 0 : c.b) ? 1 : -1) * (1 - o) * 46).toFixed(1)}px`);
+        c.el.classList.toggle("is-off", o < 0.02);
+      });
+      const t = scene.state.t; clockEl.textContent = fmt(Math.floor(t / 5) * 5);
+      const l = lines.reduce((r, x) => (t >= x.at ? x : r), lines[0]).text;
+      if (l !== line) { line = l; textEl.textContent = l; if (!reduced) { textEl.classList.remove("in"); void textEl.offsetWidth; textEl.classList.add("in"); } }
+    }
+    function tick(now) {
+      requestAnimationFrame(tick);
+      const dt = Math.min(0.1, (now - last) / 1000), raw = (now - last) / 1000; last = now;
+      if (!seen || document.hidden) return;
+      const g = goal(); p += (g - p) * (1 - Math.exp(-dt * 7)); if (Math.abs(g - p) < 0.0002) p = g;
+      scene.setTour(tourTime(p, scene.base)); captions();
+      root.classList.toggle("tour-inside", p > 0.62); root.classList.toggle("on-tour", journey.getBoundingClientRect().bottom > 80);
+      // equipo demasiado lento al empezar: mejor la escena ilustrada, fluida
+      if (view && probe < 40 && !forced) { probe++; if (probe > 10) cost += raw; if (probe === 40 && cost / 30 > 0.09 && goal() < 0.05) return giveUp(); }
+      if (view) view.frame(raw > 0.5 ? 0.016 : raw, p, { ...scene.state });
+    }
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (!seen) root.classList.remove("on-tour"); }).observe(journey);
+    root.classList.add("on-tour"); requestAnimationFrame(tick);
+    // teclado: si el foco entra en un capítulo que no se ve, el recorrido va hasta él
+    chaps[0].el.addEventListener("focusin", () => { if (goal() > 0.06) goTo(0); });
+    chaps[3].el.addEventListener("focusin", () => { if (goal() < 0.86) goTo(0.94); });
+    // el interruptor sol/luna, a mitad del día, salta a esa hora del recorrido
+    scene.onToggle = (t) => { if (!root.classList.contains("is-3d") || p <= 0.05 || p >= 0.62) return false; goTo(D0 + ((t - T0) / (T1 - T0)) * (D1 - D0)); return true; };
+    if (location.hash === "#servicios") setTimeout(() => goTo(0.94), 60);
+
+    const giveUp = () => { view = null; root.classList.remove("is-3d", "on-tour", "tour-inside", "tour-ready"); scene.setTour(null); seen = false; chaps.forEach((c) => c.el.classList.remove("is-off")); };
+    const load = () => import(CFG.tour).then((m) => m.start({ canvas, services: CFG.services, onPick: (i) => shelf.pick(i), force: forced }))
+      .then((v) => { shelf.onPick((i) => v.select(i)); view = v; window.__tour = v; requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add("tour-ready"))); })
+      .catch((e) => { console.warn("Recorrido 3D no disponible:", e); giveUp(); });
+    canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); giveUp(); });
+    if ("requestIdleCallback" in window) requestIdleCallback(load, { timeout: 800 }); else setTimeout(load, 200);
+  }
+
+  /* ---------- Papeles en 3D: la receta se posa y el prospecto se despliega con el scroll ---------- */
+  function initPaper() {
+    const rx = $(".rx-pad"), lf = $(".leaflet");
+    if (reduced || !rx || !lf) return;
+    root.classList.add("has-paper");
+    const cl = (v) => Math.min(1, Math.max(0, v)), at = (el, a, b) => { const y = el.getBoundingClientRect().top / innerHeight; return cl((a - y) / (a - b)); };
+    let q = false;
+    const paint = () => { q = false; rx.style.setProperty("--k", (1 - Math.pow(1 - at(rx, 1, 0.25), 2)).toFixed(3)); lf.style.setProperty("--k", at(lf, 0.95, 0.3).toFixed(3)); rx.classList.toggle("is-stamped", at(rx, 1, 0.25) > 0.8); };
+    const ask = () => { if (!q) { q = true; requestAnimationFrame(paint); } };
+    addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); paint();
   }
 
   /* ---------- Filtros y buscador del blog ---------- */
@@ -324,6 +407,7 @@
     updateStatus(); setInterval(updateStatus, 30000);
     const scene = initScene();
     initThemeSwitch(scene);
-    initShelf(); initFilters(); initMap(); initHeader(); initReveal(); initPost();
+    const shelf = initShelf(); initTour(scene, shelf); initPaper();
+    initFilters(); initMap(); initHeader(); initReveal(); initPost();
   });
 })();

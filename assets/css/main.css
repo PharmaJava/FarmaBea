@@ -198,7 +198,7 @@ h1 em, h2 em, .cta-visit-title em, .footer-claim em { font-style: italic; color:
 .cart-count { position: absolute; top: -4px; right: -4px; background: var(--almagra); color: #fff; font-size: .7rem; border-radius: 999px; min-width: 18px; height: 18px; display: grid; place-items: center; }
 
 @media (max-width: 1060px) {
-  .menu-btn { display: grid; }
+  .menu-btn { display: grid; } .header-actions { margin-left: auto; }
   .nav {
     position: fixed; inset: var(--header-h) 0 auto 0; flex-direction: column; align-items: stretch; gap: 1rem;
     background: var(--paper); padding: 1.5rem 1.25rem 2rem; border-bottom: 1px solid var(--line);
@@ -567,10 +567,120 @@ section { position: relative; }
 .sc-toldo text { transition: opacity .3s; }
 .sc-walk { transition: transform 1.6s ease-in-out, opacity 1.6s ease-in-out; }
 .sc-walk.is-walking .sc-rod, .sc-walk.is-walking .sc-crank { opacity: 0 !important; }
-.sc-walk.is-walking { animation: bob .4s ease-in-out infinite alternate; }
-@keyframes bob { to { translate: 0 -1.5px; } }
+.sc-walk.is-walking { animation: walkbob .4s ease-in-out infinite alternate; }
+@keyframes walkbob { to { translate: 0 -1.5px; } }
 .sc-door { opacity: 0; transition: opacity .3s; }
 .sc-rod { transition: opacity .2s; }
 .sc-crank { animation: crank .9s linear infinite; transform-box: fill-box; transform-origin: 0 0; }
 @keyframes crank { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .sc-crank { animation: none; } }
+
+/* ==========================================================================
+   Recorrido 3D de la portada (html.is-3d). Sin 3D, todo queda en flujo normal
+   con la escena ilustrada.
+   ========================================================================== */
+.stage-3d, .chap, .journey-hint { display: none; }
+.is-3d .journey { height: 760vh; height: 760svh; margin-top: calc(-1 * var(--header-h)); }
+.is-3d .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #A9CFE0; isolation: isolate; }
+.is-3d[data-theme="night"] .stage { background: #0F1930; }
+.is-3d .stage-3d { display: block; position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: 0; transition: opacity 1.1s; touch-action: pan-y; }
+.is-3d.tour-ready .stage-3d { opacity: 1; }
+
+/* cada capítulo entra y sale con --o (opacidad) y --y (desplazamiento), que pone main.js */
+.is-3d .stage .sec--shelf, .is-3d .chap { --o: 0; }
+.is-3d .stage .hero, .is-3d .stage .sec--shelf, .is-3d .chap { position: absolute; inset: 0; z-index: 1; opacity: var(--o, 1); pointer-events: none; background: none; }
+.is-3d .stage .is-off { visibility: hidden; }
+.is-3d .stage .sec--shelf.is-off, .is-3d .stage .hero.is-off { visibility: visible; opacity: 0; }
+
+.is-3d .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(97deg, color-mix(in srgb, var(--paper) 90%, transparent) 0, color-mix(in srgb, var(--paper) 74%, transparent) 30%, transparent 56%); }
+.is-3d .hero-head { position: relative; grid-template-columns: minmax(0, 38rem); gap: 1.3rem; padding-block: calc(var(--header-h) + clamp(1.4rem, 6vh, 4.5rem)) 0; transform: translateY(var(--y, 0)); justify-content: start; }
+.is-3d .hero-big { text-wrap: balance; font-size: clamp(2.3rem, min(4.3vw, 7.4vh), 4.3rem); }
+.is-3d .stage .hero:not(.is-off) :is(.hero-actions, .trust a), .is-3d .stage .hero:not(.is-off) .scene-controls, .is-3d .stage .sec--shelf:not(.is-off) .botica { pointer-events: auto; }
+.is-3d .hero .lead, .is-3d .hero .trust { color: var(--ink); } .is-3d .hero .lead { max-width: 26rem; }
+.is-3d .hero .btn--ghost { background: color-mix(in srgb, var(--paper) 55%, transparent); }
+
+.is-3d .scene { position: absolute; inset: 0; height: auto; background: none; pointer-events: none; z-index: -1; }
+.is-3d .scene-svg { transition: opacity .9s; }
+.is-3d.tour-ready .scene-svg { opacity: 0; visibility: hidden; transition: opacity .9s, visibility 0s .9s; }
+.is-3d .scene-bubble { display: none; }
+
+.is-3d .scene-controls { position: absolute; left: 50%; bottom: clamp(.8rem, 2.6vh, 1.6rem); transform: translate(-50%, calc(var(--y, 0px) * -1)); width: min(100% - 2.5rem, var(--wrap)); padding: .9rem 1.4rem 1rem; border-radius: 22px; background: rgba(24, 30, 33, .74); backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); }
+.is-3d .scene-controls .wrap { width: 100%; }
+.is-3d .scene-days { flex-wrap: nowrap; max-width: 34vw; overflow-x: auto; scrollbar-width: none; -webkit-mask: linear-gradient(90deg, #000 88%, transparent); mask: linear-gradient(90deg, #000 88%, transparent); }
+.is-3d .scene-days .chip { flex: none; }
+.tour-verdict { display: none; }
+.is-3d .tour-verdict { display: inline; letter-spacing: 0; text-transform: none; font-size: .95rem; margin-left: .7rem; color: #fff; white-space: nowrap; }
+.is-3d .tour-verdict b { font-weight: 700; color: #7FE0BD; } .is-3d .tour-verdict.is-closed b { color: #F6A48C; }
+.is-3d .scene-range-label { opacity: 1; color: rgba(243, 237, 224, .75); }
+.is-3d .journey-hint { display: flex; align-items: center; gap: .7rem; position: absolute; right: max(1.25rem, calc(50vw - var(--wrap) / 2)); bottom: calc(clamp(.8rem, 2.6vh, 1.6rem) + 7.4rem); margin: 0; font-weight: 600; font-size: .95rem; color: #fff; text-shadow: 0 1px 10px rgba(0,0,0,.55); }
+.journey-hint i { width: 24px; height: 38px; border: 2px solid #fff; border-radius: 14px; position: relative; box-shadow: 0 0 12px rgba(0,0,0,.25); }
+.journey-hint i::after { content: ""; position: absolute; left: 50%; top: 7px; width: 4px; height: 8px; margin-left: -2px; border-radius: 3px; background: #fff; animation: wheel 1.9s var(--ease) infinite; }
+@keyframes wheel { 0% { transform: none; opacity: 1; } 70%, 100% { transform: translateY(12px); opacity: 0; } }
+
+.is-3d .chap { display: block; color: #fff; }
+.chap--day { background: linear-gradient(0deg, rgba(8, 14, 20, .72), rgba(8, 14, 20, .3) 26%, transparent 46%) !important; }
+.day-clock, .day-text { position: absolute; left: max(1.25rem, calc(50vw - var(--wrap) / 2)); margin: 0; transform: translateY(var(--y, 0)); }
+.day-clock { bottom: clamp(4.4rem, 12vh, 7.5rem); font-family: var(--f-display); font-weight: 400; font-size: clamp(5rem, min(15vw, 25vh), 13rem); line-height: .8; letter-spacing: -.05em; font-variant-numeric: tabular-nums lining-nums; font-variation-settings: "opsz" 144; }
+.day-text { bottom: clamp(1.6rem, 5vh, 3.2rem); font-size: clamp(1.15rem, 2.2vw, 1.7rem); font-weight: 500; line-height: 1.25; padding-right: 1.25rem; }
+.day-text.in { animation: linein .55s var(--ease); }
+@keyframes linein { from { opacity: 0; translate: 0 12px; } }
+.is-3d .chap--door { left: max(1.25rem, calc(50vw - var(--wrap) / 2)); right: auto; width: min(29rem, 40vw); display: grid; align-content: center; transform: translateY(var(--y, 0)); color: #201a12; }
+.chap--door::before { content: ""; position: absolute; inset: 0 -55% 0 -60vw; z-index: -1; background: linear-gradient(90deg, rgba(247, 239, 224, .94) 62%, rgba(247, 239, 224, 0)); }
+.chap--door p { font-size: 1.12rem; }
+.chap--door .chap-title { font-family: var(--f-display); font-size: clamp(2.3rem, 4.6vw, 4rem); line-height: 1.02; letter-spacing: -.025em; margin-bottom: .45em; font-variation-settings: "opsz" 144; }
+.chap--door .chap-title em { display: block; color: #0E5E5B; }
+
+/* último capítulo: la estantería */
+.is-3d .stage .sec--shelf { padding: 0; }
+.is-3d .stage .sec--shelf > .wrap { height: 100%; position: relative; transform: translateY(var(--y, 0)); }
+.is-3d .sec--shelf .sec-head { position: absolute; right: 0; top: calc(var(--header-h) + clamp(1.2rem, 7vh, 5rem)); width: 34%; min-width: 320px; margin: 0; }
+.is-3d .sec--shelf .sec-head :is(.section-title, .lead) { color: #241d14; } .is-3d .sec--shelf .sec-head em { color: #0E5E5B; } .is-3d .sec--shelf .kicker { color: #A8432A; }
+.is-3d .sec--shelf .section-title { font-size: clamp(1.9rem, 3.3vw, 2.9rem); } .is-3d .sec--shelf .lead { font-size: 1rem; }
+.is-3d .botica { position: absolute; inset: auto 0 clamp(1.4rem, 5vh, 3.5rem) auto; width: 34%; min-width: 320px; display: block; }
+.is-3d .botica .tag-card { transform: none; margin: 0; padding: 1.6rem 1.5rem 1.3rem; border-style: solid; border-color: transparent; }
+.is-3d .botica .tag-card::before, .is-3d .botica .tag-hole { display: none; }
+.is-3d .tag-long { font-size: 1rem; min-height: 9.6em; }
+/* los tarros son los 3D; los botones siguen ahí para teclado y lector de pantalla */
+.is-3d .shelf-wrap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.is-3d .shelf-wrap:focus-within + .tag-card { outline: 3px solid var(--albero); outline-offset: 4px; }
+
+/* cabecera sobre el recorrido */
+.is-3d .site-header { transition: background-color .4s, border-color .3s, color .4s; }
+.is-3d.on-tour .site-header { background: color-mix(in srgb, var(--paper) 58%, transparent); border-color: transparent; box-shadow: none; }
+
+@media (max-width: 900px), (max-aspect-ratio: 19/20) {
+  .is-3d .hero::before { background: linear-gradient(180deg, color-mix(in srgb, var(--paper) 90%, transparent) 0, color-mix(in srgb, var(--paper) 78%, transparent) 34%, transparent 60%); }
+  .is-3d .hero-head { padding-top: calc(var(--header-h) + 1.3rem); gap: .8rem; grid-template-columns: minmax(0, 1fr); }
+  .is-3d .hero-small { margin-bottom: .7rem; font-size: .68rem; }
+  .is-3d .hero-big { font-size: clamp(2rem, min(9.4vw, 5.6svh), 3.6rem); }
+  .is-3d .hero-side .lead { font-size: 1rem; line-height: 1.45; margin-bottom: .9rem; }
+  .is-3d .hero-actions { margin-bottom: .8rem; } .is-3d .hero-actions .btn { padding: .75em 1.1em; font-size: .95rem; }
+  .is-3d .trust { font-size: .85rem; }
+  .is-3d .scene-controls { width: calc(100% - 1.25rem); padding: .75rem .9rem .8rem; border-radius: 18px; bottom: .6rem; }
+  .is-3d .scene-controls-inner { gap: .55rem 1rem; }
+  .is-3d .scene-days { max-width: none; } .is-3d .scene-range-label { letter-spacing: .04em; } .is-3d .tour-verdict { margin-left: .4rem; font-size: .85rem; }
+  .is-3d .journey-hint { bottom: 12.6rem; right: 1rem; font-size: .85rem; } .is-3d .journey-hint i { width: 20px; height: 32px; }
+  .is-3d.on-tour .fab-call { opacity: 0; pointer-events: none; }
+  .chap--day .day-clock { bottom: 7.2rem; } .chap--day .day-text { bottom: 2.6rem; min-height: 2.5em; }
+  .is-3d .chap--door { left: 0; right: 0; width: auto; align-content: start; padding: calc(var(--header-h) + 1.6rem) 1.25rem 0; }
+  .chap--door::before { inset: 0 0 48% 0; background: linear-gradient(180deg, rgba(247, 239, 224, .95) 55%, rgba(247, 239, 224, 0)); }
+  .is-3d .sec--shelf .sec-head { left: 0; right: 0; width: auto; top: calc(var(--header-h) + 1rem); }
+  .is-3d .sec--shelf .sec-head::before { content: ""; position: absolute; inset: -12rem -2rem -2.5rem; z-index: -1; background: linear-gradient(180deg, rgba(247, 239, 224, .95) 70%, rgba(247, 239, 224, 0)); }
+  .is-3d .sec--shelf .kicker { margin-bottom: .5rem; } .is-3d .sec--shelf .section-title { font-size: 1.75rem; } .is-3d .sec--shelf .lead { margin: 0; font-size: .95rem; }
+  .is-3d .botica { left: 0; right: 0; width: auto; bottom: .9rem; }
+  .is-3d .botica .tag-card { padding: 1.1rem 1.15rem 1rem; } .is-3d .tag-name { font-size: 1.4rem; } .is-3d .tag-long { font-size: .93rem; line-height: 1.5; min-height: 9em; margin-bottom: .5em; }
+}
+@media (max-height: 640px) and (min-aspect-ratio: 1/1) { .is-3d .hero .lead, .is-3d .hero .trust, .is-3d .sec--shelf .sec-head .lead, .is-3d .journey-hint { display: none; } }
+
+/* ---------- Papeles en 3D ---------- */
+.has-paper .who-grid { perspective: 1500px; }
+.has-paper .rx-pad, .has-paper .rx-pad.reveal.is-in { opacity: 1; transition: none; --q: calc(1 - var(--k, 1)); transform: rotateX(calc(var(--q) * 48deg)) rotateY(calc(var(--q) * -26deg)) rotateZ(calc(-1.5deg - var(--q) * 9deg)) translateY(calc(var(--q) * 90px)); transform-origin: 50% 100%; box-shadow: 0 calc(18px + var(--q) * 60px) calc(40px + var(--q) * 50px) -18px rgba(0,0,0,.38); }
+.has-paper .rx-stamp { opacity: 0; scale: 2.1; transition: scale .28s cubic-bezier(.5, 0, .9, .4), opacity .16s; }
+.has-paper .rx-pad.is-stamped .rx-stamp { opacity: .88; scale: 1; }
+.has-paper .leaflet, .has-paper .leaflet.reveal.is-in { opacity: 1; transition: none; perspective: 1700px; background: none; box-shadow: none; padding: 0; --q: calc(1 - var(--k, 1)); transform: none; }
+.has-paper .leaflet::after { display: none; }
+.has-paper .leaflet > * { background: var(--sheet); margin: 0; padding: clamp(1.2rem, 3vw, 2rem) clamp(1.6rem, 4vw, 3rem); backface-visibility: hidden; position: relative; }
+.has-paper .leaflet-head { padding-top: clamp(1.6rem, 4vw, 3rem) !important; z-index: 3; box-shadow: var(--shadow); }
+.has-paper .leaflet-body { transform-origin: 50% 0; transform: rotateX(calc(var(--q) * -82deg)); z-index: 2; box-shadow: var(--shadow); }
+.has-paper .leaflet-foot { transform-origin: 50% 0; transform: rotateX(calc(var(--q) * -40deg)); opacity: calc(var(--k, 1) * 2 - 1); border: 0; }
+.has-paper .leaflet-body::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(20, 26, 24, .5), rgba(20, 26, 24, .12)); opacity: var(--q); z-index: 1; }

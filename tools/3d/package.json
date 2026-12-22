@@ -1,0 +1,10 @@
+{
+  "name": "farmacia-3d",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/index.js --bundle --minify --format=esm --target=es2020 --legal-comments=eof --outfile=../../assets/js/farmacia3d.js"
+  },
+  "dependencies": { "three": "0.188.0" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}

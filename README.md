@@ -94,6 +94,15 @@ guárdalas en `assets/img/fotos/` en formato `.webp` o `.jpg` (máx. ~1600 px de
 6. **Dominio propio** (recomendado, p. ej. `farmaciamardelplata.es`): crea el archivo `CNAME`
    con el dominio y cambia `url` y `baseurl` en `_config.yml`. Con dominio propio también funcionará `robots.txt`.
 
+## Portada en 3D
+
+Al bajar por la portada, la cámara recorre la calle, pasa el día entero, cruza la puerta y termina en la estantería de servicios.
+
+- **Textos del recorrido**: `_data/home.yml` (`journey_*` y `door_*`), en español e inglés. No hay que compilar nada.
+- **Modelo 3D** (edificio, interior, cámara): `tools/3d/src/`. Tras cambiarlo: `cd tools/3d && npm install && npm run build`. Eso regenera `assets/js/farmacia3d.js`, que es lo que se publica.
+- **Sin 3D**: con "reducir movimiento", ahorro de datos o sin tarjeta gráfica, se ve la escena ilustrada. Para probarlo: `?3d=no`; para forzar el 3D: `?3d=si`.
+- **Versión anterior completa**: rama `copia-antes-3d`.
+
 ## Tienda online (preparada, desactivada)
 
 - Activar: `shop.enabled: true` en `_config.yml` y quitar `noindex`/`sitemap: false` de `tienda/index.html`.

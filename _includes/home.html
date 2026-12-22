@@ -4,6 +4,9 @@
 {%- assign h = site.data.home[lang] -%}
 
 <!-- ============ HERO: Triana de día y de noche ============ -->
+<div class="journey" data-journey>
+<div class="stage" data-stage>
+<canvas class="stage-3d" data-canvas aria-hidden="true"></canvas>
 <section class="hero" data-hero
   data-l-open="{{ h.scene_open }}" data-l-closed="{{ h.scene_closed }}" data-l-left="{{ h.scene_left }}" data-l-hurry="{{ h.scene_hurry }}"
   data-l-opens="{{ h.scene_opens }}" data-l-after="{{ h.scene_after }}" data-l-holiday="{{ h.scene_holiday }}" data-l-today="{{ h.today }}" data-l-tomorrow="{{ h.tomorrow }}">
@@ -25,7 +28,18 @@
     </div>
   </div>
   {% include scene.html %}
+  <p class="journey-hint" aria-hidden="true"><span>{{ h.journey_hint }}</span><i></i></p>
 </section>
+
+<!-- capítulos que solo existen en el recorrido 3D -->
+<div class="chap chap--day" data-chap="day" aria-hidden="true">
+  <p class="day-clock" data-day-clock>9:00</p>
+  <p class="day-text" data-day-text data-lines='{{ h.journey_day | jsonify | replace: "'", "&#39;" }}'></p>
+</div>
+<div class="chap chap--door" data-chap="door">
+  <p class="chap-title">{{ h.door_title }} <em>{{ h.door_title_em }}</em></p>
+  <p>{{ h.door_text }}</p>
+</div>
 
 <!-- ============ ESTANTERÍA DE BOTICA ============ -->
 <section class="sec sec--shelf" id="servicios" aria-labelledby="shelf-title">
@@ -38,6 +52,8 @@
     {% include shelf.html %}
   </div>
 </section>
+</div>
+</div>
 
 <!-- ============ QUIÉN TE ATIENDE + RECETA DE RESEÑAS ============ -->
 <section class="sec sec--who" aria-labelledby="who-title">

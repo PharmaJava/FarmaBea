@@ -14,6 +14,19 @@ es:
   today: Hoy
   tomorrow: Mañana
   now: Ahora
+  # recorrido 3D: frases del día (at = minutos desde medianoche)
+  journey_hint: "Baja para entrar"
+  journey_day:
+    - { at: 0, text: "La persiana está a punto de subir." }
+    - { at: 540, text: "Abrimos." }
+    - { at: 700, text: "Aprieta el sol: sale el toldo." }
+    - { at: 840, text: "A mediodía no cerramos." }
+    - { at: 1060, text: "Se hace de noche en Triana." }
+    - { at: 1180, text: "El toldo se recoge. La farmacia sigue abierta." }
+    - { at: 1260, text: "Y todavía te da tiempo a venir." }
+  door_title: "Pasa."
+  door_title_em: "Te atiende un farmacéutico."
+  door_text: "Titulado, colegiado y sin prisa. Cuéntale qué te pasa: para eso está al otro lado del mostrador."
   shelf_kicker: La botica
   shelf_title: "Todo lo que cabe"
   shelf_title_em: "en nuestra estantería"
@@ -55,6 +68,18 @@ en:
   today: Today
   tomorrow: Tomorrow
   now: Now
+  journey_hint: "Scroll to step inside"
+  journey_day:
+    - { at: 0, text: "The shutter is about to go up." }
+    - { at: 540, text: "We're open." }
+    - { at: 700, text: "The sun gets strong: out comes the awning." }
+    - { at: 840, text: "We don't close for lunch." }
+    - { at: 1060, text: "Night falls over Triana." }
+    - { at: 1180, text: "The awning goes in. The pharmacy stays open." }
+    - { at: 1260, text: "And you still have time to come by." }
+  door_title: "Come in."
+  door_title_em: "A pharmacist will see you."
+  door_text: "Qualified, registered and in no hurry. Tell them what's wrong: that's what they are behind the counter for."
   shelf_kicker: The apothecary
   shelf_title: "Everything that fits"
   shelf_title_em: "on our shelves"

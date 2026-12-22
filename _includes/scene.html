@@ -312,7 +312,7 @@
   <div class="wrap scene-controls-inner">
     <div class="scene-days" role="radiogroup" aria-label="{% if page.lang == 'en' %}Day{% else %}Día{% endif %}" data-scene-days></div>
     <div class="scene-range">
-      <label for="scene-time" class="scene-range-label">{% if page.lang == "en" %}Drag the time{% else %}Arrastra la hora{% endif %}</label>
+      <label for="scene-time" class="scene-range-label">{% if page.lang == "en" %}Drag the time{% else %}Arrastra la hora{% endif %}<span class="tour-verdict" data-tour-verdict></span></label>
       <div class="scene-track">
         <input id="scene-time" type="range" min="0" max="1439" step="15" value="720" data-scene-range>
         <span class="scene-open-band" aria-hidden="true"></span>
