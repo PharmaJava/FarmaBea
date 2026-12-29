@@ -28,7 +28,10 @@
     </div>
   </div>
   {% include scene.html %}
-  <p class="journey-hint" aria-hidden="true"><span>{{ h.journey_hint }}</span><i></i></p>
+  <div class="journey-bar">
+    <button class="enter-btn" type="button" data-enter>{{ h.enter }} {% include icon.html name="arrow" px=16 %}</button>
+    <p class="journey-hint" aria-hidden="true"><span>{{ h.journey_hint }}</span><i></i></p>
+  </div>
 </section>
 
 <!-- capítulos que solo existen en el recorrido 3D -->
@@ -36,9 +39,43 @@
   <p class="day-clock" data-day-clock>9:00</p>
   <p class="day-text" data-day-text data-lines='{{ h.journey_day | jsonify | replace: "'", "&#39;" }}'></p>
 </div>
-<div class="chap chap--door" data-chap="door">
-  <p class="chap-title">{{ h.door_title }} <em>{{ h.door_title_em }}</em></p>
-  <p>{{ h.door_text }}</p>
+<div class="chap chap--enter" data-chap="enter">
+  <p class="chap-title">{{ h.enter_title }}</p>
+  <p>{{ h.enter_text }}</p>
+  <div class="chap-actions">
+    <button class="btn enter-main" type="button" data-enter>{{ h.enter_long }} {% include icon.html name="arrow" px=18 %}</button>
+    <a class="enter-skip" href="#servicios">{{ h.enter_skip }}</a>
+  </div>
+</div>
+
+<!-- dentro de la farmacia: solo si se pulsa "Entrar" -->
+{%- assign s1 = site.data.servicios.first %}
+<div class="inside" role="dialog" aria-label="{{ h.in_label }}" data-inside hidden>
+  <div class="in-panel in-panel--counter" data-in-panel="counter">
+    <p class="chap-title">{{ h.door_title }} <em>{{ h.door_title_em }}</em></p>
+    <p>{{ h.door_text }}</p>
+  </div>
+  <div class="in-panel in-panel--shelf" data-in-panel="shelf">
+    <div class="in-card">
+      <div aria-live="polite">
+        <p class="tag-kind" data-in-tag>{{ s1[lang].tag }}</p>
+        <p class="tag-name" data-in-name>{{ s1[lang].name }}</p>
+        <p class="tag-long" data-in-long>{{ s1[lang].long }}</p>
+      </div>
+      <div class="in-steps">
+        <button type="button" data-in-step="-1" aria-label="{{ h.in_prev }}">{% include icon.html name="arrow" px=20 %}</button>
+        <span data-in-count>1 / {{ site.data.servicios.size }}</span>
+        <button type="button" data-in-step="1" aria-label="{{ h.in_next }}">{% include icon.html name="arrow" px=20 %}</button>
+      </div>
+    </div>
+  </div>
+  <div class="in-bar">
+    <button type="button" data-in-view="counter" aria-pressed="true">{{ h.in_counter }}</button>
+    <button type="button" data-in-view="shelf" aria-pressed="false">{{ h.in_shelf }}</button>
+    <button type="button" class="in-exit" data-exit>{{ h.in_exit }}</button>
+  </div>
+</div>
+</div>
 </div>
 
 <!-- ============ ESTANTERÍA DE BOTICA ============ -->
@@ -52,8 +89,6 @@
     {% include shelf.html %}
   </div>
 </section>
-</div>
-</div>
 
 <!-- ============ QUIÉN TE ATIENDE + RECETA DE RESEÑAS ============ -->
 <section class="sec sec--who" aria-labelledby="who-title">

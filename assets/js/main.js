@@ -247,65 +247,104 @@
     return { pick: (i) => pick(jars[i]), onPick: (f) => listeners.push(f) };
   }
 
-  /* ---------- Recorrido 3D: el scroll mueve la cámara y el reloj ---------- */
+  /* ---------- Recorrido 3D ----------
+     El scroll recorre la calle y el día (p de 0 a OUT). Entrar es voluntario:
+     un botón lleva la cámara dentro (p > OUT) sin que el scroll intervenga. */
   function initTour(scene, shelf) {
     const journey = $("[data-journey]");
     if (!journey || !scene || !root.classList.contains("is-3d")) return;
-    const canvas = $("[data-canvas]"), clockEl = $("[data-day-clock]"), textEl = $("[data-day-text]"), lines = JSON.parse(textEl.dataset.lines);
+    const canvas = $("[data-canvas]"), stage = $("[data-stage]"), clockEl = $("[data-day-clock]"), textEl = $("[data-day-text]"), lines = JSON.parse(textEl.dataset.lines);
     const cl = (v) => Math.min(1, Math.max(0, v)), sm = (a, b, x) => { const k = cl((x - a) / (b - a)); return k * k * (3 - 2 * k); };
-    const range = () => journey.offsetHeight - innerHeight, goal = () => cl(-journey.getBoundingClientRect().top / range());
-    const goTo = (p) => scrollTo({ top: journey.offsetTop + range() * p, behavior: "instant" });
-    // de 8:45 a 21:30 mientras se baja; al entrar en la farmacia vuelve la hora elegida
-    const D0 = 0.13, D1 = 0.5, T0 = 525, T1 = 1290;
+    const OUT = 0.54, range = () => journey.offsetHeight - stage.offsetHeight, goal = () => cl(-journey.getBoundingClientRect().top / range()) * OUT;
+    const goTo = (p) => scrollTo({ top: journey.getBoundingClientRect().top + scrollY + (range() * p) / OUT, behavior: "instant" });
+    // de 8:45 a 21:30 mientras se baja; al final vuelve la hora elegida
+    const D0 = 0.13, D1 = 0.45, B0 = 0.465, B1 = 0.51, T0 = 525, T1 = 1290;
     const tourTime = (p, base) => {
-      if (p <= 0.05) return null;
+      if (p <= 0.05 || p >= B1) return null;
       if (p < D0) return base + (T0 - base) * sm(0.05, D0, p);
-      if (p < 0.66) return T0 + (T1 - T0) * cl((p - D0) / (D1 - D0));
-      if (p < 0.76) return T1 + (base - T1) * sm(0.66, 0.76, p);
-      return null;
+      if (p < B0) return T0 + (T1 - T0) * cl((p - D0) / (D1 - D0));
+      return T1 + (base - T1) * sm(B0, B1, p);
     };
     const chaps = [
-      { el: $("[data-hero]"), a: -1, b: -1, c: 0.05, d: 0.1 }, { el: $('[data-chap="day"]'), a: 0.12, b: 0.15, c: 0.5, d: 0.54 },
-      { el: $('[data-chap="door"]'), a: 0.66, b: 0.7, c: 0.75, d: 0.79 }, { el: $(".sec--shelf"), a: 0.83, b: 0.88, c: 2, d: 3 },
+      { el: $("[data-hero]"), a: -1, b: -1, c: 0.05, d: 0.1 }, { el: $('[data-chap="day"]'), a: 0.12, b: 0.15, c: 0.45, d: 0.475 },
+      { el: $('[data-chap="enter"]'), a: 0.485, b: 0.515, c: 2, d: 3 },
     ];
-    const forced = /3d=si/.test(location.search); let probe = 0, cost = 0;
-    let p = goal(), last = performance.now(), view = null, line = "", seen = true;
+    const forced = /3d=si/.test(location.search), lite = matchMedia("(pointer: coarse)").matches || innerWidth < 760;
+    let probe = 0, cost = 0, p = goal(), last = performance.now(), view = null, line = "", seen = true, still = 0, skip = false, owed = 0;
+    let trip = null, room = null, hold = null; // trip: viaje de cámara en curso · room: "counter" | "shelf" | null · hold: hora congelada dentro
     function captions() {
       chaps.forEach((c) => {
-        const o = c.a < 0 ? 1 - sm(c.c, c.d, p) : Math.min(sm(c.a, c.b, p), 1 - sm(c.c, c.d, p));
-        c.el.style.setProperty("--o", o.toFixed(3)); c.el.style.setProperty("--y", `${((p < (c.b < 0 ? 0 : c.b) ? 1 : -1) * (1 - o) * 46).toFixed(1)}px`);
+        const o = hold !== null ? 0 : c.a < 0 ? 1 - sm(c.c, c.d, p) : Math.min(sm(c.a, c.b, p), 1 - sm(c.c, c.d, p)), key = o.toFixed(3);
+        if (c.key === key) return; c.key = key;
+        c.el.style.setProperty("--o", key); c.el.style.setProperty("--y", `${((p < (c.b < 0 ? 0 : c.b) ? 1 : -1) * (1 - o) * 46).toFixed(1)}px`);
         c.el.classList.toggle("is-off", o < 0.02);
       });
-      const t = scene.state.t; clockEl.textContent = fmt(Math.floor(t / 5) * 5);
+      const t = scene.state.t, ck = fmt(Math.floor(t / 5) * 5); if (clockEl.textContent !== ck) clockEl.textContent = ck;
       const l = lines.reduce((r, x) => (t >= x.at ? x : r), lines[0]).text;
-      if (l !== line) { line = l; textEl.textContent = l; if (!reduced) { textEl.classList.remove("in"); void textEl.offsetWidth; textEl.classList.add("in"); } }
+      if (l !== line) { line = l; textEl.textContent = l; textEl.classList.remove("in"); void textEl.offsetWidth; textEl.classList.add("in"); }
     }
     function tick(now) {
       requestAnimationFrame(tick);
-      const dt = Math.min(0.1, (now - last) / 1000), raw = (now - last) / 1000; last = now;
+      const raw = (now - last) / 1000, dt = Math.min(0.1, raw); last = now;
       if (!seen || document.hidden) return;
-      const g = goal(); p += (g - p) * (1 - Math.exp(-dt * 7)); if (Math.abs(g - p) < 0.0002) p = g;
-      scene.setTour(tourTime(p, scene.base)); captions();
-      root.classList.toggle("tour-inside", p > 0.62); root.classList.toggle("on-tour", journey.getBoundingClientRect().bottom > 80);
+      const p0 = p;
+      if (trip) {
+        trip.k = Math.min(1, trip.k + Math.min(0.3, raw) / trip.s); p = trip.from + (trip.to - trip.from) * sm(0, 1, trip.k);
+        if (trip.k === 1) { const f = trip.done; trip = null; f && f(); }
+      } else if (!room) { const g = goal(); p += (g - p) * (1 - Math.exp(-dt * 7)); if (Math.abs(g - p) < 0.0002) p = g; }
+      scene.setTour(hold !== null ? hold : tourTime(p, scene.base)); captions();
+      root.classList.toggle("on-tour", journey.getBoundingClientRect().bottom > 80);
       // equipo demasiado lento al empezar: mejor la escena ilustrada, fluida
-      if (view && probe < 40 && !forced) { probe++; if (probe > 10) cost += raw; if (probe === 40 && cost / 30 > 0.09 && goal() < 0.05) return giveUp(); }
-      if (view) view.frame(raw > 0.5 ? 0.016 : raw, p, { ...scene.state });
+      if (view && probe < 40 && !forced) { probe++; if (probe > 10) cost += raw; if (probe === 40 && cost / 30 > 0.09 && goal() < 0.05 && !room && !trip) return giveUp(); }
+      if (!view) return;
+      // en móvil, con la cámara quieta basta la mitad de fotogramas: menos calor y batería
+      still = p === p0 && !trip ? still + 1 : 0; owed += raw;
+      if (lite && still > 30 && (skip = !skip)) return;
+      const step = owed; owed = 0;
+      const S = { ...scene.state, entering: hold !== null }; if (S.entering || (p > B0 && p < B1)) S.busy = false;
+      view.frame(step > 0.5 ? 0.016 : step, p, S, still > 30);
     }
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (!seen) root.classList.remove("on-tour"); }).observe(journey);
     root.classList.add("on-tour"); requestAnimationFrame(tick);
     // teclado: si el foco entra en un capítulo que no se ve, el recorrido va hasta él
     chaps[0].el.addEventListener("focusin", () => { if (goal() > 0.06) goTo(0); });
-    chaps[3].el.addEventListener("focusin", () => { if (goal() < 0.86) goTo(0.94); });
     // el interruptor sol/luna, a mitad del día, salta a esa hora del recorrido
-    scene.onToggle = (t) => { if (!root.classList.contains("is-3d") || p <= 0.05 || p >= 0.62) return false; goTo(D0 + ((t - T0) / (T1 - T0)) * (D1 - D0)); return true; };
-    if (location.hash === "#servicios") setTimeout(() => goTo(0.94), 60);
+    scene.onToggle = (t) => { if (!root.classList.contains("is-3d") || hold !== null || p <= 0.05 || p >= B0) return false; goTo(D0 + ((t - T0) / (T1 - T0)) * (D1 - D0)); return true; };
 
-    const giveUp = () => { view = null; root.classList.remove("is-3d", "on-tour", "tour-inside", "tour-ready"); scene.setTour(null); seen = false; chaps.forEach((c) => c.el.classList.remove("is-off")); };
-    const load = () => import(CFG.tour).then((m) => m.start({ canvas, services: CFG.services, onPick: (i) => shelf.pick(i), force: forced }))
-      .then((v) => { shelf.onPick((i) => v.select(i)); view = v; window.__tour = v; requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add("tour-ready"))); })
+    /* --- entrar y salir --- */
+    const box = $("[data-inside]"), SPOT = { counter: 0.73, shelf: 0.95 }, outside = $$(".site-header, .site-footer, .fab-call, .skip").concat([...journey.parentElement.children].filter((e) => e !== journey));
+    let opener = null;
+    const travel = (to, done) => { trip = { from: p, to, k: 0, s: Math.min(3.4, Math.max(1.1, Math.abs(to - p) * 9)), done }; };
+    const go = (spot) => {
+      room = spot; box.dataset.room = ""; $$("[data-in-view]", box).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.inView === spot)));
+      travel(SPOT[spot], () => { box.dataset.room = spot; });
+    };
+    const enter = (b) => {
+      if (!view || room || trip) return;
+      opener = b; goTo(goal()); hold = scene.state.t; box.hidden = false; root.classList.add("is-inside"); outside.forEach((e) => (e.inert = true));
+      history.pushState({ inside: 1 }, ""); go("counter"); $("[data-exit]").focus({ preventScroll: true });
+    };
+    const leave = () => {
+      if (!room) return;
+      room = null; box.dataset.room = ""; box.hidden = true;
+      travel(goal(), () => { hold = null; root.classList.remove("is-inside"); outside.forEach((e) => (e.inert = false)); setTimeout(() => opener && opener.focus({ preventScroll: true }), 120); });
+    };
+    const back = () => { if (room) history.back(); };
+    $$("[data-enter]").forEach((b) => b.addEventListener("click", () => enter(b)));
+    $("[data-exit]").addEventListener("click", back);
+    addEventListener("popstate", leave); // el botón "atrás" del móvil también saca de la farmacia
+    addEventListener("keydown", (e) => { if (e.key === "Escape") back(); });
+    $$("[data-in-view]", box).forEach((b) => b.addEventListener("click", () => { if (room && room !== b.dataset.inView) go(b.dataset.inView); }));
+    const jars = $$("[data-jar]"); let sel = 0;
+    shelf.onPick((i) => { sel = i; const d = jars[i].dataset; $("[data-in-tag]").textContent = d.tag; $("[data-in-name]").textContent = d.name; $("[data-in-long]").textContent = d.long; $("[data-in-count]").textContent = `${i + 1} / ${jars.length}`; });
+    $$("[data-in-step]", box).forEach((b) => b.addEventListener("click", () => shelf.pick((sel + Number(b.dataset.inStep) + jars.length) % jars.length)));
+
+    const giveUp = () => { view = trip = room = hold = null; box.hidden = true; outside.forEach((e) => (e.inert = false)); root.classList.remove("is-3d", "on-tour", "is-inside", "tour-ready"); scene.setTour(null); seen = false; chaps.forEach((c) => c.el.classList.remove("is-off")); };
+    const load = () => import(CFG.tour).then((m) => m.start({ canvas, services: CFG.services, onPick: (i) => shelf.pick(i), force: forced, lite }))
+      .then((v) => { shelf.onPick((i) => v.select(i)); v.select(sel); view = v; requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add("tour-ready"))); })
       .catch((e) => { console.warn("Recorrido 3D no disponible:", e); giveUp(); });
     canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); giveUp(); });
-    if ("requestIdleCallback" in window) requestIdleCallback(load, { timeout: 800 }); else setTimeout(load, 200);
+    if ("requestIdleCallback" in window) requestIdleCallback(load, { timeout: 1200 }); else setTimeout(load, 250);
   }
 
   /* ---------- Papeles en 3D: la receta se posa y el prospecto se despliega con el scroll ---------- */
@@ -315,7 +354,8 @@
     root.classList.add("has-paper");
     const cl = (v) => Math.min(1, Math.max(0, v)), at = (el, a, b) => { const y = el.getBoundingClientRect().top / innerHeight; return cl((a - y) / (a - b)); };
     let q = false;
-    const paint = () => { q = false; rx.style.setProperty("--k", (1 - Math.pow(1 - at(rx, 1, 0.25), 2)).toFixed(3)); lf.style.setProperty("--k", at(lf, 0.95, 0.3).toFixed(3)); rx.classList.toggle("is-stamped", at(rx, 1, 0.25) > 0.8); };
+    const end = innerWidth < 760 ? 0.55 : 0.3; // en móvil el prospecto se abre antes: la hoja es más larga que la pantalla
+    const paint = () => { q = false; rx.style.setProperty("--k", (1 - Math.pow(1 - at(rx, 1, 0.25), 2)).toFixed(3)); lf.style.setProperty("--k", at(lf, 0.95, end).toFixed(3)); rx.classList.toggle("is-stamped", at(rx, 1, 0.25) > 0.8); };
     const ask = () => { if (!q) { q = true; requestAnimationFrame(paint); } };
     addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); paint();
   }

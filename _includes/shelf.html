@@ -8,7 +8,7 @@
     <div class="shelf" role="tablist" aria-label="{{ t.nav_services }}">
       {%- for s in site.data.servicios limit: rows offset: off %}
       <button class="jar-btn" type="button" role="tab" id="tab-{{ s.id }}" aria-controls="svc-panel" aria-selected="{% if row == 1 and forloop.first %}true{% else %}false{% endif %}"
-        data-jar="{{ s.id }}" data-name="{{ s[lang].name | escape }}" data-tag="{{ s[lang].tag | escape }}" data-long="{{ s[lang].long | escape }}" style="--i:{{ forloop.index0 }}">
+        data-jar="{{ s.id }}" data-label="{{ s[lang].label | escape }}" data-name="{{ s[lang].name | escape }}" data-tag="{{ s[lang].tag | escape }}" data-long="{{ s[lang].long | escape }}" style="--i:{{ forloop.index0 }}">
         {% include albarelo.html s=s lang=lang %}
         <span class="sr-only">{{ s[lang].name }}</span>
       </button>

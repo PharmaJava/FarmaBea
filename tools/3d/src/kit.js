@@ -42,7 +42,9 @@ export class Batch {
 }
 
 /* follaje: miles de hojas orientadas hacia fuera sobre un elipsoide */
+export const quality = { leaves: 1 };
 export function foliage(n, rx, ry, rz, size, rnd) {
+  const q0 = quality.leaves; n = Math.round(n * q0); if (n > 60) size *= 1 + (1 - q0) * 0.55; // menos hojas, algo mayores
   const p = new Float32Array(n * 18), nn = new Float32Array(n * 18), uv = new Float32Array(n * 12), a = new T.Vector3(), t = new T.Vector3(), s = new T.Vector3(), o = new T.Vector3(), q = new T.Vector3();
   for (let i = 0; i < n; i++) {
     const c = rnd() * 2 - 1, ph = rnd() * 6.283, sn = Math.sqrt(1 - c * c); a.set(Math.cos(ph) * sn, c, Math.sin(ph) * sn);

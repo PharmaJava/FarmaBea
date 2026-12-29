@@ -15,7 +15,18 @@ es:
   tomorrow: Mañana
   now: Ahora
   # recorrido 3D: frases del día (at = minutos desde medianoche)
-  journey_hint: "Baja para entrar"
+  journey_hint: "Baja y pasa el día"
+  enter: "Entrar"
+  enter_long: "Entrar en la farmacia"
+  enter_title: "¿Quieres pasar?"
+  enter_text: "La puerta está abierta. Echa un vistazo dentro o sigue bajando."
+  enter_skip: "Seguir bajando"
+  in_label: "Visita al interior de la farmacia"
+  in_counter: "Mostrador"
+  in_shelf: "Estantería"
+  in_exit: "Salir"
+  in_prev: "Servicio anterior"
+  in_next: "Servicio siguiente"
   journey_day:
     - { at: 0, text: "La persiana está a punto de subir." }
     - { at: 540, text: "Abrimos." }
@@ -68,7 +79,18 @@ en:
   today: Today
   tomorrow: Tomorrow
   now: Now
-  journey_hint: "Scroll to step inside"
+  journey_hint: "Scroll the day"
+  enter: "Step inside"
+  enter_long: "Step inside the pharmacy"
+  enter_title: "Coming in?"
+  enter_text: "The door is open. Have a look inside, or keep scrolling."
+  enter_skip: "Keep scrolling"
+  in_label: "A look inside the pharmacy"
+  in_counter: "Counter"
+  in_shelf: "Shelf"
+  in_exit: "Leave"
+  in_prev: "Previous service"
+  in_next: "Next service"
   journey_day:
     - { at: 0, text: "The shutter is about to go up." }
     - { at: 540, text: "We're open." }

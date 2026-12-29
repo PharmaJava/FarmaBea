@@ -96,9 +96,9 @@ guárdalas en `assets/img/fotos/` en formato `.webp` o `.jpg` (máx. ~1600 px de
 
 ## Portada en 3D
 
-Al bajar por la portada, la cámara recorre la calle, pasa el día entero, cruza la puerta y termina en la estantería de servicios.
+Al bajar por la portada, la cámara recorre la calle y pasa el día entero; después sigue la web normal. Entrar en la farmacia (mostrador y estantería 3D) es opcional: solo ocurre al pulsar "Entrar", y se sale con "Salir", Escape o el botón atrás.
 
-- **Textos del recorrido**: `_data/home.yml` (`journey_*` y `door_*`), en español e inglés. No hay que compilar nada.
+- **Textos del recorrido**: `_data/home.yml` (`journey_*`, `enter_*`, `door_*` e `in_*`), en español e inglés. No hay que compilar nada.
 - **Modelo 3D** (edificio, interior, cámara): `tools/3d/src/`. Tras cambiarlo: `cd tools/3d && npm install && npm run build`. Eso regenera `assets/js/farmacia3d.js`, que es lo que se publica.
 - **Sin 3D**: con "reducir movimiento", ahorro de datos o sin tarjeta gráfica, se ve la escena ilustrada. Para probarlo: `?3d=no`; para forzar el 3D: `?3d=si`.
 - **Versión anterior completa**: rama `copia-antes-3d`.
